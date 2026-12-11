@@ -50,18 +50,18 @@ const projects = [
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
   {
-    name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
-    href: "https://www.mymultilingualfamily.com/", action: "Open project",
-    description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
-    evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
-    screenshot: "family-guide.png",
-  },
-  {
     name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
+  },
+  {
+    name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
+    href: "https://www.mymultilingualfamily.com/", action: "Open project",
+    description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
+    evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
+    screenshot: "family-guide.png",
   },
   {
     name: "The Language Support Toolkit", status: "Live", audience: "Teachers", logo: "language-support-toolkit-logo.png",
