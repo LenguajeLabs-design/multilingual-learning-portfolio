@@ -6,16 +6,13 @@ import "./compact-ui.css";
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
 const cvRequest = `mailto:${contactEmail}?subject=CV%20request`;
-const cvDownload = asset("resources/federico-orozco-cv.pdf");
 const linkedIn = "https://www.linkedin.com/in/federico-orozco-m-a-687b5431/";
 const profileLabel = "EAL Specialist · Learning Designer";
 const summary = "I design practical tools, teacher learning, and family resources, many of them AI-powered, that help schools serve multilingual learners.";
 
-function CvLink({ experience = false }: { experience?: boolean }) {
-  return <a className={experience ? "text-link resume-link" : undefined} href={__CV_AVAILABLE__ ? cvDownload : cvRequest} download={__CV_AVAILABLE__ || undefined}>
-    {__CV_AVAILABLE__ ? "Download CV" : experience ? "Full CV available on request" : "Request CV"}
-    {(__CV_AVAILABLE__ || experience) && <> <span aria-hidden="true">{__CV_AVAILABLE__ ? "↓" : "↗"}</span></>}
-  </a>;
+// The full CV stays private (see AGENTS.md): this link only ever requests it by email.
+function CvLink() {
+  return <a className="text-link resume-link" href={cvRequest}>Full CV available on request <span aria-hidden="true">↗</span></a>;
 }
 
 function SiteHeader() {
@@ -94,10 +91,10 @@ function SiteHeader() {
 
   return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
     <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
-    <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><CvLink /></nav>
+    <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
     <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
-    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><CvLink /><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
+    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
   </header>;
 }
 
@@ -204,8 +201,7 @@ function ClassroomResources() {
   return (
     <section className="section container" id="resources" aria-labelledby="resources-title">
       <div className="section-heading">
-        <div><h2 id="resources-title">Classroom resources</h2></div>
-        <p>Teaching handbooks and learning materials for multilingual classrooms.</p>
+        <div><p className="eyebrow">Classroom resources</p><h2 id="resources-title">Handbooks and readers for multilingual classrooms.</h2></div>
       </div>
       <div className="resource-list">
         {books.map((book) => (
@@ -215,7 +211,7 @@ function ClassroomResources() {
               <p className="eyebrow">Free teacher handbook</p>
               <h3>{book.title}</h3>
               <p>{book.description}</p>
-              <a className="button" href={asset(`resources/${book.pdf}`)} download aria-label={`Download ${book.title} (PDF)`}>Download PDF <span aria-hidden="true">↓</span></a>
+              <a className="project-link" href={asset(`resources/${book.pdf}`)} download aria-label={`Download ${book.title} (PDF)`}>Download PDF <span aria-hidden="true">↓</span></a>
             </div>
           </article>
         ))}
@@ -228,8 +224,8 @@ function ClassroomResources() {
             <p className="eyebrow">Grade 5 science</p>
             <h3>Space Explorer</h3>
             <p>Five science readers with real photographs, home-language support, read-aloud tools, and printable PDFs.</p>
-            <a className="button" href="https://lenguajelabs-design.github.io/Grade-5-Science-Unit-Researching-Space/">Open Space Explorer <span aria-hidden="true">↗</span></a>
-            <a className="text-link resource-note" href={asset("resources/space-explorer-field-notes.pdf")}>Read the teacher field notes (PDF) <span aria-hidden="true">↗</span></a>
+            <a className="project-link" href="https://lenguajelabs-design.github.io/Grade-5-Science-Unit-Researching-Space/">Open Space Explorer <span aria-hidden="true">↗</span></a>
+            <a className="text-link resource-note" href={asset("resources/space-explorer-field-notes.pdf")}>Teacher field notes (PDF) <span aria-hidden="true">↗</span></a>
           </div>
         </article>
         <article className="resource-item">
@@ -238,7 +234,7 @@ function ClassroomResources() {
             <p className="eyebrow">Grade 4 science</p>
             <h3>Earth Explorers</h3>
             <p>Four illustrated readers about Earth’s spheres, with paragraph-by-paragraph support in Japanese, Korean, and Simplified Chinese, plus read-aloud audio.</p>
-            <a className="button" href="https://lenguajelabs-design.github.io/Grade-4-The-Earth-Spheres/">Open Earth Explorers <span aria-hidden="true">↗</span></a>
+            <a className="project-link" href="https://lenguajelabs-design.github.io/Grade-4-The-Earth-Spheres/">Open Earth Explorers <span aria-hidden="true">↗</span></a>
           </div>
         </article>
       </div>
@@ -254,31 +250,22 @@ function Testimonials() {
     <figure key={item.name}><blockquote>{item.quote}</blockquote><figcaption>{item.name} · {item.role}</figcaption></figure>)}</aside>;
 }
 
+const workflowSteps = ["Set up the planning space", "Ground the work", "Profile the learners", "Define consistent supports", "Create connected resources", "Reflect and refine"];
 function PlanningWorkflow() {
   return (
     <article className="planning-workflow" id="planning-workflow" aria-labelledby="workflow-title">
       <div className="workflow-copy">
         <p className="eyebrow">Planning in practice</p>
         <h3 id="workflow-title">AI-Supported EAL Planning Workflow</h3>
-        <p>I designed this six-step workflow to bring continuity to AI-supported EAL planning. It connects curriculum, WIDA standards, and learners’ language strengths with consistent scaffolds and resources that work together.</p>
-        <p>Teacher judgment guides each stage. Reflection on what happens in the classroom shapes the next plan.</p>
+        <p>A six-step workflow that connects curriculum, WIDA standards, and learners’ language strengths. Teacher judgment guides each stage; classroom reflection shapes the next plan.</p>
         <a className="button workflow-link" href={asset("resources/ai-supported-eal-planning-workflow.pdf")}>Read the workflow (PDF) <span aria-hidden="true">↗</span></a>
         <small className="workflow-format">8-page illustrated guide · For teachers and EAL teams</small>
       </div>
-      <figure className="workflow-preview">
-        <img src={asset("resources/ai-supported-eal-planning-workflow-preview.jpg")} alt="Overview of the six-step workflow: set up the planning space, ground the work, profile the learners, define consistent supports, create connected resources, and reflect and refine." width="720" height="900" loading="lazy" />
-        <figcaption>The six steps connect through an ongoing reflective feedback loop.</figcaption>
-      </figure>
+      <ol className="workflow-steps">{workflowSteps.map((step) => <li key={step}>{step}</li>)}</ol>
     </article>
   );
 }
 
-const focus = [
-  { title: "Teacher development", description: "Design professional learning that helps teachers notice language and act on it.", evidence: "100+ teachers trained in Seoul · 5–6 PD sessions led at SSIS" },
-  { title: "Family partnership", description: "Make language development easier for families to understand and support at home.", evidence: "Monthly subject word banks sent home · Family guide in 7 languages" },
-  { title: "Practical tools", description: "Build tools that turn language research into classroom-ready support.", evidence: "5 tools built · 3 in use at SSIS" },
-  { title: "Evidence into action", description: "Use assessment data and research to guide decisions.", evidence: "MLRC action-research capstone on WIDA scores · 2 years as an iTEP proficiency rater" },
-];
 const approach = [
   { title: "Find the friction", description: "Start from a recurring problem teachers or families actually face." },
   { title: "Ground it in research", description: "Draw on second-language acquisition, WIDA, and UDL." },
@@ -317,9 +304,8 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">{profileLabel}</p>
           <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
-          <p className="hero-intro">I'm an EAL specialist with 17 years in language education across Korea and China. I design tools, training, and family resources, many of them AI-powered, that turn language research into what teachers and families can use on Monday.</p>
+          <p className="hero-intro">I design tools, training, and family resources, many of them AI-powered, that turn language research into what teachers and families can use on Monday.</p>
           <div className="hero-actions"><a className="button" href="#work">Explore the work <span aria-hidden="true">↓</span></a><a className="text-link" href="#approach">See my approach <span aria-hidden="true">↗</span></a></div>
-          <a className="hero-person" href="#about"><img src={asset("federico-orozco-headshot.jpeg")} alt="" width="64" height="64" /><span><strong>Federico Orozco</strong><small>{profileLabel}</small><small>17 years in language education across Korea and China.</small></span></a>
         </div>
         <Ecosystem />
       </section>
@@ -328,25 +314,14 @@ function App() {
       </section>
       <section className="point-of-view section container" aria-labelledby="point-title">
         <p className="eyebrow section-label">Point of view</p>
-        <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2><p className="section-description">Good support does not simplify the learner. It opens the path into rigorous learning—and gives the people around that learner clearer ways to help.</p></div>
+        <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Five projects, five ways to support multilingual learners.</h2></div><p>Tools and resources shaped by classroom teaching, teacher learning, and conversations with families.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Five projects, five ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at SSIS.</p></div>
         <ProjectRows />
       </section>
       <ClassroomResources />
       <Testimonials />
-      <section className="focus-section section container" id="leadership" aria-labelledby="focus-title">
-        <div className="section-heading"><div><p className="eyebrow">Leadership focus</p><h2 id="focus-title">From experience to shared practice.</h2></div><p>Teacher learning, family partnership, and tools built around the needs of a school.</p></div>
-        <div className="focus-grid">{focus.map((item) => <article key={item.title}><h3>{item.title}</h3><p>{item.description}</p><small>{item.evidence}</small></article>)}</div>
-      </section>
-      <section className="capstone-section section container" id="research" aria-labelledby="capstone-title">
-        <p className="eyebrow section-label">Research &amp; capstone</p>
-        <div className="capstone-layout"><div><p className="eyebrow">MLRC Action Research Capstone</p><h2 id="capstone-title">From scores to shared understanding.</h2><p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
-          <div className="capstone-actions"><a className="button" href={asset("resources/suzhou-singapore-mlrc-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div></div>
-          <aside className="capstone-note"><p className="eyebrow">Research in practice</p><p>Making language-development information easier to understand and use.</p><small>Suzhou Singapore International School</small></aside>
-        </div>
-      </section>
       <section className="approach-band" id="approach" aria-labelledby="approach-title">
         <div className="section container">
           <p className="eyebrow">Approach</p>
@@ -355,8 +330,17 @@ function App() {
           <PlanningWorkflow />
         </div>
       </section>
+      <section className="capstone-section section container" id="research" aria-labelledby="capstone-title">
+        <div className="capstone-layout">
+          <p className="eyebrow">Research · MLRC action-research capstone</p>
+          <h2 id="capstone-title">From scores to shared understanding.</h2>
+          <p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
+          <div className="capstone-actions"><a className="button" href={asset("resources/suzhou-singapore-mlrc-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div>
+          <small className="capstone-school">Suzhou Singapore International School</small>
+        </div>
+      </section>
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
-        <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>17 years in language education: teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink experience /></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
         <div className="experience-grid">
           <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo">{role.logo ? <img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /> : <span>{role.tile}</span>}</div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p></div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
           <div className="education-column"><h3 className="eyebrow column-label">Education &amp; professional learning</h3><h4 className="group-title">Degrees</h4>

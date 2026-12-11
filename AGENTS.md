@@ -13,7 +13,9 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 ## Positioning
 
 - Lead with EAL expertise, learning design, teacher development, family partnership, and evidence-informed practice.
-- Keep the page order: hero, proof strip, point of view, work, leadership focus, research/capstone, approach, experience/credentials, about/contact, footer.
+- Keep the page order: hero, proof strip, point of view, work, classroom resources, approach (with the planning workflow), research/capstone, experience/credentials, about/contact, footer. Leadership-focus evidence now lives in the project rows and the experience timeline rather than in its own section.
+- Keep proof lines (evidence, dates, outcomes) readable: at least ~13px and navy, not muted footnote text.
+- The CV link only requests the CV by email; do not add logic that publishes a CV file automatically.
 - Use one shared .container for gutters and maximum width. Remove section numbers rather than showing an incomplete sequence.
 - Keep the hero center label fixed as “The learner”; give the hero CTA room in the first desktop viewport.
 - Present apps and tools as leadership case studies and evidence of systems thinking—not as a software marketplace.

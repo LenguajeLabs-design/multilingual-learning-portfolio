@@ -10,11 +10,11 @@
   .ecosystem-node strong { font-size: .7rem; }
   .ecosystem-node small { font-size: .6rem; }
   .node-index { flex-basis: 24px; height: 24px; font-size: .55rem; }
-  .section-heading, .capstone-layout, .about-section { gap: 3rem; }
+  .section-heading, .about-section { gap: 3rem; }
+  .resource-list { grid-template-columns: 1fr; max-width: 44rem; }
   .case-study-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1rem 2rem; }
   .case-study-actions { grid-column: 2; align-items: flex-start; flex-direction: row; flex-wrap: wrap; gap: .5rem 1.25rem; }
   .case-study-contribution { padding-left: 0; border: 0; }
-  .focus-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
   .experience-grid { gap: 2.5rem; }
   .site-footer { grid-template-columns: 1fr 1fr; }
   .footer-contact { grid-column: 1 / -1; flex-direction: row; gap: 2rem; }
@@ -27,7 +27,7 @@
   .header-contact { grid-column: 2; grid-row: 1; min-height: 32px; }
   .hero h1 { font-size: 3.1rem; }
   .hero { padding-block: 2.5rem; gap: 1.5rem; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-  .hero-intro { font-size: .85rem; }
+  .hero-intro { font-size: .95rem; }
   .hero-eyebrow { font-size: .58rem; gap: .5rem; }
   .hero-eyebrow::before { flex-basis: 1rem; }
   .hero-actions { gap: .5rem 1rem; }
@@ -39,17 +39,15 @@
   .ecosystem-thought { font-size: .68rem; min-height: 4.3rem; margin-top: 1rem; }
   .proof-strip > div { padding-inline: 1.25rem; }
   .proof-strip strong { font-size: 2.4rem; }
-  .proof-strip span { font-size: .55rem; }
+  .proof-strip span { font-size: .62rem; }
   .point-of-view { grid-template-columns: 1fr; gap: 1.25rem; }
   .section-heading { gap: 2rem; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .section-heading > p, .section-heading > div > p:not(.eyebrow) { font-size: .85rem; }
   .case-study-row h3 { font-size: 1.3rem; }
   .project-logo { flex-basis: 64px; width: 64px; height: 64px; padding: 7px; border-radius: 14px; }
   .case-study-identity { gap: .9rem; }
-  .project-description { font-size: .74rem; }
+  .project-description { font-size: .86rem; }
   .resource-list { grid-template-columns: 1fr; }
-  .capstone-layout { grid-template-columns: 1fr; gap: 2rem; }
-  .capstone-note { max-width: 32rem; }
   .approach-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2rem; }
   .experience-grid { grid-template-columns: 1fr; gap: 2.5rem; }
   .about-section { gap: 2rem; grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
@@ -75,9 +73,7 @@
   .hero h1 em { padding-left: .04em; }
   .hero-eyebrow { font-size: .59rem; letter-spacing: .09em; align-items: flex-start; }
   .hero-eyebrow::before { align-self: auto; margin-top: .7em; }
-  .hero-intro { font-size: .88rem; }
-  .hero-person { margin-top: 1.25rem; }
-  .hero-person small { font-size: .61rem; }
+  .hero-intro { font-size: .98rem; }
   .ecosystem-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ecosystem-node { gap: .6rem; padding: .7rem; }
   .ecosystem-thought { min-height: 3rem; max-width: 30rem; margin-top: .7rem; }
@@ -86,7 +82,7 @@
   .proof-strip > div:nth-child(odd) { padding-left: 0; }
   .proof-strip > div:nth-child(even) { border-left: 1px solid var(--line); }
   .proof-strip > div:nth-child(n+3) { border-top: 1px solid var(--line); }
-  .proof-strip span { max-width: 23ch; font-size: .54rem; }
+  .proof-strip span { max-width: 23ch; font-size: .62rem; }
   .point-of-view h2 { font-size: 1.95rem; }
   .section-description { font-size: .88rem; }
   .section-heading { grid-template-columns: 1fr; gap: 1rem; margin-bottom: 1.75rem; }
@@ -94,31 +90,28 @@
   .case-study-row { grid-template-columns: 1fr; padding-block: 1.5rem; gap: 1rem; }
   .case-study-row h3 { font-size: 1.45rem; }
   .case-study-contribution { padding-left: 0; }
-  .case-study-contribution .eyebrow { font-size: .54rem; }
+  .case-study-contribution .eyebrow { font-size: .62rem; }
   .case-study-contribution > p:not(.eyebrow) { font-size: 1.15rem; }
   .case-study-contribution > small { margin-top: .4rem; }
   .case-study-actions { grid-column: auto; flex-direction: row; align-items: center; gap: 1.25rem; }
   .project-link, .download-link { min-height: 36px; }
   .project-description { max-width: 30ch; }
-  .focus-grid { gap: 1.5rem; }
-  .focus-grid h3 { font-size: 1.35rem; }
-  .focus-grid p { font-size: .78rem; }
-  .focus-grid small { font-size: .63rem; padding-top: .85rem; }
-  .capstone-layout { gap: 1.75rem; }
+  .capstone-layout { align-items: flex-start; text-align: left; }
+  .capstone-actions { justify-content: flex-start; }
+  .point-of-view { padding-block: 4rem; }
   .capstone-actions { gap: .65rem; }
   .capstone-actions .text-link { font-size: .72rem; white-space: normal; }
-  .capstone-note > p:not(.eyebrow) { max-width: none; font-size: 1.35rem; }
   .approach-grid { gap: 1.5rem; }
   .approach-grid h3 { font-size: 1.25rem; }
-  .approach-grid p { font-size: .76rem; }
-  .planning-workflow { grid-template-columns: 1fr; gap: 1.75rem; margin-top: 2rem; padding-top: 2rem; }
+  .approach-grid p { font-size: .84rem; }
+  .planning-workflow { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; padding-top: 3rem; }
   .workflow-copy > p:not(.eyebrow) { font-size: .88rem; }
-  .workflow-preview { max-width: 22rem; justify-self: start; }
+  .workflow-steps li { font-size: 1.1rem; padding-block: .8rem; }
   .timeline li { grid-template-columns: 60px minmax(0, 1fr); gap: .9rem; padding-bottom: 1.75rem; }
   .experience-logo { width: 60px; height: 60px; }
   .timeline h4 { font-size: 1.4rem; }
-  .role-date { font-size: .58rem; }
-  .role-description { font-size: .79rem; }
+  .role-date { font-size: .7rem; }
+  .role-description { font-size: .86rem; }
   .about-section { grid-template-columns: 1fr; gap: 2rem; }
   .about-portrait { max-width: 245px; }
   .about-section h2 { font-size: 2.3rem; }
