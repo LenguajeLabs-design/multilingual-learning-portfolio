@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 import "./compact-ui.css";
@@ -6,9 +6,100 @@ import "./compact-ui.css";
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
 const cvRequest = `mailto:${contactEmail}?subject=CV%20request`;
+const cvDownload = asset("resources/federico-orozco-cv.pdf");
 const linkedIn = "https://www.linkedin.com/in/federico-orozco-m-a-687b5431/";
 const profileLabel = "EAL Specialist · Learning Designer";
 const summary = "I design practical tools, teacher learning, and family resources, many of them AI-powered, that help schools serve multilingual learners.";
+
+function CvLink({ experience = false }: { experience?: boolean }) {
+  return <a className={experience ? "text-link resume-link" : undefined} href={__CV_AVAILABLE__ ? cvDownload : cvRequest} download={__CV_AVAILABLE__ || undefined}>
+    {__CV_AVAILABLE__ ? "Download CV" : experience ? "Full CV available on request" : "Request CV"}
+    {(__CV_AVAILABLE__ || experience) && <> <span aria-hidden="true">{__CV_AVAILABLE__ ? "↓" : "↗"}</span></>}
+  </a>;
+}
+
+function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const destinationRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
+  useLayoutEffect(() => {
+    if (!menuOpen) return;
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const previous = { position: body.style.position, top: body.style.top, width: body.style.width, overflow: body.style.overflow };
+    const background = Array.from(document.querySelectorAll<HTMLElement>("main, .site-footer, .skip-link"));
+    const previousInert = background.map((element) => element.inert);
+    Object.assign(body.style, { position: "fixed", top: `-${scrollY}px`, width: "100%", overflow: "hidden" });
+    background.forEach((element) => { element.inert = true; });
+    headerRef.current?.querySelector<HTMLAnchorElement>(".mobile-nav a")?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+      } else if (event.key === "Tab") {
+        const controls = Array.from(headerRef.current?.querySelectorAll<HTMLElement>("a[href], button") ?? []).filter((element) => element.getClientRects().length > 0);
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      Object.assign(body.style, previous);
+      background.forEach((element, index) => { element.inert = previousInert[index]; });
+      window.scrollTo(0, scrollY);
+      const returnFocus = window.matchMedia("(min-width: 768px)").matches
+        ? headerRef.current?.querySelector<HTMLAnchorElement>(".main-nav a") : menuButtonRef.current;
+      returnFocus?.focus({ preventScroll: true });
+      const destination = destinationRef.current;
+      destinationRef.current = null;
+      if (destination) {
+        window.history.pushState(null, "", destination);
+        const target = document.getElementById(destination.slice(1));
+        if (target) {
+          const previousTabIndex = target.getAttribute("tabindex");
+          target.tabIndex = -1;
+          target.scrollIntoView();
+          target.focus({ preventScroll: true });
+          target.addEventListener("blur", () => {
+            if (previousTabIndex === null) target.removeAttribute("tabindex");
+            else target.setAttribute("tabindex", previousTabIndex);
+          }, { once: true });
+        }
+      }
+    };
+  }, [menuOpen]);
+
+  const closeOnLink = (event: MouseEvent<HTMLElement>) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!link || !menuOpen) return;
+    if (link.getAttribute("href")?.startsWith("#") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+      event.preventDefault();
+      destinationRef.current = link.hash;
+    }
+    setMenuOpen(false);
+  };
+
+  return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
+    <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
+    <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><CvLink /></nav>
+    <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
+    <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
+    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><CvLink /><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
+  </header>;
+}
 
 const ecosystemNodes = [
   { id: "students", label: "Students", verb: "Participate", thought: "Open access without lowering the thinking." },
@@ -50,18 +141,18 @@ const projects = [
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
   {
-    name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
-    href: "https://www.mymultilingualfamily.com/", action: "Open project",
-    description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
-    evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
-    screenshot: "family-guide.png",
-  },
-  {
     name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
+  },
+  {
+    name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
+    href: "https://www.mymultilingualfamily.com/", action: "Open project",
+    description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
+    evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
+    screenshot: "family-guide.png",
   },
   {
     name: "The Language Support Toolkit", status: "Live", audience: "Teachers", logo: "language-support-toolkit-logo.png",
@@ -104,6 +195,7 @@ const books = [
     title: "Word Bank Games",
     description: "50 low-prep vocabulary games for elementary multilingual learners, with scaffolds for WIDA levels 2–3, a game picker, and printable templates.",
     cover: "word-bank-games-cover.jpg",
+    alt: "Cover of Word Bank Games, a free handbook of 50 vocabulary games for elementary multilingual learners",
     pdf: "word-bank-games.pdf",
   },
 ];
@@ -118,7 +210,7 @@ function ClassroomResources() {
       <div className="resource-list">
         {books.map((book) => (
           <article className="resource-item" key={book.title}>
-            <img className="resource-image" src={asset(`resources/${book.cover}`)} alt="" width="340" height="480" loading="lazy" />
+            <img className="resource-image" src={asset(`resources/${book.cover}`)} alt={book.alt} width="340" height="480" loading="lazy" />
             <div className="resource-copy">
               <p className="eyebrow">Free teacher handbook</p>
               <h3>{book.title}</h3>
@@ -162,6 +254,25 @@ function Testimonials() {
     <figure key={item.name}><blockquote>{item.quote}</blockquote><figcaption>{item.name} · {item.role}</figcaption></figure>)}</aside>;
 }
 
+function PlanningWorkflow() {
+  return (
+    <article className="planning-workflow" id="planning-workflow" aria-labelledby="workflow-title">
+      <div className="workflow-copy">
+        <p className="eyebrow">Planning in practice</p>
+        <h3 id="workflow-title">AI-Supported EAL Planning Workflow</h3>
+        <p>I designed this six-step workflow to bring continuity to AI-supported EAL planning. It connects curriculum, WIDA standards, and learners’ language strengths with consistent scaffolds and resources that work together.</p>
+        <p>Teacher judgment guides each stage. Reflection on what happens in the classroom shapes the next plan.</p>
+        <a className="button workflow-link" href={asset("resources/ai-supported-eal-planning-workflow.pdf")}>Read the workflow (PDF) <span aria-hidden="true">↗</span></a>
+        <small className="workflow-format">8-page illustrated guide · For teachers and EAL teams</small>
+      </div>
+      <figure className="workflow-preview">
+        <img src={asset("resources/ai-supported-eal-planning-workflow-preview.jpg")} alt="Overview of the six-step workflow: set up the planning space, ground the work, profile the learners, define consistent supports, create connected resources, and reflect and refine." width="720" height="900" loading="lazy" />
+        <figcaption>The six steps connect through an ongoing reflective feedback loop.</figcaption>
+      </figure>
+    </article>
+  );
+}
+
 const focus = [
   { title: "Teacher development", description: "Design professional learning that helps teachers notice language and act on it.", evidence: "100+ teachers trained in Seoul · 5–6 PD sessions led at SSIS" },
   { title: "Family partnership", description: "Make language development easier for families to understand and support at home.", evidence: "Monthly subject word banks sent home · Family guide in 7 languages" },
@@ -169,10 +280,10 @@ const focus = [
   { title: "Evidence into action", description: "Use assessment data and research to guide decisions.", evidence: "MLRC action-research capstone on WIDA scores · 2 years as an iTEP proficiency rater" },
 ];
 const approach = [
-  { title: "Find the friction", description: "start from a recurring problem teachers or families actually face." },
-  { title: "Ground it in research", description: "draw on second-language acquisition, WIDA, and UDL." },
-  { title: "Build with teachers", description: "prototype quickly and test it in real classrooms." },
-  { title: "Refine and share", description: "improve from feedback and make it easy for others to use." },
+  { title: "Find the friction", description: "Start from a recurring problem teachers or families actually face." },
+  { title: "Ground it in research", description: "Draw on second-language acquisition, WIDA, and UDL." },
+  { title: "Build with teachers", description: "Prototype quickly and test it in real classrooms." },
+  { title: "Refine and share", description: "Improve from feedback and make it easy for others to use." },
 ];
 const roles = [
   { date: "2022 — Present · China", title: "EAL Specialist Teacher", school: "Suzhou Singapore International School", tile: "SSIS",
@@ -200,11 +311,7 @@ function App() {
       email: `mailto:${contactEmail}`, sameAs: [linkedIn],
     }) }} />
     <a className="skip-link" href="#work">Skip to selected work</a>
-    <header className="site-header container" id="top">
-      <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
-      <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><a href={cvRequest}>Request CV</a></nav>
-      <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
-    </header>
+    <SiteHeader />
     <main>
       <section className="hero container" aria-labelledby="hero-title">
         <div className="hero-copy">
@@ -240,9 +347,16 @@ function App() {
           <aside className="capstone-note"><p className="eyebrow">Research in practice</p><p>Making language-development information easier to understand and use.</p><small>Suzhou Singapore International School</small></aside>
         </div>
       </section>
-      <section className="approach-band" id="approach" aria-labelledby="approach-title"><div className="section container"><p className="eyebrow">Approach</p><h2 id="approach-title">Find the friction. Make the next move visible.</h2><ol className="approach-grid">{approach.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol></div></section>
+      <section className="approach-band" id="approach" aria-labelledby="approach-title">
+        <div className="section container">
+          <p className="eyebrow">Approach</p>
+          <h2 id="approach-title">Find the friction. Make the next move visible.</h2>
+          <ol className="approach-grid">{approach.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
+          <PlanningWorkflow />
+        </div>
+      </section>
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
-        <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>17 years in language education: teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><a className="text-link resume-link" href={cvRequest}>Full CV available on request <span aria-hidden="true">↗</span></a></div></div>
+        <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>17 years in language education: teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink experience /></div></div>
         <div className="experience-grid">
           <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo">{role.logo ? <img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /> : <span>{role.tile}</span>}</div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p></div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
           <div className="education-column"><h3 className="eyebrow column-label">Education &amp; professional learning</h3><h4 className="group-title">Degrees</h4>
