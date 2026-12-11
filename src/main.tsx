@@ -133,19 +133,19 @@ function Ecosystem() {
 
 const projects = [
   {
+    name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
+    description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
+    evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
+    // TODO: Add an authentic Scaffold screenshot.
+  },
+  {
     name: "LinguaFlow Teacher", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
     contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at SSIS.",
     download: "resources/linguaflow-teacher-introduction.pdf",
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
-  },
-  {
-    name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
-    href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
-    description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
-    evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
-    // TODO: Add an authentic Scaffold screenshot.
   },
   {
     name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
