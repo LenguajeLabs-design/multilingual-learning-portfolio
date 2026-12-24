@@ -133,14 +133,14 @@ function Ecosystem() {
 
 const projects = [
   {
-    name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    name: "Scaffold", role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
   },
   {
-    name: "LinguaFlow Teacher", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
+    name: "LinguaFlow Teacher", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
     contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at an international school.",
@@ -148,7 +148,7 @@ const projects = [
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
   {
-    name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
+    name: "My Multilingual Family", role: "Designed and built by Federico", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
     href: "https://www.mymultilingualfamily.com/", action: "Open project",
     description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
     evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
@@ -175,7 +175,7 @@ function ProjectRows() {
       <div className="case-study-identity">
         <div className="project-logo"><img src={asset(project.logo)} alt={`${project.name} logo`} width="72" height="72" /></div>
         <div><p className="project-status"><i className={project.status === "Live beta" ? "is-beta" : ""} aria-hidden="true" />{project.status}<span>·</span>{project.audience}</p>
-          <h3>{project.name}</h3><p className="project-description">{project.description}</p></div>
+          <h3>{project.name}</h3><p className="project-description">{project.description}</p>{project.role && <p className="project-role">{project.role}</p>}</div>
       </div>
       <div className="case-study-contribution">
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
