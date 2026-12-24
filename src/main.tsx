@@ -91,10 +91,10 @@ function SiteHeader() {
 
   return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
     <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
-    <nav className="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a></nav>
+    <nav className="main-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#about">About</a></nav>
     <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
-    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#work">Work</a><a href="#resources">Resources</a><a href="#approach">Approach</a><a href="#experience">Experience</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
+    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
   </header>;
 }
 
@@ -280,7 +280,8 @@ const approach = [
   { title: "Build with teachers", description: "Prototype quickly and test it in real classrooms." },
   { title: "Refine and share", description: "Improve from feedback and make it easy for others to use." },
 ];
-const roles = [
+// TODO: Add the school profile of Federico's EAL teaching to the first role as feature: { label, href } once the link is supplied.
+const roles: { date: string; title: string; school: string; logo: string; description: string; feature?: { label: string; href: string } }[] = [
   { date: "2022 — Present · China", title: "EAL Specialist Teacher", school: "Suzhou Singapore International School", logo: "credentials/ssis.png",
     description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles." },
   { date: "2019 — 2022 · South Korea", title: "5th Grade English Teacher", school: "Kyungbok Elementary", logo: "credentials/kyungbok.png",
@@ -307,51 +308,26 @@ function App() {
       worksFor: { "@type": "EducationalOrganization", name: "Suzhou Singapore International School" },
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nova Southeastern University" }, { "@type": "CollegeOrUniversity", name: "University of Illinois Chicago" }],
     }) }} />
-    <a className="skip-link" href="#work">Skip to selected work</a>
+    <a className="skip-link" href="#experience">Skip to experience</a>
     <SiteHeader />
     <main>
       <section className="hero container" aria-labelledby="hero-title">
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">{profileLabel}</p>
           <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
-          <p className="hero-intro">I design tools, training, and family resources, many of them AI-powered, that turn language research into what teachers and families can use on Monday.</p>
-          <div className="hero-actions"><a className="button" href="#work">Explore the work <span aria-hidden="true">↓</span></a><a className="text-link" href="#approach">See my approach <span aria-hidden="true">↗</span></a></div>
+          <p className="hero-intro">An EAL specialist with 17 years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
+          <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
+          <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE Professional Education</p>
         </div>
         <Ecosystem />
       </section>
       <section className="proof-strip container" aria-label="Experience and work in numbers">
         {[["17", "years in language education"], ["20,000+", "students taught"], ["100+", "Korean English teachers trained"], ["7", "languages in the family guide"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
-      <section className="point-of-view section container" aria-labelledby="point-title">
-        <p className="eyebrow section-label">Point of view</p>
-        <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
-      </section>
-      <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at an international school.</p></div>
-        <ProjectRows />
-      </section>
-      <ClassroomResources />
-      <Testimonials />
-      <section className="approach-band" id="approach" aria-labelledby="approach-title">
-        <div className="section container">
-          <p className="eyebrow">Approach</p>
-          <h2 id="approach-title">Find the friction. Make the next move visible.</h2>
-          <ol className="approach-grid">{approach.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
-          <PlanningWorkflow />
-        </div>
-      </section>
-      <section className="capstone-section section container" id="research" aria-labelledby="capstone-title">
-        <div className="capstone-layout">
-          <p className="eyebrow">Research · MLRC action-research capstone</p>
-          <h2 id="capstone-title">From scores to shared understanding.</h2>
-          <p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
-          <div className="capstone-actions"><a className="button" href={asset("resources/mlrc-action-research-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div>
-        </div>
-      </section>
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
         <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
         <div className="experience-grid">
-          <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo"><img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /></div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p></div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
+          <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo"><img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /></div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p>{role.feature && <a className="role-feature" href={role.feature.href}>{role.feature.label} <span aria-hidden="true">↗</span></a>}</div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
           <div className="education-column"><h3 className="eyebrow column-label">Education &amp; professional learning</h3><h4 className="group-title">Degrees</h4>
             <div className="degree"><img src={asset("credentials/nsu.png")} alt="Nova Southeastern University logo" width="64" height="64" /><div><h5>Master of Arts in TEFL</h5><p>Nova Southeastern University</p><small>2012 — 2014</small></div></div>
             <div className="degree"><img src={asset("credentials/uic.png")} alt="University of Illinois Chicago logo" width="64" height="64" /><div><h5>Bachelor's Degree, Italian Studies</h5><p>University of Illinois Chicago</p><small>2000 — 2005</small></div></div>
@@ -361,11 +337,47 @@ function App() {
           </div>
         </div>
       </section>
+      <section className="point-of-view section container" aria-labelledby="point-title">
+        <p className="eyebrow section-label">Point of view</p>
+        <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
+      </section>
+      <section className="work-section section container" id="work" aria-labelledby="work-title">
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at an international school.</p></div>
+        <ProjectRows />
+      </section>
+      <section className="approach-band" id="approach" aria-labelledby="approach-title">
+        <div className="section container">
+          <p className="eyebrow">Approach</p>
+          <h2 id="approach-title">Find the friction. Make the next move visible.</h2>
+          <ol className="approach-grid">{approach.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
+          <PlanningWorkflow />
+        </div>
+      </section>
+      <ClassroomResources />
+      <Testimonials />
+      <section className="capstone-section section container" id="research" aria-labelledby="capstone-title">
+        <div className="capstone-layout">
+          <p className="eyebrow">Research · MLRC action-research capstone</p>
+          <h2 id="capstone-title">From scores to shared understanding.</h2>
+          <p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
+          <div className="capstone-actions"><a className="button" href={asset("resources/mlrc-action-research-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
       <section className="about-section section container" id="about" aria-labelledby="about-title">
         <div className="about-portrait"><img src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" loading="lazy" /></div><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
           <p className="section-description">I'm an EAL specialist and learning designer with 17 years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
           <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
-          <div className="about-links"><a className="button" href={`mailto:${contactEmail}`}>Start a conversation <span aria-hidden="true">↗</span></a><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a><a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+        </div>
+      </section>
+      <section className="contact-band" id="contact" aria-labelledby="contact-title">
+        <div className="section container contact-layout">
+          <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let’s talk about multilingual learners <em>at your school.</em></h2></div>
+          <div className="contact-actions">
+            <p>A short email is the best way to reach me. My full CV is available on request.</p>
+            <a className="button contact-button" href={`mailto:${contactEmail}`}>Email Federico <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={cvRequest}>Request the full CV <span aria-hidden="true">↗</span></a>
+            <a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
       </section>
     </main>
