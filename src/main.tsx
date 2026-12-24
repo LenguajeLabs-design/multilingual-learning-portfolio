@@ -130,7 +130,7 @@ function Ecosystem() {
 
 const projects = [
   {
-    name: "Scaffold", role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg" }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
@@ -164,19 +164,27 @@ const projects = [
     description: "A co-created guide for navigating classroom decisions.", contribution: "Co-create guidance teachers can use.",
     // TODO: Add verified evidence and an authentic Classroom Compass screenshot.
   },
+  {
+    name: "Multilingual Minded", status: "Live", audience: "Teachers", monogram: "MM",
+    href: "https://lenguajelabs-design.github.io/Multilingual-Minded/", action: "Open project",
+    description: "Classroom support for multilingual learners who may also be neurodivergent. Free for teachers.",
+    contribution: "Bring EAL and learning support into one conversation.",
+    // TODO: Replace the monogram with the real logo; confirm Federico's role and add verified evidence.
+  },
 ];
 
 function ProjectRows() {
   return <div className="case-study-list">{projects.map((project) => (
     <article className="case-study-row" key={project.name}>
       <div className="case-study-identity">
-        <div className="project-logo"><img src={asset(project.logo)} alt={`${project.name} logo`} width="72" height="72" /></div>
+        <div className="project-logo">{project.logo ? <img src={asset(project.logo)} alt={`${project.name} logo`} width="72" height="72" /> : <span aria-hidden="true">{project.monogram}</span>}</div>
         <div><p className="project-status"><i className={project.status === "Live beta" ? "is-beta" : ""} aria-hidden="true" />{project.status}<span>·</span>{project.audience}</p>
           <h3>{project.name}</h3><p className="project-description">{project.description}</p>{project.role && <p className="project-role">{project.role}</p>}</div>
       </div>
       <div className="case-study-contribution">
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
         {project.evidence && <small>{project.evidence}</small>}
+        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width="720" height="1280" aria-label={`${project.name}: 30-second film`}><source src={asset(project.film.src)} type="video/mp4" /></video><figcaption>Watch the 30-second film</figcaption></figure>}
         {project.screenshot && <details className="project-preview"><summary>View the tool</summary><img src={asset(project.screenshot)} alt="My Multilingual Family interface showing the six WIDA levels" width="1280" height="977" loading="lazy" /></details>}
       </div>
       <div className="case-study-actions">
@@ -319,7 +327,7 @@ function App() {
         <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Five projects, five ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at an international school.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at an international school.</p></div>
         <ProjectRows />
       </section>
       <ClassroomResources />
