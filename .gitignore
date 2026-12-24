@@ -7,3 +7,5 @@ dist/
 # Local document originals and editing previews must not be published.
 /docs/reference/
 /tmp/
+
+node_modules
