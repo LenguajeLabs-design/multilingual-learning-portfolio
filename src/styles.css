@@ -274,3 +274,5 @@ em { font-weight: 400; }
 .language-list strong { display: block; font-size: .86rem; font-weight: 600; }
 .language-list span { display: block; margin-top: .15rem; color: var(--muted); font-size: .72rem; }
 .about-languages { margin-top: .6rem; padding-left: .75rem; border-left: 2px solid var(--gold); font-size: .9rem; font-weight: 500; }
+.qualification-list li { display: inline-flex; align-items: center; gap: .55rem; }
+.qualification-list img { height: 20px; width: auto; }

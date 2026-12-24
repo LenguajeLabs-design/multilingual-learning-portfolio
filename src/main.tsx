@@ -297,6 +297,11 @@ const roles: { date: string; title: string; school: string; logo: string; descri
   { date: "2009 — 2010 · South Korea", title: "English Teacher", school: "Wonderland Kindergarten, Daegu", logo: "",
     description: "Taught English to kindergarten learners, March 2009 to March 2010." },
 ];
+// To swap or drop the Cambridge logo, change or remove `logo` here.
+const qualifications: { name: string; logo?: string; logoAlt?: string }[] = [
+  { name: "CELTA", logo: "credentials/cambridge-english.png", logoAlt: "Cambridge Assessment English logo" },
+  { name: "Washington, DC teaching license" },
+];
 const symposia = [
   { date: "December 2026", hours: "16 hours" },
   { date: "December 2025", hours: "16 hours" },
@@ -351,7 +356,7 @@ function App() {
             <h4 className="group-title">Professional learning</h4><ul className="course-list"><li className="course-featured"><img className="course-logo" src={asset("credentials/wceps.png")} alt="WCEPS logo" width="56" height="56" /><div><p className="eyebrow">Most recent</p><h5>{courses[0].name}</h5><p>{courses[0].institution}</p><small>{courses[0].year}</small></div></li></ul>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/harvard-gse.png")} alt="Harvard Graduate School of Education logo" width="56" height="56" /><p>Harvard Graduate School of Education<span>Professional Education · Certificates</span></p></div><ul className="course-list">{courses.slice(1).map((course) => <li key={course.name}><h5>{course.name}</h5><p>{course.institution}</p><small>{course.year}</small></li>)}</ul></div>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/mlrc.png")} alt="Multilingual Learning Research Center logo" width="56" height="56" /><p>Multilingual Learning Research Center<span>Research symposium · Attended</span></p></div><ul className="course-list">{symposia.map((item) => <li key={item.date}><h5>MLRC Research Symposium</h5><p>Action research and practices for improving outcomes for multilingual learners · {item.hours}</p><small>{item.date}</small></li>)}</ul></div>
-            <h4 className="group-title">Licenses &amp; certificates</h4><ul className="qualification-list"><li>CELTA</li><li>Washington, DC teaching license</li></ul>
+            <h4 className="group-title">Licenses &amp; certificates</h4><ul className="qualification-list">{qualifications.map((item) => <li key={item.name}>{item.logo && <img src={asset(item.logo)} alt={item.logoAlt} height="20" />}{item.name}</li>)}</ul>
             <h4 className="group-title">Safeguarding &amp; wellbeing training</h4><ul className="plain-list">{safeguarding.map((item) => <li key={item}>{item}</li>)}</ul>
             <h4 className="group-title">Languages</h4><ul className="language-list">{languages.map(([name, level]) => <li key={name}><strong>{name}</strong><span>{level}</span></li>)}</ul>
           </div>
