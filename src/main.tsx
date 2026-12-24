@@ -159,7 +159,7 @@ const projects = [
     // TODO: Add verified evidence and an authentic Language Support Toolkit screenshot.
   },
   {
-    name: "Classroom Compass", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
+    name: "Classroom Compass", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
     href: "https://lenguajelabs-design.github.io/classroom-compass/", action: "Open project",
     description: "A co-created guide for navigating classroom decisions.", contribution: "Co-create guidance teachers can use.",
     // TODO: Add verified evidence and an authentic Classroom Compass screenshot.
@@ -294,9 +294,8 @@ const roles: { date: string; title: string; school: string; logo: string; descri
     description: "Scored spoken English for the ECAT assessment using standardized rubrics, with ongoing calibration for inter-rater reliability." },
   { date: "2011 — 2019 · South Korea", title: "Head Teacher Trainer", school: "Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
     description: "Taught intensive English programs for students, then moved into teacher training: trained 100+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers." },
-  // TODO: Uncomment once the job title and dates are confirmed. Logo optional (falls back to none).
-  // { date: "2009 — ? · South Korea", title: "TITLE TO CONFIRM", school: "Wonderland Kindergarten, Daegu", logo: "",
-  //   description: "" },
+  { date: "2009 — 2010 · South Korea", title: "English Teacher", school: "Wonderland Kindergarten, Daegu", logo: "",
+    description: "Taught English to kindergarten learners, March 2009 to March 2010." },
 ];
 const symposia = [
   { date: "December 2026", hours: "16 hours" },
