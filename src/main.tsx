@@ -308,7 +308,7 @@ const safeguarding = [
 ];
 const languages = [["English", "Native or bilingual"], ["Spanish", "Native or bilingual"], ["Italian", "Elementary"], ["Korean", "Elementary"], ["Chinese", "Elementary"]];
 const courses = [
-  { name: "WIDA Writing Institute: Writing with Multilingual Learners in the Elementary Grades", institution: "Wisconsin Center for Education Products and Services (WCEPS), UW–Madison", year: "July 2026" },
+  { name: "WIDA Writing with Multilingual Learners in the Elementary Grades", institution: "WIDA Licensed Workshop · Wisconsin Center for Education Products and Services (WCEPS) · 12 hours", year: "July 2026" },
   { name: "Articulating the Intangibles of Teaching: Aligning Your Purpose and Practice for Instructional Leadership", institution: "Harvard Graduate School of Education, Professional Education certificate", year: "2025" },
   { name: "Universal Design for Learning: Apply", institution: "HGSE Professional Education certificate, with CAST", year: "2025" },
   { name: "Universal Design for Learning: Explore", institution: "HGSE Professional Education certificate", year: "2024" },
