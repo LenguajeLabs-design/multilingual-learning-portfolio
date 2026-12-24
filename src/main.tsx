@@ -198,7 +198,9 @@ function ProjectRows() {
 const books = [
   {
     title: "Word Bank Games",
-    description: "50 low-prep vocabulary games for elementary multilingual learners, with scaffolds for WIDA levels 2–3, a game picker, and printable templates.",
+    subtitle: "50 vocabulary games for multilingual learners in the elementary classroom",
+    meta: "58 pages · Works with any unit word bank · Free to copy and share for classroom use",
+    description: "Low-prep games with scaffolds for WIDA levels 2–3, a game picker, and printable templates. None of them needs special materials.",
     cover: "word-bank-games-cover.jpg",
     alt: "Cover of Word Bank Games, a free handbook of 50 vocabulary games for elementary multilingual learners",
     pdf: "word-bank-games.pdf",
@@ -211,18 +213,20 @@ function ClassroomResources() {
       <div className="section-heading">
         <div><p className="eyebrow">Classroom resources</p><h2 id="resources-title">Handbooks and readers for multilingual classrooms.</h2></div>
       </div>
+      {books.map((book) => (
+        <article className="resource-feature" key={book.title}>
+          <img className="resource-feature-cover" src={asset(`resources/${book.cover}`)} alt={book.alt} width="340" height="480" loading="lazy" />
+          <div className="resource-feature-copy">
+            <p className="eyebrow">Featured · Free teacher handbook</p>
+            <h3>{book.title}</h3>
+            <p className="resource-feature-sub">{book.subtitle}</p>
+            <p>{book.description}</p>
+            <p className="resource-feature-meta">{book.meta}</p>
+            <a className="button" href={asset(`resources/${book.pdf}`)} download aria-label={`Download ${book.title} (PDF)`}>Download the handbook <span aria-hidden="true">↓</span></a>
+          </div>
+        </article>
+      ))}
       <div className="resource-list">
-        {books.map((book) => (
-          <article className="resource-item" key={book.title}>
-            <img className="resource-image" src={asset(`resources/${book.cover}`)} alt={book.alt} width="340" height="480" loading="lazy" />
-            <div className="resource-copy">
-              <p className="eyebrow">Free teacher handbook</p>
-              <h3>{book.title}</h3>
-              <p>{book.description}</p>
-              <a className="project-link" href={asset(`resources/${book.pdf}`)} download aria-label={`Download ${book.title} (PDF)`}>Download PDF <span aria-hidden="true">↓</span></a>
-            </div>
-          </article>
-        ))}
         <article className="resource-item">
           <figure>
             <img className="resource-image" src={asset("resources/space-explorer-moon.jpg")} alt="The near side of Earth's Moon" width="340" height="480" loading="lazy" />
@@ -283,7 +287,7 @@ const approach = [
 // TODO: Add the school profile of Federico's EAL teaching to the first role as feature: { label, href } once the link is supplied.
 const roles: { date: string; title: string; school: string; logo: string; description: string; feature?: { label: string; href: string } }[] = [
   { date: "2022 — Present · China", title: "EAL Specialist Teacher", school: "Suzhou Singapore International School", logo: "credentials/ssis.png",
-    description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles." },
+    description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles. Most recently co-led “Every lesson is a language lesson,” a staff PD session on EAL strategies teachers can use the next day (November 2026)." },
   { date: "2019 — 2022 · South Korea", title: "5th Grade English Teacher", school: "Kyungbok Elementary", logo: "credentials/kyungbok.png",
     description: "Designed communicative, task-based instruction across reading, writing, speaking, and listening." },
   { date: "2017 — 2019 · Remote", title: "English Proficiency Assessment Rater", school: "iTEP International", logo: "credentials/itep.png",

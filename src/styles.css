@@ -140,7 +140,7 @@ em { font-weight: 400; }
 .project-preview summary { width: fit-content; padding-block: .4rem; font-size: .78rem; text-decoration: underline; text-underline-offset: .3em; }
 .project-preview img { margin-top: .5rem; border: 1px solid var(--line); }
 
-.resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+.resource-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
 .resource-item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; gap: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.75rem; }
 .resource-image { width: 100%; aspect-ratio: 340 / 480; object-fit: cover; border: 1px solid var(--line); }
 .resource-item figcaption { margin-top: .35rem; color: var(--muted); font-size: .58rem; }
@@ -256,3 +256,10 @@ em { font-weight: 400; }
 @media (max-width: 800px) { .contact-layout { grid-template-columns: 1fr; } }
 @media print { .contact-band { color: var(--navy); background: #fff; } .contact-band .eyebrow, .contact-band h2 em, .contact-actions p { color: var(--navy); } .contact-button { color: var(--navy); background: #fff; border-color: var(--navy); } }
 .role-feature { display: inline-flex; align-items: center; gap: .4rem; min-height: 36px; margin-top: .6rem; border-bottom: 1px solid var(--gold); font-size: .78rem; font-weight: 600; text-decoration: none; }
+.resource-feature { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); margin-bottom: 3rem; padding: clamp(1.5rem, 3vw, 2.75rem); border: 1px solid var(--line); background: rgba(255, 255, 255, .35); }
+.resource-feature-cover { width: 100%; box-shadow: 0 18px 40px -24px rgba(16, 38, 66, .45); }
+.resource-feature-copy h3 { margin-top: .6rem; font-size: clamp(2.2rem, 3.6vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; }
+.resource-feature-sub { margin-top: .6rem; font: italic 400 1.2rem/1.4 var(--font-display); color: var(--muted); }
+.resource-feature-copy > p:not(.eyebrow):not(.resource-feature-sub):not(.resource-feature-meta) { max-width: 38rem; margin-top: 1rem; color: var(--muted); font-size: .95rem; }
+.resource-feature-meta { margin-block: 1rem 1.5rem; color: var(--navy); font-size: .76rem; font-weight: 600; letter-spacing: .03em; }
+@media (max-width: 600px) { .resource-feature { grid-template-columns: 1fr; padding: 1.25rem; } .resource-feature-cover { max-width: 12rem; } }
