@@ -60,4 +60,3 @@ These captures predate the corrected teaching figures, confirmed email, and CV-o
 - [768px](previews/revision/768-hero.jpg)
 - [390px](previews/revision/390-hero.jpg)
 - [375px](previews/revision/375-hero.jpg)
-- [375px full page](previews/revision/375-full.jpg)
