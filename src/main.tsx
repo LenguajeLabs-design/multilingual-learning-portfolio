@@ -159,7 +159,7 @@ const projects = [
     // TODO: Add verified evidence and an authentic Language Support Toolkit screenshot.
   },
   {
-    name: "Classroom Compass", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
+    name: "Classroom Compass", role: "Co-created with a head of student services", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
     href: "https://lenguajelabs-design.github.io/classroom-compass/", action: "Open project",
     description: "A co-created guide for navigating classroom decisions.", contribution: "Co-create guidance teachers can use.",
     // TODO: Add verified evidence and an authentic Classroom Compass screenshot.
