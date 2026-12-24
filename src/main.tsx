@@ -159,7 +159,7 @@ const projects = [
     // TODO: Add verified evidence and an authentic Language Support Toolkit screenshot.
   },
   {
-    name: "Classroom Compass", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
+    name: "Classroom Compass", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
     href: "https://lenguajelabs-design.github.io/classroom-compass/", action: "Open project",
     description: "A co-created guide for navigating classroom decisions.", contribution: "Co-create guidance teachers can use.",
     // TODO: Add verified evidence and an authentic Classroom Compass screenshot.
@@ -295,6 +295,16 @@ const roles: { date: string; title: string; school: string; logo: string; descri
   { date: "2011 — 2019 · South Korea", title: "Head Teacher Trainer", school: "Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
     description: "Taught intensive English programs for students, then moved into teacher training: trained 100+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers." },
 ];
+const symposia = [
+  { date: "December 2026", hours: "16 hours" },
+  { date: "December 2025", hours: "16 hours" },
+];
+const safeguarding = [
+  "Child Protection for International Schools",
+  "Children's Mental Wellbeing for International Schools",
+  "Artificial Intelligence and Safeguarding: Understanding the Impact on Children",
+];
+const languages = [["English", "Native or bilingual"], ["Spanish", "Native or bilingual"], ["Italian", "Elementary"], ["Korean", "Elementary"], ["Chinese", "Elementary"]];
 const courses = [
   { name: "WIDA Writing Institute: Writing with Multilingual Learners in the Elementary Grades", institution: "Wisconsin Center for Education Products and Services (WCEPS), UW–Madison", year: "July 2026" },
   { name: "Articulating the Intangibles of Teaching: Aligning Your Purpose and Practice for Instructional Leadership", institution: "Harvard Graduate School of Education, Professional Education certificate", year: "2025" },
@@ -310,6 +320,7 @@ function App() {
       url: "https://federicoorozco.co/", jobTitle: profileLabel, description: summary,
       email: `mailto:${contactEmail}`, sameAs: [linkedIn],
       worksFor: { "@type": "EducationalOrganization", name: "Suzhou Singapore International School" },
+      knowsLanguage: ["en", "es", "it", "ko", "zh"],
       alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nova Southeastern University" }, { "@type": "CollegeOrUniversity", name: "University of Illinois Chicago" }],
     }) }} />
     <a className="skip-link" href="#experience">Skip to experience</a>
@@ -335,9 +346,12 @@ function App() {
           <div className="education-column"><h3 className="eyebrow column-label">Education &amp; professional learning</h3><h4 className="group-title">Degrees</h4>
             <div className="degree"><img src={asset("credentials/nsu.png")} alt="Nova Southeastern University logo" width="64" height="64" /><div><h5>Master of Arts in TEFL</h5><p>Nova Southeastern University</p><small>2012 — 2014</small></div></div>
             <div className="degree"><img src={asset("credentials/uic.png")} alt="University of Illinois Chicago logo" width="64" height="64" /><div><h5>Bachelor's Degree, Italian Studies</h5><p>University of Illinois Chicago</p><small>2000 — 2005</small></div></div>
-            <h4 className="group-title">Professional learning</h4><ul className="course-list"><li className="course-featured"><p className="eyebrow">Most recent</p><h5>{courses[0].name}</h5><p>{courses[0].institution}</p><small>{courses[0].year}</small></li></ul>
+            <h4 className="group-title">Professional learning</h4><ul className="course-list"><li className="course-featured"><img className="course-logo" src={asset("credentials/wceps.png")} alt="WCEPS logo" width="56" height="56" /><div><p className="eyebrow">Most recent</p><h5>{courses[0].name}</h5><p>{courses[0].institution}</p><small>{courses[0].year}</small></div></li></ul>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/harvard-gse.png")} alt="Harvard Graduate School of Education logo" width="56" height="56" /><p>Harvard Graduate School of Education<span>Professional Education · Certificates</span></p></div><ul className="course-list">{courses.slice(1).map((course) => <li key={course.name}><h5>{course.name}</h5><p>{course.institution}</p><small>{course.year}</small></li>)}</ul></div>
+            <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/mlrc.png")} alt="Multilingual Learning Research Center logo" width="56" height="56" /><p>Multilingual Learning Research Center<span>Research symposium · Attended</span></p></div><ul className="course-list">{symposia.map((item) => <li key={item.date}><h5>MLRC Research Symposium</h5><p>Action research and practices for improving outcomes for multilingual learners · {item.hours}</p><small>{item.date}</small></li>)}</ul></div>
             <h4 className="group-title">Licenses &amp; certificates</h4><ul className="qualification-list"><li>CELTA</li><li>Washington, DC teaching license</li></ul>
+            <h4 className="group-title">Safeguarding &amp; wellbeing training</h4><ul className="plain-list">{safeguarding.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h4 className="group-title">Languages</h4><ul className="language-list">{languages.map(([name, level]) => <li key={name}><strong>{name}</strong><span>{level}</span></li>)}</ul>
           </div>
         </div>
       </section>
@@ -371,6 +385,7 @@ function App() {
         <div className="about-portrait"><img src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" loading="lazy" /></div><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
           <p className="section-description">I'm an EAL specialist and learning designer with 17 years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
           <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
+          <p className="about-languages">Speaks English and Spanish (native or bilingual), with elementary Italian, Korean, and Chinese.</p>
         </div>
       </section>
       <section className="contact-band" id="contact" aria-labelledby="contact-title">

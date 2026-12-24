@@ -265,3 +265,12 @@ em { font-weight: 400; }
 @media (max-width: 600px) { .resource-feature { grid-template-columns: 1fr; padding: 1.25rem; } .resource-feature-cover { max-width: 12rem; } }
 .course-featured { padding: 1rem 1.1rem !important; border: 1px solid var(--gold) !important; }
 .course-featured .eyebrow { margin-bottom: .35rem; color: var(--navy); font-size: .62rem; }
+.course-featured { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 1rem; align-items: start; }
+.course-logo { width: 56px; height: 56px; object-fit: contain; }
+.plain-list { list-style: none; padding: 0; }
+.plain-list li { padding-block: .55rem; border-bottom: 1px solid var(--line); font-size: .84rem; }
+.language-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .6rem; list-style: none; padding: 0; }
+.language-list li { padding: .6rem .8rem; border: 1px solid var(--line); }
+.language-list strong { display: block; font-size: .86rem; font-weight: 600; }
+.language-list span { display: block; margin-top: .15rem; color: var(--muted); font-size: .72rem; }
+.about-languages { margin-top: .6rem; padding-left: .75rem; border-left: 2px solid var(--gold); font-size: .9rem; font-weight: 500; }
