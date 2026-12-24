@@ -130,7 +130,7 @@ function Ecosystem() {
 
 const projects = [
   {
-    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg" }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg", captions: "media/scaffold-film.en.vtt" }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
@@ -165,11 +165,11 @@ const projects = [
     // TODO: Add verified evidence and an authentic Classroom Compass screenshot.
   },
   {
-    name: "Multilingual Minded", status: "Live", audience: "Teachers", monogram: "MM",
+    name: "Multilingual Minded", status: "Live", audience: "Teachers", monogram: "MM", role: "Designed and built by Federico",
     href: "https://lenguajelabs-design.github.io/Multilingual-Minded/", action: "Open project",
     description: "Classroom support for multilingual learners who may also be neurodivergent. Free for teachers.",
     contribution: "Bring EAL and learning support into one conversation.",
-    // TODO: Replace the monogram with the real logo; confirm Federico's role and add verified evidence.
+    // TODO: Replace the monogram with the real logo and add verified evidence.
   },
 ];
 
@@ -184,7 +184,7 @@ function ProjectRows() {
       <div className="case-study-contribution">
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
         {project.evidence && <small>{project.evidence}</small>}
-        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width="720" height="1280" aria-label={`${project.name}: 30-second film`}><source src={asset(project.film.src)} type="video/mp4" /></video><figcaption>Watch the 30-second film</figcaption></figure>}
+        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width="720" height="1280" aria-label={`${project.name}: 30-second film`}><source src={asset(project.film.src)} type="video/mp4" /><track kind="captions" src={asset(project.film.captions)} srcLang="en" label="English" default /></video><figcaption>Watch the 30-second film</figcaption></figure>}
         {project.screenshot && <details className="project-preview"><summary>View the tool</summary><img src={asset(project.screenshot)} alt="My Multilingual Family interface showing the six WIDA levels" width="1280" height="977" loading="lazy" /></details>}
       </div>
       <div className="case-study-actions">
