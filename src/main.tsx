@@ -136,14 +136,14 @@ const projects = [
     name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
-    evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
+    evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
   },
   {
     name: "LinguaFlow Teacher", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
-    contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at SSIS.",
+    contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at an international school.",
     download: "resources/linguaflow-teacher-introduction.pdf",
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
@@ -276,7 +276,7 @@ function PlanningWorkflow() {
 const focus = [
   { title: "Teacher development", description: "Design professional learning that helps teachers notice language and act on it.", evidence: "100+ teachers trained in Seoul · 5–6 PD sessions led at SSIS" },
   { title: "Family partnership", description: "Make language development easier for families to understand and support at home.", evidence: "Monthly subject word banks sent home · Family guide in 7 languages" },
-  { title: "Practical tools", description: "Build tools that turn language research into classroom-ready support.", evidence: "5 tools built · 3 in use at SSIS" },
+  { title: "Practical tools", description: "Build tools that turn language research into classroom-ready support.", evidence: "5 tools built · 3 in use at an international school" },
   { title: "Evidence into action", description: "Use assessment data and research to guide decisions.", evidence: "MLRC action-research capstone on WIDA scores · 2 years as an iTEP proficiency rater" },
 ];
 const approach = [
@@ -344,7 +344,7 @@ function App() {
         <p className="eyebrow section-label">Research &amp; capstone</p>
         <div className="capstone-layout"><div><p className="eyebrow">MLRC Action Research Capstone</p><h2 id="capstone-title">From scores to shared understanding.</h2><p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
           <div className="capstone-actions"><a className="button" href={asset("resources/suzhou-singapore-mlrc-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div></div>
-          <aside className="capstone-note"><p className="eyebrow">Research in practice</p><p>Making language-development information easier to understand and use.</p><small>Suzhou Singapore International School</small></aside>
+          <aside className="capstone-note"><p className="eyebrow">Research in practice</p><p>Making language-development information easier to understand and use.</p></aside>
         </div>
       </section>
       <section className="approach-band" id="approach" aria-labelledby="approach-title">
