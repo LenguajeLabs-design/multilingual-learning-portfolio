@@ -287,7 +287,7 @@ const approach = [
 ];
 const roles = [
   { date: "2022 — Present · China", title: "EAL Specialist Teacher", school: "Suzhou Singapore International School", tile: "SSIS",
-    description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles. Built LinguaFlow Teacher, Scaffold, and My Multilingual Family for use across the school." },
+    description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles." },
   { date: "2019 — 2022 · South Korea", title: "5th Grade English Teacher", school: "Kyungbok Elementary", logo: "credentials/kyungbok.png",
     description: "Designed communicative, task-based instruction across reading, writing, speaking, and listening." },
   { date: "2017 — 2019 · Remote", title: "English Proficiency Assessment Rater", school: "iTEP International", tile: "iTEP",
