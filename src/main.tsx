@@ -297,10 +297,10 @@ const roles: { date: string; title: string; school: string; logo: string; descri
 ];
 const courses = [
   { name: "WIDA Writing Institute: Writing with Multilingual Learners", institution: "Wisconsin Center for Education Products and Services (WCEPS), UW–Madison", year: "2026" },
-  { name: "Articulating the Intangibles of Teaching", institution: "Harvard Graduate School of Education, Professional Education", year: "2025" },
-  { name: "Universal Design for Learning: Apply", institution: "HGSE Professional Education, with CAST", year: "2025" },
-  { name: "Universal Design for Learning: Explore", institution: "HGSE Professional Education", year: "2024" },
-  { name: "Differentiated Instruction Made Practical", institution: "HGSE Professional Education", year: "2022" },
+  { name: "Articulating the Intangibles of Teaching", institution: "Harvard Graduate School of Education, Professional Education certificate", year: "2025" },
+  { name: "Universal Design for Learning: Apply", institution: "HGSE Professional Education certificate, with CAST", year: "2025" },
+  { name: "Universal Design for Learning: Explore", institution: "HGSE Professional Education certificate", year: "2024" },
+  { name: "Differentiated Instruction Made Practical", institution: "HGSE Professional Education certificate", year: "2022" },
 ];
 
 function App() {
@@ -321,7 +321,7 @@ function App() {
           <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
           <p className="hero-intro">An EAL specialist with 17 years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
           <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
-          <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE Professional Education</p>
+          <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE professional education certificates</p>
         </div>
         <Ecosystem />
       </section>
@@ -336,7 +336,7 @@ function App() {
             <div className="degree"><img src={asset("credentials/nsu.png")} alt="Nova Southeastern University logo" width="64" height="64" /><div><h5>Master of Arts in TEFL</h5><p>Nova Southeastern University</p><small>2012 — 2014</small></div></div>
             <div className="degree"><img src={asset("credentials/uic.png")} alt="University of Illinois Chicago logo" width="64" height="64" /><div><h5>Bachelor's Degree, Italian Studies</h5><p>University of Illinois Chicago</p><small>2000 — 2005</small></div></div>
             <h4 className="group-title">Professional learning</h4><ul className="course-list"><li><h5>{courses[0].name}</h5><p>{courses[0].institution}</p><small>{courses[0].year}</small></li></ul>
-            <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/harvard-gse.png")} alt="Harvard Graduate School of Education logo" width="56" height="56" /><p>Harvard Graduate School of Education<span>Professional Education</span></p></div><ul className="course-list">{courses.slice(1).map((course) => <li key={course.name}><h5>{course.name}</h5><p>{course.institution}</p><small>{course.year}</small></li>)}</ul></div>
+            <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/harvard-gse.png")} alt="Harvard Graduate School of Education logo" width="56" height="56" /><p>Harvard Graduate School of Education<span>Professional Education · Certificates</span></p></div><ul className="course-list">{courses.slice(1).map((course) => <li key={course.name}><h5>{course.name}</h5><p>{course.institution}</p><small>{course.year}</small></li>)}</ul></div>
             <h4 className="group-title">Licenses &amp; certificates</h4><ul className="qualification-list"><li>CELTA</li><li>Washington, DC teaching license</li></ul>
           </div>
         </div>
