@@ -404,6 +404,7 @@ function App() {
           <p className="section-description">I'm an EAL specialist and learning designer with 16+ years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
           <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
           <p className="about-languages">Speaks English and Spanish (native or bilingual), with elementary Italian, Korean, and Chinese.</p>
+          <a className="career-comic" href={asset("resources/more-than-one-language.pdf")} target="_blank" rel="noopener"><img src={asset("resources/more-than-one-language-cover.jpg")} alt="Cover of More Than One Language, a comic about Federico's career" width="300" height="424" loading="lazy" /><span><small>My career as a comic</small><strong>More Than One Language</strong><em>Five ideas about multilingual learners · 7 pages (PDF) ↗</em></span></a>
         </div>
       </section>
       <section className="contact-band" id="contact" aria-labelledby="contact-title">

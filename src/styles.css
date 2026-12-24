@@ -279,3 +279,9 @@ em { font-weight: 400; }
 /* Full screen: drop the small player's size, crop and frame so the whole portrait film shows. */
 .project-film video:fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: #000; }
 .project-film video.is-fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: #000; }
+.career-comic { display: flex; align-items: center; gap: 1.1rem; width: fit-content; max-width: 100%; margin-top: 1.75rem; padding: .75rem 1.25rem .75rem .75rem; border: 1px solid var(--line); text-decoration: none; transition: border-color 180ms ease; }
+.career-comic:hover { border-color: var(--gold); }
+.career-comic img { flex: 0 0 72px; width: 72px; box-shadow: 0 10px 22px -14px rgba(16, 38, 66, .6); }
+.career-comic small { display: block; color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.career-comic strong { display: block; margin-top: .3rem; font: 400 1.3rem/1.15 var(--font-display); }
+.career-comic em { display: block; margin-top: .35rem; color: var(--muted); font-size: .76rem; font-style: normal; }
