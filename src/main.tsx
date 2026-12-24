@@ -332,14 +332,14 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow hero-eyebrow">{profileLabel}</p>
           <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
-          <p className="hero-intro">An EAL specialist with 17 years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
+          <p className="hero-intro">An EAL specialist with 16+ years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
           <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
           <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE professional education certificates</p>
         </div>
         <Ecosystem />
       </section>
       <section className="proof-strip container" aria-label="Experience and work in numbers">
-        {[["17", "years in language education"], ["20,000+", "students taught"], ["100+", "Korean English teachers trained"], ["7", "languages in the family guide"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
+        {[["16+", "years in language education"], ["20,000+", "students taught"], ["100+", "Korean English teachers trained"], ["7", "languages in the family guide"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
         <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
@@ -385,7 +385,7 @@ function App() {
       </section>
       <section className="about-section section container" id="about" aria-labelledby="about-title">
         <div className="about-portrait"><img src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" loading="lazy" /></div><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
-          <p className="section-description">I'm an EAL specialist and learning designer with 17 years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
+          <p className="section-description">I'm an EAL specialist and learning designer with 16+ years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
           <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
           <p className="about-languages">Speaks English and Spanish (native or bilingual), with elementary Italian, Korean, and Chinese.</p>
         </div>
