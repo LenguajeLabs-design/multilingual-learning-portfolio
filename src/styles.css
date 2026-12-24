@@ -214,3 +214,25 @@ em { font-weight: 400; }
 .testimonials { display: grid; gap: 2rem; grid-template-columns: repeat(2, 1fr); padding-block: 3rem; }
 .testimonials blockquote { margin: 0; font: italic 1.8rem/1.3 var(--font-display); }
 .testimonials figcaption { margin-top: 1rem; font-size: .75rem; }
+.project-role { margin-top: .6rem; color: var(--navy); font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+.about-current { margin-top: 1.4rem; padding-left: .75rem; border-left: 2px solid var(--gold); font-size: .9rem; font-weight: 500; }
+.footer-legal { grid-column: 1 / -1; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .7rem; }
+
+/* Print: a clean, link-aware portfolio when saved as PDF or printed. */
+@media print {
+  @page { margin: 16mm 14mm; }
+  :root { --gutter: 0px; background: #fff; }
+  body { background: #fff; }
+  .site-header .main-nav, .header-contact, .mobile-menu-button, .mobile-nav, .skip-link, .ecosystem, .hero-actions, .project-preview { display: none !important; }
+  .hero { grid-template-columns: 1fr; padding-block: 1rem 2rem; }
+  .section, .point-of-view { padding-block: 1.75rem; }
+  .approach-band { color: var(--navy); background: #fff; }
+  .approach-band .eyebrow, .approach-grid li::before, .workflow-steps li::before { color: var(--navy); }
+  .approach-grid p, .workflow-format { color: var(--muted); }
+  .approach-grid li, .planning-workflow, .workflow-steps, .workflow-steps li { border-color: var(--line); }
+  .workflow-link { color: var(--navy); background: #fff; border-color: var(--navy); }
+  .case-study-row, .resource-item, .timeline li, .approach-grid li, .degree, .course-list li { break-inside: avoid; }
+  h2, h3, h4 { break-after: avoid; }
+  .case-study-actions a[href^="http"]::after, .resource-copy a[href^="http"]::after { content: " " attr(href); display: block; font-size: .6rem; font-weight: 400; text-transform: none; letter-spacing: 0; word-break: break-all; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

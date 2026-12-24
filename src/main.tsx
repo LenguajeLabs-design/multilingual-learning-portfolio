@@ -130,14 +130,14 @@ function Ecosystem() {
 
 const projects = [
   {
-    name: "Scaffold", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    name: "Scaffold", role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
   },
   {
-    name: "LinguaFlow Teacher", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
+    name: "LinguaFlow Teacher", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
     contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at SSIS.",
@@ -145,7 +145,7 @@ const projects = [
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
   {
-    name: "My Multilingual Family", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
+    name: "My Multilingual Family", role: "Designed and built by Federico", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
     href: "https://www.mymultilingualfamily.com/", action: "Open project",
     description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
     evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
@@ -172,7 +172,7 @@ function ProjectRows() {
       <div className="case-study-identity">
         <div className="project-logo"><img src={asset(project.logo)} alt={`${project.name} logo`} width="72" height="72" /></div>
         <div><p className="project-status"><i className={project.status === "Live beta" ? "is-beta" : ""} aria-hidden="true" />{project.status}<span>·</span>{project.audience}</p>
-          <h3>{project.name}</h3><p className="project-description">{project.description}</p></div>
+          <h3>{project.name}</h3><p className="project-description">{project.description}</p>{project.role && <p className="project-role">{project.role}</p>}</div>
       </div>
       <div className="case-study-contribution">
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
@@ -296,6 +296,8 @@ function App() {
       "@context": "https://schema.org", "@type": "Person", name: "Federico Orozco",
       url: "https://federicoorozco.co/", jobTitle: profileLabel, description: summary,
       email: `mailto:${contactEmail}`, sameAs: [linkedIn],
+      worksFor: { "@type": "EducationalOrganization", name: "Suzhou Singapore International School" },
+      alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nova Southeastern University" }, { "@type": "CollegeOrUniversity", name: "University of Illinois Chicago" }],
     }) }} />
     <a className="skip-link" href="#work">Skip to selected work</a>
     <SiteHeader />
@@ -355,11 +357,12 @@ function App() {
       <section className="about-section section container" id="about" aria-labelledby="about-title">
         <div className="about-portrait"><img src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" loading="lazy" /></div><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
           <p className="section-description">I'm an EAL specialist and learning designer with 17 years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
-          <div className="about-links"><a className="button" href={`mailto:${contactEmail}`}>Start a conversation <span aria-hidden="true">↗</span></a><a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+          <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
+          <div className="about-links"><a className="button" href={`mailto:${contactEmail}`}>Start a conversation <span aria-hidden="true">↗</span></a><a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail}</a><a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
     </main>
-    <footer className="site-footer container"><div><a className="wordmark" href="#top">Federico Orozco<span>.</span></a><p>{profileLabel}</p></div><p className="footer-summary">{summary}</p><div className="footer-contact"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a><a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div></footer>
+    <footer className="site-footer container"><div><a className="wordmark" href="#top">Federico Orozco<span>.</span></a><p>{profileLabel}</p></div><p className="footer-summary">{summary}</p><div className="footer-contact"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a><a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div><p className="footer-legal">© {new Date().getFullYear()} Federico Orozco</p></footer>
   </>;
 }
 
