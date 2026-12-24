@@ -133,14 +133,14 @@ const projects = [
     name: "Scaffold", role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
-    evidence: "Piloted with teachers at SSIS.", download: "resources/scaffold-teacher-introduction.pdf",
+    evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
   },
   {
     name: "LinguaFlow Teacher", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
-    contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at SSIS.",
+    contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at an international school.",
     download: "resources/linguaflow-teacher-introduction.pdf",
     // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
@@ -273,11 +273,11 @@ const approach = [
   { title: "Refine and share", description: "Improve from feedback and make it easy for others to use." },
 ];
 const roles = [
-  { date: "2022 — Present · China", title: "EAL Specialist Teacher", school: "Suzhou Singapore International School", tile: "SSIS",
+  { date: "2022 — Present · China", title: "EAL Specialist Teacher", school: "Suzhou Singapore International School", logo: "credentials/ssis.png",
     description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles. Built LinguaFlow Teacher, Scaffold, and My Multilingual Family for use across the school." },
   { date: "2019 — 2022 · South Korea", title: "5th Grade English Teacher", school: "Kyungbok Elementary", logo: "credentials/kyungbok.png",
     description: "Designed communicative, task-based instruction across reading, writing, speaking, and listening." },
-  { date: "2017 — 2019 · Remote", title: "English Proficiency Assessment Rater", school: "iTEP International", tile: "iTEP",
+  { date: "2017 — 2019 · Remote", title: "English Proficiency Assessment Rater", school: "iTEP International", logo: "credentials/itep.png",
     description: "Scored spoken English for the ECAT assessment using standardized rubrics, with ongoing calibration for inter-rater reliability." },
   { date: "2011 — 2019 · South Korea", title: "Head Teacher Trainer", school: "Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
     description: "Taught intensive English programs for students, then moved into teacher training: trained 100+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers." },
@@ -319,7 +319,7 @@ function App() {
         <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Five projects, five ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at SSIS.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Five projects, five ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at an international school.</p></div>
         <ProjectRows />
       </section>
       <ClassroomResources />
@@ -337,14 +337,13 @@ function App() {
           <p className="eyebrow">Research · MLRC action-research capstone</p>
           <h2 id="capstone-title">From scores to shared understanding.</h2>
           <p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
-          <div className="capstone-actions"><a className="button" href={asset("resources/suzhou-singapore-mlrc-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div>
-          <small className="capstone-school">Suzhou Singapore International School</small>
+          <div className="capstone-actions"><a className="button" href={asset("resources/mlrc-action-research-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div>
         </div>
       </section>
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
         <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
         <div className="experience-grid">
-          <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo">{role.logo ? <img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /> : <span>{role.tile}</span>}</div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p></div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
+          <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo"><img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /></div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p></div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
           <div className="education-column"><h3 className="eyebrow column-label">Education &amp; professional learning</h3><h4 className="group-title">Degrees</h4>
             <div className="degree"><img src={asset("credentials/nsu.png")} alt="Nova Southeastern University logo" width="64" height="64" /><div><h5>Master of Arts in TEFL</h5><p>Nova Southeastern University</p><small>2012 — 2014</small></div></div>
             <div className="degree"><img src={asset("credentials/uic.png")} alt="University of Illinois Chicago logo" width="64" height="64" /><div><h5>Bachelor's Degree, Italian Studies</h5><p>University of Illinois Chicago</p><small>2000 — 2005</small></div></div>

@@ -152,7 +152,7 @@ em { font-weight: 400; }
 .capstone-layout h2 { max-width: 18ch; margin-top: 1rem; }
 .capstone-layout .section-description { margin-inline: auto; }
 .capstone-actions { justify-content: center; }
-.capstone-school { display: block; margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--gold); color: var(--muted); font-size: .74rem; }
+
 .approach-band { background: var(--navy); color: var(--ivory); }
 .approach-band .section { border: 0; }
 .approach-band .eyebrow { color: var(--gold); }
