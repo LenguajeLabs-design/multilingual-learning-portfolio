@@ -297,10 +297,10 @@ const roles: { date: string; title: string; school: string; logo: string; descri
   { date: "2009 — 2010 · South Korea", title: "English Teacher", school: "Wonderland Kindergarten, Daegu", logo: "",
     description: "Taught English to kindergarten learners, March 2009 to March 2010." },
 ];
-// To swap or drop the Cambridge logo, change or remove `logo` here.
+// To swap or drop a logo, change or remove its `logo` here.
 const qualifications: { name: string; logo?: string; logoAlt?: string }[] = [
   { name: "CELTA", logo: "credentials/cambridge-english.png", logoAlt: "Cambridge Assessment English logo" },
-  { name: "Washington, DC teaching license" },
+  { name: "Washington, DC teaching license", logo: "credentials/osse.png", logoAlt: "Office of the State Superintendent of Education (OSSE)" },
 ];
 const symposia = [
   { date: "December 2026", hours: "16 hours" },
