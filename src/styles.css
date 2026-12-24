@@ -276,3 +276,6 @@ em { font-weight: 400; }
 .about-languages { margin-top: .6rem; padding-left: .75rem; border-left: 2px solid var(--gold); font-size: .9rem; font-weight: 500; }
 .qualification-list li { display: inline-flex; align-items: center; gap: .55rem; }
 .qualification-list img { height: 20px; width: auto; }
+/* Full screen: drop the small player's size, crop and frame so the whole portrait film shows. */
+.project-film video:fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: #000; }
+.project-film video.is-fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: #000; }

@@ -174,6 +174,17 @@ const projects = [
 ];
 
 function ProjectRows() {
+  // Safari older than 16.4 only knows the prefixed full-screen API, so mark the full-screen video with a class too.
+  useEffect(() => {
+    const doc = document as Document & { webkitFullscreenElement?: Element | null };
+    const sync = () => {
+      const active = doc.fullscreenElement ?? doc.webkitFullscreenElement ?? null;
+      document.querySelectorAll(".project-film video").forEach((video) => video.classList.toggle("is-fullscreen", video === active));
+    };
+    document.addEventListener("fullscreenchange", sync);
+    document.addEventListener("webkitfullscreenchange", sync);
+    return () => { document.removeEventListener("fullscreenchange", sync); document.removeEventListener("webkitfullscreenchange", sync); };
+  }, []);
   return <div className="case-study-list">{projects.map((project) => (
     <article className="case-study-row" key={project.name}>
       <div className="case-study-identity">
