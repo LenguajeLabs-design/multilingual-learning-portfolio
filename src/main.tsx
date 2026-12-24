@@ -290,10 +290,13 @@ const roles: { date: string; title: string; school: string; logo: string; descri
     description: "Supports Grade 4–5 multilingual learners and partners with classroom teachers. Led or co-led 5–6 staff PD sessions on language-aware teaching. Co-produces monthly family word banks for every subject, with kid-friendly definitions and images, plus a curated Padlet of videos and articles. Most recently co-led “Every lesson is a language lesson,” a staff PD session on EAL strategies teachers can use the next day (November 2026)." },
   { date: "2019 — 2022 · South Korea", title: "5th Grade English Teacher", school: "Kyungbok Elementary", logo: "credentials/kyungbok.png",
     description: "Designed communicative, task-based instruction across reading, writing, speaking, and listening." },
-  { date: "2017 — 2019 · Remote", title: "English Proficiency Assessment Rater", school: "iTEP International", logo: "credentials/itep.png",
+  { date: "2017 — 2019 · Remote", title: "ECAT Grader, English proficiency assessment", school: "iTEP International", logo: "credentials/itep.png",
     description: "Scored spoken English for the ECAT assessment using standardized rubrics, with ongoing calibration for inter-rater reliability." },
   { date: "2011 — 2019 · South Korea", title: "Head Teacher Trainer", school: "Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
     description: "Taught intensive English programs for students, then moved into teacher training: trained 100+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers." },
+  // TODO: Uncomment once the job title and dates are confirmed. Logo optional (falls back to none).
+  // { date: "2009 — ? · South Korea", title: "TITLE TO CONFIRM", school: "Wonderland Kindergarten, Daegu", logo: "",
+  //   description: "" },
 ];
 const symposia = [
   { date: "December 2026", hours: "16 hours" },
