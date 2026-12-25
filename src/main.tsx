@@ -311,7 +311,7 @@ const roles: { date: string; title: string; school: string; logo: string; descri
 // To swap or drop a logo, change or remove its `logo` here.
 const qualifications: { name: string; logo?: string; logoAlt?: string }[] = [
   { name: "CELTA", logo: "credentials/cambridge-english.png", logoAlt: "Cambridge Assessment English logo" },
-  { name: "Washington, DC teaching license", logo: "credentials/osse.png", logoAlt: "Office of the State Superintendent of Education (OSSE)" },
+  { name: "Washington, DC teaching license · ESL, PreK–12", logo: "credentials/osse.png", logoAlt: "Office of the State Superintendent of Education (OSSE)" },
 ];
 const symposia = [
   { date: "December 2026", hours: "16 hours" },
@@ -330,7 +330,7 @@ const languages = [["English", "Native or bilingual"], ["Spanish", "Native or bi
 const courses = [
   { name: "WIDA Writing with Multilingual Learners in the Elementary Grades", institution: "WIDA Licensed Workshop · Wisconsin Center for Education Products and Services (WCEPS) · 12 hours", year: "July 2026" },
   { name: "Articulating the Intangibles of Teaching: Aligning Your Purpose and Practice for Instructional Leadership", institution: "Harvard Graduate School of Education, Professional Education certificate", year: "2025" },
-  { name: "Universal Design for Learning: Apply", institution: "HGSE Professional Education certificate, with CAST", year: "2025" },
+  { name: "Universal Design for Learning: Apply", institution: "HGSE Professional Education certificate", year: "2025" },
   { name: "Universal Design for Learning: Explore", institution: "HGSE Professional Education certificate", year: "2024" },
   { name: "Differentiated Instruction Made Practical", institution: "HGSE Professional Education certificate", year: "2022" },
 ];
