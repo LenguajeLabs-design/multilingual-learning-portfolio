@@ -318,7 +318,7 @@ const symposia = [
   { date: "December 2025", hours: "16 hours" },
 ];
 const safeguarding = [
-  "Child Protection for International Schools",
+  "Child Protection for International Schools (completed annually)",
   "Children's Mental Wellbeing for International Schools",
   "Artificial Intelligence and Safeguarding: Understanding the Impact on Children",
 ];
