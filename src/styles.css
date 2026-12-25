@@ -140,7 +140,7 @@ em { font-weight: 400; }
 .project-preview summary { width: fit-content; padding-block: .4rem; font-size: .78rem; text-decoration: underline; text-underline-offset: .3em; }
 .project-preview img { margin-top: .5rem; border: 1px solid var(--line); }
 
-.resource-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
+.resource-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); }
 .resource-item { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; gap: 1.25rem; border-top: 1px solid var(--line); padding-top: 1.75rem; }
 .resource-image { width: 100%; aspect-ratio: 340 / 480; object-fit: cover; border: 1px solid var(--line); }
 .resource-item figcaption { margin-top: .35rem; color: var(--muted); font-size: .58rem; }

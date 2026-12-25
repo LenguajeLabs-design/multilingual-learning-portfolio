@@ -149,14 +149,15 @@ const projects = [
     href: "https://www.mymultilingualfamily.com/", action: "Open project",
     description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
     evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
-    screenshot: "family-guide.png",
+    screenshot: "family-guide.png", screenshotAlt: "My Multilingual Family interface showing the six WIDA levels", screenshotSize: [1280, 977],
   },
   {
     name: "The Language Support Toolkit", status: "Live", audience: "Teachers", logo: "language-support-toolkit-logo.png",
     href: "https://lenguajelabs-design.github.io/Language-Support-Toolkit./#/", action: "Explore toolkit",
     description: "Language supports and adaptable AI prompts for everyday lessons.", contribution: "Translate language demands into classroom support.",
     download: "resources/language-support-toolkit-teacher-introduction.pdf",
-    // TODO: Add verified evidence and an authentic Language Support Toolkit screenshot.
+    screenshot: "language-support-toolkit-supports.jpg", screenshotAlt: "Language Support Toolkit page offering six supports: adapt a text, build a word bank, translate a visual, support speaking, scaffold writing, and find language demands", screenshotSize: [1252, 698],
+    // TODO: Add verified evidence for the Language Support Toolkit.
   },
   {
     name: "Classroom Compass", role: "Co-created with a head of student services", status: "Live", audience: "Teachers", logo: "classroom-compass-mark.svg",
@@ -196,7 +197,7 @@ function ProjectRows() {
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
         {project.evidence && <small>{project.evidence}</small>}
         {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width="720" height="1280" aria-label={`${project.name}: 30-second film`}><source src={asset(project.film.src)} type="video/mp4" /><track kind="captions" src={asset(project.film.captions)} srcLang="en" label="English" default /></video><figcaption>Watch the 30-second film</figcaption></figure>}
-        {project.screenshot && <details className="project-preview"><summary>View the tool</summary><img src={asset(project.screenshot)} alt="My Multilingual Family interface showing the six WIDA levels" width="1280" height="977" loading="lazy" /></details>}
+        {project.screenshot && <details className="project-preview"><summary>View the tool</summary><img src={asset(project.screenshot)} alt={project.screenshotAlt} width={project.screenshotSize?.[0]} height={project.screenshotSize?.[1]} loading="lazy" /></details>}
       </div>
       <div className="case-study-actions">
         <a className="project-link" href={project.href}>{project.action} <span aria-hidden="true">↗</span></a>
@@ -222,7 +223,7 @@ function ClassroomResources() {
   return (
     <section className="section container" id="resources" aria-labelledby="resources-title">
       <div className="section-heading">
-        <div><p className="eyebrow">Classroom resources</p><h2 id="resources-title">Handbooks and readers for multilingual classrooms.</h2></div>
+        <div><p className="eyebrow">Classroom resources</p><h2 id="resources-title">Handbooks, readers, and prompts for multilingual classrooms.</h2></div>
       </div>
       {books.map((book) => (
         <article className="resource-feature" key={book.title}>
@@ -258,6 +259,15 @@ function ClassroomResources() {
             <h3>Earth Explorers</h3>
             <p>Four illustrated readers about Earth’s spheres, with paragraph-by-paragraph support in Japanese, Korean, and Simplified Chinese, plus read-aloud audio.</p>
             <a className="project-link" href="https://lenguajelabs-design.github.io/Grade-4-The-Earth-Spheres/">Open Earth Explorers <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <article className="resource-item">
+          <img className="resource-image" src={asset("resources/teacher-prompt-sheet-cover.jpg")} alt="First page of the Copy, paste, adapt teacher prompt sheet" width="340" height="440" loading="lazy" />
+          <div className="resource-copy">
+            <p className="eyebrow">Teacher prompt sheet · AI</p>
+            <h3>Copy, paste, adapt.</h3>
+            <p>Five copy-ready AI prompts that turn one lesson into a word bank, a review game, and a visual presentation for multilingual learners.</p>
+            <a className="project-link" href={asset("resources/teacher-prompt-sheet.pdf")} download aria-label="Download the Copy, paste, adapt teacher prompt sheet (PDF)">Download the prompt sheet <span aria-hidden="true">↓</span></a>
           </div>
         </article>
       </div>
