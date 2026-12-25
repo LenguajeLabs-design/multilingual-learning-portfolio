@@ -198,6 +198,7 @@ em { font-weight: 400; }
 .professional-education { margin-top: 1.2rem; }
 .professional-education-heading { display: flex; align-items: center; gap: .85rem; }
 .professional-education-heading img { width: 56px; height: 56px; object-fit: contain; }
+.professional-education-heading .pe-initials { display: grid; flex: 0 0 56px; width: 56px; height: 56px; place-items: center; margin: 0; border: 1px solid var(--line); border-radius: 12px; color: var(--navy); font: 500 1.05rem var(--font-display); }
 .professional-education-heading p { max-width: 24rem; font-size: .72rem; font-weight: 500; line-height: 1.5; }
 .professional-education-heading span { display: block; margin-top: .25rem; color: var(--muted); font-size: .64rem; }
 .qualification-list { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; }

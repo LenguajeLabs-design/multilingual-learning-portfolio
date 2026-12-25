@@ -322,6 +322,10 @@ const safeguarding = [
   "Children's Mental Wellbeing for International Schools",
   "Artificial Intelligence and Safeguarding: Understanding the Impact on Children",
 ];
+const ibWorkshops = [
+  { name: "Your Exhibition", detail: "PYP workshop · Category 2", year: "2023" },
+  { name: "Making the PYP Happen", detail: "PYP workshop", year: "2022" },
+];
 const languages = [["English", "Native or bilingual"], ["Spanish", "Native or bilingual"], ["Italian", "Elementary"], ["Korean", "Elementary"], ["Chinese", "Elementary"]];
 const courses = [
   { name: "WIDA Writing with Multilingual Learners in the Elementary Grades", institution: "WIDA Licensed Workshop · Wisconsin Center for Education Products and Services (WCEPS) · 12 hours", year: "July 2026" },
@@ -367,6 +371,7 @@ function App() {
             <h4 className="group-title">Professional learning</h4><ul className="course-list"><li className="course-featured"><img className="course-logo" src={asset("credentials/wceps.png")} alt="WCEPS logo" width="56" height="56" /><div><p className="eyebrow">Most recent</p><h5>{courses[0].name}</h5><p>{courses[0].institution}</p><small>{courses[0].year}</small></div></li></ul>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/harvard-gse.png")} alt="Harvard Graduate School of Education logo" width="56" height="56" /><p>Harvard Graduate School of Education<span>Professional Education · Certificates</span></p></div><ul className="course-list">{courses.slice(1).map((course) => <li key={course.name}><h5>{course.name}</h5><p>{course.institution}</p><small>{course.year}</small></li>)}</ul></div>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/mlrc.png")} alt="Multilingual Learning Research Center logo" width="56" height="56" /><p>Multilingual Learning Research Center<span>Research symposium · Attended</span></p></div><ul className="course-list">{symposia.map((item) => <li key={item.date}><h5>MLRC Research Symposium</h5><p>Action research and practices for improving outcomes for multilingual learners · {item.hours}</p><small>{item.date}</small></li>)}</ul></div>
+            <div className="professional-education"><div className="professional-education-heading"><span className="pe-initials" aria-hidden="true">IB</span><p>International Baccalaureate Organization<span>Primary Years Programme · Workshops</span></p></div><ul className="course-list">{ibWorkshops.map((item) => <li key={item.name}><h5>{item.name}</h5><p>{item.detail}</p><small>{item.year}</small></li>)}</ul></div>
             <h4 className="group-title">Licenses &amp; certificates</h4><ul className="qualification-list">{qualifications.map((item) => <li key={item.name}>{item.logo && <img src={asset(item.logo)} alt={item.logoAlt} height="20" />}{item.name}</li>)}</ul>
             <h4 className="group-title">Safeguarding &amp; wellbeing training</h4><ul className="plain-list">{safeguarding.map((item) => <li key={item}>{item}</li>)}</ul>
             <h4 className="group-title">Languages</h4><ul className="language-list">{languages.map(([name, level]) => <li key={name}><strong>{name}</strong><span>{level}</span></li>)}</ul>
