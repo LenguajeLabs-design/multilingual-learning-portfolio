@@ -1,7 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
+import { goToSection, startReveals, turnPage } from "./motion";
 import "./styles.css";
 import "./compact-ui.css";
+import "./motion.css";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
@@ -62,20 +65,7 @@ function SiteHeader() {
       returnFocus?.focus({ preventScroll: true });
       const destination = destinationRef.current;
       destinationRef.current = null;
-      if (destination) {
-        window.history.pushState(null, "", destination);
-        const target = document.getElementById(destination.slice(1));
-        if (target) {
-          const previousTabIndex = target.getAttribute("tabindex");
-          target.tabIndex = -1;
-          target.scrollIntoView();
-          target.focus({ preventScroll: true });
-          target.addEventListener("blur", () => {
-            if (previousTabIndex === null) target.removeAttribute("tabindex");
-            else target.setAttribute("tabindex", previousTabIndex);
-          }, { once: true });
-        }
-      }
+      if (destination) goToSection(destination);
     };
   }, [menuOpen]);
 
@@ -85,6 +75,8 @@ function SiteHeader() {
     if (link.getAttribute("href")?.startsWith("#") && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
       destinationRef.current = link.hash;
+      turnPage(link.hash, () => flushSync(() => setMenuOpen(false)));
+      return;
     }
     setMenuOpen(false);
   };
@@ -117,13 +109,13 @@ function Ecosystem() {
         <div className="ecosystem-center"><span>At the heart</span><strong>The learner</strong></div>
         {ecosystemNodes.map((node, index) => (
           <button key={node.id} type="button" className={`ecosystem-node node-${node.id} ${index === active ? "is-active" : ""}`}
-            aria-pressed={index === active} onClick={() => setActive(index)} onPointerEnter={() => setActive(index)}>
+            aria-pressed={index === active} style={{ "--i": index } as CSSProperties} onClick={() => setActive(index)} onPointerEnter={() => setActive(index)}>
             <span className="node-index">0{index + 1}</span>
             <span><strong>{node.label}</strong><small>{node.verb}</small></span>
           </button>
         ))}
       </div>
-      <p className="ecosystem-thought" aria-live="polite"><span>{ecosystemNodes[active].label}</span>{ecosystemNodes[active].thought}</p>
+      <p className="ecosystem-thought" aria-live="polite"><span key={active}><b>{ecosystemNodes[active].label}</b>{ecosystemNodes[active].thought}</span></p>
     </div>
   );
 }
@@ -365,7 +357,35 @@ function Speaking() {
   </section>;
 }
 
+const statement = [
+  { text: "Multilingual learners are not behind. They are building" },
+  { text: "language, identity, confidence,", emphasis: true },
+  { text: "and academic access at the same time." },
+];
+const statementLength = statement.flatMap((part) => part.text.split(" ")).length;
+// Each word carries its position (0 to 1) so motion.css can build the sentence as it is scrolled to.
+function Statement() {
+  let position = 0;
+  return <h2 id="point-title">{statement.map(({ text, emphasis }) => {
+    const words = text.split(" ").map((word) => <Fragment key={word}><span className="build-word" style={{ "--at": position++ / (statementLength - 1) } as CSSProperties}>{word}</span>{" "}</Fragment>);
+    return emphasis ? <em key={text}>{words}</em> : <Fragment key={text}>{words}</Fragment>;
+  })}</h2>;
+}
+
 function App() {
+  useEffect(() => startReveals(), []);
+  useEffect(() => {
+    // Pointer clicks on in-page links turn the page. Keyboard use, modified clicks and the open phone menu are handled elsewhere.
+    const onClick = (event: globalThis.MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0 || event.detail === 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = (event.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+      if (!link) return;
+      event.preventDefault();
+      turnPage(link.hash, () => goToSection(link.hash));
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
       "@context": "https://schema.org", "@type": "Person", name: "Federico Orozco",
@@ -410,7 +430,7 @@ function App() {
       </section>
       <section className="point-of-view section container" aria-labelledby="point-title">
         <p className="eyebrow section-label">Point of view</p>
-        <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
+        <div><Statement /></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
         <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow Teacher have been used by teachers at an international school.</p></div>

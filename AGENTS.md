@@ -39,6 +39,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 
 - Keep navigation direct and predictable; do not use scroll hijacking or transitions that delay reading.
 - Make buttons and links visibly distinguishable with sufficient contrast and clear labels.
+- Keep motion subtle and optional. It lives in src/motion.css and src/motion.ts, plays once or follows the scroll, never hides content on the first screen, and is off for reduced motion and print.
 - Maintain keyboard access, focus states, useful alt text, reduced-motion support, and responsive layouts.
 - Open project links reliably in the current tab unless there is a deliberate reason to use another tab.
 

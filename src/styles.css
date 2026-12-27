@@ -107,7 +107,8 @@ em { font-weight: 400; }
 .ecosystem-node strong { display: block; font-size: .8rem; font-weight: 600; }
 .ecosystem-node small { display: block; margin-top: .25rem; font-size: .68rem; opacity: .8; }
 .ecosystem-thought { min-height: 3rem; max-width: 25rem; margin: .6rem auto 0; font-size: .75rem; text-align: center; color: var(--muted); }
-.ecosystem-thought span { display: block; margin-bottom: .2rem; font-size: .58rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
+.ecosystem-thought span { display: block; }
+.ecosystem-thought b { display: block; margin-bottom: .2rem; font-size: .58rem; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
 .proof-strip { display: grid; grid-template-columns: repeat(4, 1fr); padding-block: 2.5rem; border-block: 1px solid var(--line); }
 .proof-strip > div { padding-inline: 2rem; border-left: 1px solid var(--line); }
 .proof-strip > div:first-child { padding-left: 0; border: 0; }
