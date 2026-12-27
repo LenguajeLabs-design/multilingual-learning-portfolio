@@ -286,3 +286,14 @@ em { font-weight: 400; }
 .career-comic small { display: block; color: var(--muted); font-size: .66rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
 .career-comic strong { display: block; margin-top: .3rem; font: 400 1.3rem/1.15 var(--font-display); }
 .career-comic em { display: block; margin-top: .35rem; color: var(--muted); font-size: .76rem; font-style: normal; }
+
+.session-list { margin: 0; padding: 0; list-style: none; }
+.session-list li { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 1rem 3rem; padding-block: 2rem; border-top: 1px solid var(--line); }
+.session-list li:last-child { padding-bottom: 0; }
+.session-list h3 { max-width: 30ch; }
+.session-meta { color: var(--muted); font-size: .85rem; }
+.session-meta .session-date { color: var(--navy); font-weight: 600; }
+.session-meta .session-upcoming { width: fit-content; margin-top: .6rem; padding: .15rem .6rem; border: 1px solid var(--gold); color: var(--navy); font-size: .8rem; font-weight: 600; }
+.session-venue { margin-top: .75rem; color: var(--navy); font-size: .9rem; font-weight: 600; }
+.session-detail { margin-top: .25rem; color: var(--muted); font-size: .9rem; }
+@media (max-width: 720px) { .session-list li { grid-template-columns: 1fr; padding-block: 1.5rem; } }

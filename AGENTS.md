@@ -13,7 +13,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 ## Positioning
 
 - Lead with EAL expertise, learning design, teacher development, family partnership, and evidence-informed practice.
-- Primary audience: a school principal deciding whether to invite Federico to interview. Keep the page order: hero (with credentials line), proof strip, experience/credentials, point of view, work, approach (with the planning workflow), classroom resources, research/capstone, about, contact band, footer. Leadership-focus evidence lives in the project rows and the experience timeline.
+- Primary audience: a school principal deciding whether to invite Federico to interview. Keep the page order: hero (with credentials line), proof strip, experience/credentials, point of view, work, approach (with the planning workflow), classroom resources, speaking and workshops, research/capstone, about, contact band, footer. Leadership-focus evidence lives in the project rows and the experience timeline.
 - Do not state that Federico is job-seeking or available unless he confirms it.
 - Keep proof lines (evidence, dates, outcomes) readable: at least ~13px and navy, not muted footnote text.
 - The CV link only requests the CV by email; do not add logic that publishes a CV file automatically.

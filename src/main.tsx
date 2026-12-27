@@ -91,10 +91,10 @@ function SiteHeader() {
 
   return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
     <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
-    <nav className="main-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#about">About</a></nav>
+    <nav className="main-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a></nav>
     <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
-    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
+    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
   </header>;
 }
 
@@ -346,6 +346,25 @@ const courses = [
   { name: "Differentiated Instruction Made Practical", institution: "HGSE Professional Education certificate", year: "2022" },
 ];
 
+// The "Upcoming" label disappears after `upcomingUntil`. Add slides or a handout as `link` once supplied.
+const sessions: { date: string; type: string; title: string; venue: string; detail: string; upcomingUntil?: string; link?: { label: string; href: string } }[] = [
+  { date: "January 23, 2027", type: "Conference session", title: "Language Support in Every Classroom: Building Teacher Capacity with AI",
+    venue: "EdTechGZ 2027 · American International School of Guangzhou, Science Park Campus", detail: "40-minute session", upcomingUntil: "2027-01-24T00:00:00+08:00" },
+  { date: "November 2026", type: "Staff PD · Co-led", title: "Every Lesson Is a Language Lesson",
+    venue: "Suzhou Singapore International School", detail: "EAL strategies teachers can use the next day",
+    link: { label: "Open the companion toolkit", href: "https://www.languagesupporttoolkit.app/" } },
+];
+
+function Speaking() {
+  return <section className="speaking-section section container" id="speaking" aria-labelledby="speaking-title">
+    <div className="section-heading"><div><p className="eyebrow">Speaking &amp; workshops</p><h2 id="speaking-title">Language support, shared with teachers.</h2></div></div>
+    <ol className="session-list">{sessions.map((session) => <li key={session.title}>
+      <div className="session-meta"><p className="session-date">{session.date}</p><p>{session.type}</p>{session.upcomingUntil && Date.now() < Date.parse(session.upcomingUntil) && <p className="session-upcoming">Upcoming</p>}</div>
+      <div><h3>{session.title}</h3><p className="session-venue">{session.venue}</p><p className="session-detail">{session.detail}</p>{session.link && <a className="role-feature" href={session.link.href}>{session.link.label} <span aria-hidden="true">↗</span></a>}</div>
+    </li>)}</ol>
+  </section>;
+}
+
 function App() {
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
@@ -407,6 +426,7 @@ function App() {
       </section>
       <ClassroomResources />
       <Testimonials />
+      <Speaking />
       <section className="capstone-section section container" id="research" aria-labelledby="capstone-title">
         <div className="capstone-layout">
           <p className="eyebrow">Research · MLRC action-research capstone</p>
