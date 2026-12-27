@@ -314,7 +314,7 @@ const roles: { date: string; title: string; school: string; logo: string; descri
   { date: "2017 — 2019 · Remote", title: "ECAT Grader, English proficiency assessment", school: "iTEP International", logo: "credentials/itep.png",
     description: "Scored spoken English for the ECAT assessment using standardized rubrics, with ongoing calibration for inter-rater reliability." },
   { date: "March 2011 — February 2019 · South Korea", title: "Head Teacher Trainer", school: "Gapyeong English Education Center, Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
-    description: "Taught residential English programs for visiting elementary students from Seoul at a center that drew about 5,000 participants a year, then moved into teacher training: trained 150+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers.",
+    description: "Taught residential English programs for visiting elementary students from Seoul at a center that drew about 5,000 participants a year, then moved into teacher training: trained 150+ Korean English teachers through monthly two- and three-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers.",
     feature: { label: "Center attendance: 2011 press report (Korean)", href: "https://www.enoz.co.kr/community/noticeView?idx=43" } },
   { date: "2009 — 2010 · South Korea", title: "English Teacher", school: "Wonderland Kindergarten, Daegu", logo: "",
     description: "Taught English to kindergarten learners, March 2009 to March 2010." },
