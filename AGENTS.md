@@ -4,8 +4,8 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 
 ## Visual system
 
-- Use Heritage Navy as the foundation: deep navy `#102642`, warm ivory `#F5F0E7`, soft blue `#9BAFC4`, and muted brass `#B59A67`.
-- Do not reintroduce brown as a primary action color, bright blue, neon accents, gradients, glassmorphism, or unrelated decorative palettes.
+- Use Charcoal & Burgundy: charcoal `#17181C`, cool white `#FAFAFB`, silver `#C3C5CC`, and burgundy `#7B1E3A`. Keep burgundy to small accents on light surfaces; use silver as the accent on charcoal bands.
+- Do not reintroduce beige, ivory, brown, brass, or green, or use bright blue, neon accents, gradients, glassmorphism, or unrelated decorative palettes.
 - Use only two self-hosted type roles: Source Serif 4 for editorial display text and Inter for interface and body text. Fonts and their licenses live in public/fonts.
 - Do not add another font family without an explicit design decision.
 - Prefer thin rules, generous whitespace, calm surfaces, and clear hierarchy over dense cards or ornamental effects.
@@ -15,7 +15,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 - Lead with EAL expertise, learning design, teacher development, family partnership, and evidence-informed practice.
 - Primary audience: a school principal deciding whether to invite Federico to interview. Keep the page order: hero (with credentials line), proof strip, experience/credentials, point of view, work, approach (with the planning workflow), classroom resources, speaking and workshops, research/capstone, about, contact band, footer. Leadership-focus evidence lives in the project rows and the experience timeline.
 - Do not state that Federico is job-seeking or available unless he confirms it.
-- Keep proof lines (evidence, dates, outcomes) readable: at least ~13px and navy, not muted footnote text.
+- Keep proof lines (evidence, dates, outcomes) readable: at least ~13px and charcoal, not muted footnote text.
 - The CV link only requests the CV by email; do not add logic that publishes a CV file automatically.
 - Use one shared .container for gutters and maximum width. Remove section numbers rather than showing an incomplete sequence.
 - Keep the hero center label fixed as “The learner”; give the hero CTA room in the first desktop viewport.
