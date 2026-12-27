@@ -311,8 +311,6 @@ const roles: { date: string; title: string; school: string; logo: string; descri
   { date: "March 2011 — February 2019 · South Korea", title: "Head Teacher Trainer", school: "Gapyeong English Education Center, Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
     description: "Taught residential English programs for visiting elementary students from Seoul at a center that drew about 5,000 participants a year, then moved into teacher training: trained 150+ Korean English teachers through monthly two- and three-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers.",
     feature: { label: "Center attendance: 2011 press report (Korean)", href: "https://www.enoz.co.kr/community/noticeView?idx=43" } },
-  { date: "2009 — 2010 · South Korea", title: "English Teacher", school: "Wonderland Kindergarten, Daegu", logo: "",
-    description: "Taught English to kindergarten learners, March 2009 to March 2010." },
 ];
 // To swap or drop a logo, change or remove its `logo` here.
 const qualifications: { name: string; logo?: string; logoAlt?: string }[] = [
@@ -323,15 +321,8 @@ const symposia = [
   { date: "December 2026", hours: "16 hours" },
   { date: "December 2025", hours: "16 hours" },
 ];
-const safeguarding = [
-  "Child Protection for International Schools (completed annually)",
-  "Children's Mental Wellbeing for International Schools",
-  "Artificial Intelligence and Safeguarding: Understanding the Impact on Children",
-];
-const ibWorkshops = [
-  { name: "Your Exhibition", detail: "PYP workshop · Category 2", year: "2023" },
-  { name: "Making the PYP Happen", detail: "PYP workshop", year: "2022" },
-];
+const safeguarding = "Child protection for international schools (completed annually), children’s mental wellbeing, and AI and safeguarding.";
+const ibWorkshops = "Your Exhibition (Category 2, 2023) and Making the PYP Happen (2022)";
 const languages = [["English", "Native or bilingual"], ["Spanish", "Native or bilingual"], ["Italian", "Elementary"], ["Korean", "Elementary"], ["Chinese", "Elementary"]];
 const courses = [
   { name: "WIDA Writing with Multilingual Learners in the Elementary Grades", institution: "WIDA Licensed Workshop · Wisconsin Center for Education Products and Services (WCEPS) · 12 hours", year: "July 2026" },
@@ -418,16 +409,16 @@ function App() {
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
         <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
         <div className="experience-grid">
-          <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo">{role.logo ? <img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /> : <span aria-hidden="true">{role.school.charAt(0)}</span>}</div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p>{role.feature && <a className="role-feature" href={role.feature.href}>{role.feature.label} <span aria-hidden="true">↗</span></a>}</div></li>)}</ol><p className="earlier-career"><strong>Earlier career · 2006 — 2009 · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
+          <div><h3 className="eyebrow column-label">Selected experience</h3><ol className="timeline">{roles.map((role) => <li key={role.title}><div className="experience-logo">{role.logo ? <img src={asset(role.logo)} alt={`${role.school} logo`} width="72" height="72" /> : <span aria-hidden="true">{role.school.charAt(0)}</span>}</div><div><p className="role-date">{role.date}</p><h4>{role.title}</h4><p className="institution">{role.school}</p><p className="role-description">{role.description}</p>{role.feature && <a className="role-feature" href={role.feature.href}>{role.feature.label} <span aria-hidden="true">↗</span></a>}</div></li>)}</ol><p className="earlier-career"><strong>English Teacher · 2009 — 2010 · South Korea</strong>Wonderland Kindergarten, Daegu.</p><p className="earlier-career"><strong>Earlier career · Chicago</strong>Multilingual data analysis (Spanish &amp; Italian) at Accuity and editorial research management at Schofield Media.</p></div>
           <div className="education-column"><h3 className="eyebrow column-label">Education &amp; professional learning</h3><h4 className="group-title">Degrees</h4>
-            <div className="degree"><img src={asset("credentials/nsu.png")} alt="Nova Southeastern University logo" width="64" height="64" /><div><h5>Master of Arts in TEFL</h5><p>Nova Southeastern University</p><small>2012 — 2014</small></div></div>
-            <div className="degree"><img src={asset("credentials/uic.png")} alt="University of Illinois Chicago logo" width="64" height="64" /><div><h5>Bachelor's Degree, Italian Studies</h5><p>University of Illinois Chicago</p><small>2000 — 2005</small></div></div>
+            <div className="degree"><img src={asset("credentials/nsu.png")} alt="Nova Southeastern University logo" width="64" height="64" /><div><h5>Master of Arts in TEFL</h5><p>Nova Southeastern University</p></div></div>
+            <div className="degree"><img src={asset("credentials/uic.png")} alt="University of Illinois Chicago logo" width="64" height="64" /><div><h5>Bachelor's Degree, Italian Studies</h5><p>University of Illinois Chicago</p></div></div>
             <h4 className="group-title">Professional learning</h4><ul className="course-list"><li className="course-featured"><img className="course-logo" src={asset("credentials/wceps.png")} alt="WCEPS logo" width="56" height="56" /><div><p className="eyebrow">Most recent</p><h5>{courses[0].name}</h5><p>{courses[0].institution}</p><small>{courses[0].year}</small></div></li></ul>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/harvard-gse.png")} alt="Harvard Graduate School of Education logo" width="56" height="56" /><p>Harvard Graduate School of Education<span>Professional Education · Certificates</span></p></div><ul className="course-list">{courses.slice(1).map((course) => <li key={course.name}><h5>{course.name}</h5><p>{course.institution}</p><small>{course.year}</small></li>)}</ul></div>
             <div className="professional-education"><div className="professional-education-heading"><img src={asset("credentials/mlrc.png")} alt="Multilingual Learning Research Center logo" width="56" height="56" /><p>Multilingual Learning Research Center<span>Research symposium · Attended</span></p></div><ul className="course-list">{symposia.map((item) => <li key={item.date}><h5>MLRC Research Symposium</h5><p>Action research and practices for improving outcomes for multilingual learners · {item.hours}</p><small>{item.date}</small></li>)}</ul></div>
-            <div className="professional-education"><div className="professional-education-heading"><span className="pe-initials" aria-hidden="true">IB</span><p>International Baccalaureate Organization<span>Primary Years Programme · Workshops</span></p></div><ul className="course-list">{ibWorkshops.map((item) => <li key={item.name}><h5>{item.name}</h5><p>{item.detail}</p><small>{item.year}</small></li>)}</ul></div>
+            <div className="professional-education"><div className="professional-education-heading"><span className="pe-initials" aria-hidden="true">IB</span><p>International Baccalaureate Organization<span>PYP workshops: {ibWorkshops}</span></p></div></div>
             <h4 className="group-title">Licenses &amp; certificates</h4><ul className="qualification-list">{qualifications.map((item) => <li key={item.name}>{item.logo && <img src={asset(item.logo)} alt={item.logoAlt} height="20" />}{item.name}</li>)}</ul>
-            <h4 className="group-title">Safeguarding &amp; wellbeing training</h4><ul className="plain-list">{safeguarding.map((item) => <li key={item}>{item}</li>)}</ul>
+            <h4 className="group-title">Safeguarding &amp; wellbeing training</h4><p className="training-line">{safeguarding}</p>
             <h4 className="group-title">Languages</h4><ul className="language-list">{languages.map(([name, level]) => <li key={name}><strong>{name}</strong><span>{level}</span></li>)}</ul>
           </div>
         </div>

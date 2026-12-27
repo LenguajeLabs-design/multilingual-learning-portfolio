@@ -273,8 +273,8 @@ em { font-weight: 400; }
 .course-featured .eyebrow { margin-bottom: .35rem; color: var(--ink); font-size: .62rem; }
 .course-featured { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 1rem; align-items: start; }
 .course-logo { width: 56px; height: 56px; object-fit: contain; }
-.plain-list { list-style: none; padding: 0; }
-.plain-list li { padding-block: .55rem; border-bottom: 1px solid var(--line); font-size: .84rem; }
+.training-line { font-size: .84rem; }
+.earlier-career + .earlier-career { margin-top: 1.1rem; }
 .language-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); gap: .6rem; list-style: none; padding: 0; }
 .language-list li { padding: .6rem .8rem; border: 1px solid var(--line); }
 .language-list strong { display: block; font-size: .86rem; font-weight: 600; }
