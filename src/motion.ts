@@ -3,10 +3,13 @@
 
 const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// How each kind of content arrives is set per element in motion.css.
 const revealTargets = [
-  ".section-heading > *", ".timeline > li", ".case-study-row", ".resource-feature", ".resource-item",
+  ".section-heading h2", ".section-heading p:not(.eyebrow)", ".section-heading .resume-link", ".approach-band h2", ".contact-band h2", ".about-section h2",
+  ".timeline > li", ".experience-logo", ".case-study-row", ".project-logo",
+  ".resource-feature-copy", ".resource-copy", ".resource-feature-cover", ".resource-image",
   ".approach-grid > li", ".workflow-copy", ".workflow-steps > li", ".session-list > li",
-  ".capstone-layout > *", ".about-portrait", ".about-portrait + div", ".contact-layout > *",
+  ".capstone-layout > *", ".about-portrait img", ".about-section .section-description", ".about-current", ".about-languages", ".career-comic", ".contact-actions",
 ].join(",");
 
 /** Settle content into place the first time it scrolls into view. Returns a cleanup function. */
@@ -18,14 +21,39 @@ export function startReveals() {
   const observer = new IntersectionObserver((entries) => {
     // Skip anything a jump has already shown (see settleVisible).
     entries.filter((entry) => entry.isIntersecting && entry.target.hasAttribute("data-reveal")).forEach(({ target }, index) => {
-      (target as HTMLElement).style.setProperty("--reveal-delay", `${Math.min(index, 5) * 70}ms`);
+      (target as HTMLElement).style.setProperty("--reveal-delay", `${Math.min(index, 5) * 110}ms`);
       target.setAttribute("data-reveal", "shown");
       observer.unobserve(target);
     });
     // The tall top margin counts anything already scrolled past as seen.
-  }, { root: document, rootMargin: "100000px 0px -6% 0px" });
+  }, { root: document, rootMargin: "100000px 0px -12% 0px" });
   waiting.forEach((element) => { element.setAttribute("data-reveal", "waiting"); observer.observe(element); });
   return () => { observer.disconnect(); waiting.forEach((element) => element.removeAttribute("data-reveal")); };
+}
+
+/** Count the figures up to their real value once, when they come into view. Returns a cleanup function. */
+export function startCounts() {
+  if (calm() || !("IntersectionObserver" in window)) return () => {};
+  const restore: (() => void)[] = [];
+  const observer = new IntersectionObserver((entries) => entries.filter((entry) => entry.isIntersecting).forEach(({ target }) => {
+    observer.unobserve(target);
+    const text = target.firstChild;
+    const final = text?.nodeValue ?? "";
+    const total = Number(final.match(/[\d,]+/)?.[0].replace(/,/g, ""));
+    if (!text || !total) return;
+    let frame = 0;
+    const begin = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(Math.max((now - begin) / 1300, 0), 1);
+      const value = Math.round(total * (1 - (1 - progress) ** 3));
+      text.nodeValue = progress === 1 ? final : final.replace(/[\d,]+/, value.toLocaleString("en-US"));
+      if (progress < 1) frame = requestAnimationFrame(step);
+    };
+    frame = requestAnimationFrame(step);
+    restore.push(() => { cancelAnimationFrame(frame); text.nodeValue = final; });
+  }), { threshold: .6 });
+  document.querySelectorAll(".proof-strip strong").forEach((element) => observer.observe(element));
+  return () => { observer.disconnect(); restore.forEach((undo) => undo()); };
 }
 
 /** Show whatever a jump lands on (or passes) at once, so the page change is the only motion. */

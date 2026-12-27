@@ -1,7 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
-import { goToSection, startReveals, turnPage } from "./motion";
+import { goToSection, startCounts, startReveals, turnPage } from "./motion";
 import "./styles.css";
 import "./compact-ui.css";
 import "./motion.css";
@@ -374,6 +374,7 @@ function Statement() {
 
 function App() {
   useEffect(() => startReveals(), []);
+  useEffect(() => startCounts(), []);
   useEffect(() => {
     // Pointer clicks on in-page links turn the page. Keyboard use, modified clicks and the open phone menu are handled elsewhere.
     const onClick = (event: globalThis.MouseEvent) => {
