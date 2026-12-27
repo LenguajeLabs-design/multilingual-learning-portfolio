@@ -105,6 +105,7 @@
   .approach-grid h3 { font-size: 1.25rem; }
   .approach-grid p { font-size: .84rem; }
   .planning-workflow { grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem; padding-top: 3rem; }
+  .workflow-visual { grid-column: 1; grid-row: auto; }
   .workflow-copy > p:not(.eyebrow) { font-size: .88rem; }
   .workflow-steps li { font-size: 1.1rem; padding-block: .8rem; }
   .timeline li { grid-template-columns: 60px minmax(0, 1fr); gap: .9rem; padding-bottom: 1.75rem; }

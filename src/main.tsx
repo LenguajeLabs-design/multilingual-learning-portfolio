@@ -286,6 +286,9 @@ function PlanningWorkflow() {
         <a className="button workflow-link" href={asset("resources/ai-supported-eal-planning-workflow.pdf")}>Read the workflow (PDF) <span aria-hidden="true">↗</span></a>
         <small className="workflow-format">8-page illustrated guide · For teachers and EAL teams</small>
       </div>
+      <a className="workflow-visual" href={asset("resources/ai-supported-eal-planning-workflow.pdf")} aria-label="Open the illustrated workflow guide (PDF)">
+        <img src={asset("resources/ai-supported-eal-planning-workflow-diagram.png")} alt="Diagram of the workflow: six steps in sequence, with an ongoing reflective feedback loop from step six back to steps two to five" width="1160" height="990" loading="lazy" />
+      </a>
       <ol className="workflow-steps">{workflowSteps.map((step) => <li key={step}>{step}</li>)}</ol>
     </article>
   );

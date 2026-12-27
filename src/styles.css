@@ -166,6 +166,9 @@ em { font-weight: 400; }
 .approach-grid h3 { font-size: 1.4rem; line-height: 1.15; }
 .approach-grid p { margin-top: .6rem; font-size: .88rem; line-height: 1.7; color: var(--silver); }
 .planning-workflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); margin-top: 4.5rem; padding-top: 4.5rem; border-top: 1px solid rgba(250, 250, 251, .3); }
+.workflow-copy, .workflow-steps { grid-column: 1; }
+.workflow-visual { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; overflow: hidden; background: #FCFDFE; }
+.workflow-visual img { width: 100%; }
 .workflow-copy h3 { max-width: 20ch; margin-top: .75rem; font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.12; letter-spacing: -.025em; }
 .workflow-copy > p:not(.eyebrow) { max-width: 42rem; margin-top: 1.15rem; font-size: .95rem; color: var(--paper); }
 .workflow-link { margin-top: 1.5rem; color: var(--ink); background: var(--paper); border-color: var(--paper); }

@@ -21,6 +21,10 @@
   img[data-reveal="shown"] { animation-name: uncover; animation-duration: 1200ms; }
   @keyframes uncover { from { clip-path: inset(0 0 100%); scale: 1.08; } to { clip-path: inset(0 0 -20%); } }
 
+  .workflow-visual[data-reveal="waiting"] { translate: none; }
+  .workflow-visual[data-reveal="shown"] { animation-name: unroll; animation-duration: 1600ms; }
+  @keyframes unroll { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+
   /* Opening: the four kinds of support gather around the learner. */
   .ecosystem-node { transition: background 180ms ease, color 180ms ease, transform 180ms ease, scale 160ms ease; animation: gather 1000ms var(--settle) calc(150ms + var(--i) * 160ms) backwards; }
   .ecosystem-center { animation: arrive 700ms ease-out backwards; }
