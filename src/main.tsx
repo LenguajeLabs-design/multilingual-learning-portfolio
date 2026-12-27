@@ -131,7 +131,7 @@ function Ecosystem() {
 const projects = [
   {
     name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg", captions: "media/scaffold-film.en.vtt" }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
-    href: "https://lenguajelabs-design.github.io/scaffold", action: "Open beta",
+    href: "https://scaffolded.app/", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
@@ -153,7 +153,7 @@ const projects = [
   },
   {
     name: "The Language Support Toolkit", status: "Live", audience: "Teachers", logo: "language-support-toolkit-logo.png",
-    href: "https://lenguajelabs-design.github.io/Language-Support-Toolkit./#/", action: "Explore toolkit",
+    href: "https://www.languagesupporttoolkit.app/", action: "Explore toolkit",
     description: "Language supports and adaptable AI prompts for everyday lessons.", contribution: "Translate language demands into classroom support.",
     download: "resources/language-support-toolkit-teacher-introduction.pdf",
     screenshot: "language-support-toolkit-supports.jpg", screenshotAlt: "Language Support Toolkit page offering six supports: adapt a text, build a word bank, translate a visual, support speaking, scaffold writing, and find language demands", screenshotSize: [1252, 698],
@@ -313,8 +313,9 @@ const roles: { date: string; title: string; school: string; logo: string; descri
     description: "Designed communicative, task-based instruction across reading, writing, speaking, and listening." },
   { date: "2017 — 2019 · Remote", title: "ECAT Grader, English proficiency assessment", school: "iTEP International", logo: "credentials/itep.png",
     description: "Scored spoken English for the ECAT assessment using standardized rubrics, with ongoing calibration for inter-rater reliability." },
-  { date: "2011 — 2019 · South Korea", title: "Head Teacher Trainer", school: "Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
-    description: "Taught intensive English programs for students, then moved into teacher training: trained 100+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers." },
+  { date: "March 2011 — February 2019 · South Korea", title: "Head Teacher Trainer", school: "Gapyeong English Education Center, Seoul Metropolitan Office of Education", logo: "credentials/smoe.png",
+    description: "Taught residential English programs for visiting elementary students from Seoul at a center that drew about 5,000 participants a year, then moved into teacher training: trained 150+ Korean English teachers through monthly two-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers.",
+    feature: { label: "Center attendance: 2011 press report (Korean)", href: "https://www.enoz.co.kr/community/noticeView?idx=43" } },
   { date: "2009 — 2010 · South Korea", title: "English Teacher", school: "Wonderland Kindergarten, Daegu", logo: "",
     description: "Taught English to kindergarten learners, March 2009 to March 2010." },
 ];
@@ -369,7 +370,7 @@ function App() {
         <Ecosystem />
       </section>
       <section className="proof-strip container" aria-label="Experience and work in numbers">
-        {[["16+", "years in language education"], ["20,000+", "students taught"], ["100+", "Korean English teachers trained"], ["7", "languages in the family guide"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
+        {[["16+", "years in language education"], ["10,000+", "elementary students taught in residential English programs (estimated)"], ["150+", "Korean English teachers trained"], ["6", "tools for teachers and families"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
         <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
@@ -393,7 +394,7 @@ function App() {
         <div><h2 id="point-title">Multilingual learners are not behind. They are building <em>language, identity, confidence,</em> and academic access at the same time.</h2></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Three are in use at an international school.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow Teacher have been used by teachers at an international school.</p></div>
         <ProjectRows />
       </section>
       <section className="approach-band" id="approach" aria-labelledby="approach-title">

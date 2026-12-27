@@ -25,7 +25,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 - Leave testimonials and unverified project evidence disabled with TODO comments until supplied.
 - Use the confirmed contact address hello@federicoorozco.co, centralized in contactEmail for all contact links and structured metadata.
 - Keep the full CV private and available on request; do not restore a résumé PDF under public/. The site may show the approved professional timeline and credentials.
-- Use the user-confirmed figures: 16+ years in language education (not 17), 20,000+ students taught, and 100+ Korean English teachers trained.
+- Use the user-confirmed figures: 16+ years in language education (not 17), an estimated 10,000+ elementary students taught in residential English programs (always labeled as an estimate), and 150+ Korean English teachers trained.
 
 ## Project display
 
