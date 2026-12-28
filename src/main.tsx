@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { goToSection, startCounts, startReveals, turnPage } from "./motion";
 import "./styles.css";
 import "./compact-ui.css";
+import "./refresh.css";
 import "./motion.css";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
@@ -82,9 +83,9 @@ function SiteHeader() {
   };
 
   return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
-    <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
+    <a className="monogram" href="#top" aria-label="Federico Orozco, back to top"><span aria-hidden="true">F</span><span aria-hidden="true">O</span></a>
     <nav className="main-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a></nav>
-    <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
+    <a className="button header-cv" href={cvRequest}>Request CV <span aria-hidden="true">↗</span></a>
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
     <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
   </header>;
@@ -312,6 +313,14 @@ const roles: { date: string; title: string; school: string; logo: string; descri
     description: "Taught residential English programs for visiting elementary students from Seoul at a center that drew about 5,000 participants a year, then moved into teacher training: trained 150+ Korean English teachers through monthly two- and three-week programs, designed 3–4 training programs (including one for vice principals), and mentored 8–10 native English-speaking trainers.",
     feature: { label: "Center attendance: 2011 press report (Korean)", href: "https://www.enoz.co.kr/community/noticeView?idx=43" } },
 ];
+// Names rather than logos: the logos stay beside the matching entries under Experience & credentials.
+const credentialStrip = [
+  ["M.A. in TEFL", "Nova Southeastern University"],
+  ["CELTA", "Cambridge English"],
+  ["DC teaching license", "ESL, PreK–12"],
+  ["Harvard GSE", "Professional Education certificates"],
+  ["WIDA", "Licensed Workshop, 2026"],
+];
 // To swap or drop a logo, change or remove its `logo` here.
 const qualifications: { name: string; logo?: string; logoAlt?: string }[] = [
   { name: "CELTA", logo: "credentials/cambridge-english.png", logoAlt: "Cambridge Assessment English logo" },
@@ -394,14 +403,17 @@ function App() {
     <SiteHeader />
     <main>
       <section className="hero container" aria-labelledby="hero-title">
+        <h1 id="hero-title">Federico Orozco</h1>
+        <p className="hero-role">EAL Specialist <span aria-hidden="true">·</span> Learning Designer</p>
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">{profileLabel}</p>
-          <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
+          <p className="hero-promise">Practical tools and teacher learning <em>for multilingual learners.</em></p>
           <p className="hero-intro">An EAL specialist with 16+ years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
-          <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
-          <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE professional education certificates</p>
+          <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="button button-quiet" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
         </div>
-        <Ecosystem />
+        <img className="hero-portrait" src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" fetchPriority="high" />
+      </section>
+      <section className="credential-strip" aria-label="Qualifications">
+        <ul className="container">{credentialStrip.map(([name, detail]) => <li key={name}><strong>{name}</strong><span>{detail}</span></li>)}</ul>
       </section>
       <section className="proof-strip container" aria-label="Experience and work in numbers">
         {[["16+", "years in language education"], ["10,000+", "elementary students taught in residential English programs (estimated)"], ["150+", "Korean English teachers trained"], ["6", "tools for teachers and families"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
@@ -423,9 +435,8 @@ function App() {
           </div>
         </div>
       </section>
-      <section className="point-of-view section container" aria-labelledby="point-title">
-        <p className="eyebrow section-label">Point of view</p>
-        <div><Statement /></div>
+      <section className="quote-band" aria-labelledby="point-title">
+        <div className="point-of-view section container"><Statement /></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
         <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow Teacher have been used by teachers at an international school.</p></div>
@@ -433,8 +444,10 @@ function App() {
       </section>
       <section className="approach-band" id="approach" aria-labelledby="approach-title">
         <div className="section container">
-          <p className="eyebrow">Approach</p>
-          <h2 id="approach-title">Find the friction. Make the next move visible.</h2>
+          <div className="approach-intro">
+            <div><p className="eyebrow">Approach</p><h2 id="approach-title">Find the friction. Make the next move visible.</h2></div>
+            <Ecosystem />
+          </div>
           <ol className="approach-grid">{approach.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
           <PlanningWorkflow />
         </div>
@@ -451,11 +464,10 @@ function App() {
         </div>
       </section>
       <section className="about-section section container" id="about" aria-labelledby="about-title">
-        <div className="about-portrait"><img src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" loading="lazy" /></div><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
+        <a className="about-comic" href={asset("resources/more-than-one-language.pdf")} target="_blank" rel="noopener"><img src={asset("resources/more-than-one-language-cover.jpg")} alt="Cover of More Than One Language, a comic about Federico's career" width="300" height="424" loading="lazy" /><span><small>My career as a comic</small><strong>More Than One Language</strong><em>Five ideas about multilingual learners · 7 pages (PDF) ↗</em></span></a><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
           <p className="section-description">I'm an EAL specialist and learning designer with 16+ years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
           <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
           <p className="about-languages">Speaks English and Spanish (native or bilingual), with elementary Italian, Korean, and Chinese.</p>
-          <a className="career-comic" href={asset("resources/more-than-one-language.pdf")} target="_blank" rel="noopener"><img src={asset("resources/more-than-one-language-cover.jpg")} alt="Cover of More Than One Language, a comic about Federico's career" width="300" height="424" loading="lazy" /><span><small>My career as a comic</small><strong>More Than One Language</strong><em>Five ideas about multilingual learners · 7 pages (PDF) ↗</em></span></a>
         </div>
       </section>
       <section className="contact-band" id="contact" aria-labelledby="contact-title">

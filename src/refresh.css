@@ -1,0 +1,62 @@
+/* Opening screen, credential strip and quote band. Colors, fonts and gutters come from styles.css. */
+.site-header { grid-template-columns: auto 1fr auto; min-height: 84px; border-bottom: 0; }
+.main-nav { justify-content: center; }
+.main-nav a { font-size: .8rem; }
+.monogram { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.7rem/1 var(--font-display); text-decoration: none; }
+.monogram span + span { margin-left: .4rem; padding-left: .4rem; border-left: 1px solid var(--accent); }
+.header-cv { min-height: 44px; padding-block: .6rem; font-size: .78rem; }
+.hero .button { font-size: .82rem; }
+.button-quiet { color: var(--ink); background: transparent; }
+.button-quiet:hover { color: var(--paper); background: var(--ink); }
+
+.hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 5rem); align-items: start; padding-block: clamp(1rem, 2vw, 2rem) clamp(2.5rem, 4vw, 4rem); }
+.hero h1 { grid-column: 1 / -1; max-width: none; margin: 0 0 0 -.05em; font-size: clamp(3.4rem, 12.2vw, 10.5rem); line-height: .98; letter-spacing: -.055em; white-space: nowrap; }
+.hero-role { grid-column: 1 / -1; margin: 1.1rem 0 clamp(1.5rem, 2.5vw, 2.25rem); padding-top: 1.1rem; border-top: 1px solid var(--line); font-size: 1.05rem; font-weight: 500; }
+.hero-role span { margin-inline: .4rem; color: var(--accent); }
+.hero-promise { max-width: 19ch; font: 400 clamp(1.9rem, 3vw, 2.9rem)/1.12 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.hero-promise em { color: var(--accent); }
+.hero-intro { margin-top: 1.25rem; font-size: 1.02rem; }
+.hero-actions { gap: .75rem; margin-top: 1.75rem; }
+.hero-portrait { width: 100%; aspect-ratio: 1.12; object-fit: cover; object-position: 50% 30%; }
+
+.credential-strip { border-block: 1px solid var(--line); background: #fff; }
+.credential-strip ul { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.25rem 2rem; padding: 1.75rem 0; list-style: none; }
+.credential-strip strong { display: block; font: 400 1.35rem/1.2 var(--font-display); letter-spacing: -.02em; }
+.credential-strip span { display: block; margin-top: .3rem; font-size: .82rem; }
+.proof-strip { border-top: 0; }
+.proof-strip span { font-size: .85rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+.quote-band { background: var(--ink); color: var(--paper); --silver: #6d707a; }
+.quote-band .section { display: block; border: 0; }
+.quote-band h2 { padding-block: clamp(2rem, 4vw, 3.5rem); border-block: 1px solid rgba(250, 250, 251, .35); font-size: clamp(2.1rem, 4.2vw, 4rem); text-align: center; text-wrap: balance; }
+.quote-band h2 { max-width: none; padding-inline: clamp(0rem, 8vw, 8rem); }
+.quote-band em { color: #C3C5CC; }
+
+.approach-intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
+/* The diagram swaps its light and dark values on the charcoal band. */
+.approach-band .ecosystem { --ink: #FAFAFB; --paper: #17181C; --muted: #C3C5CC; --silver: #6d707a; color: var(--ink); }
+.approach-band .ecosystem-thought { font-size: .9rem; }
+
+.about-comic { display: block; width: fit-content; text-decoration: none; }
+.about-comic img { width: 300px; box-shadow: 0 18px 40px -24px rgba(23, 24, 28, .6); }
+.about-comic span { display: block; max-width: 300px; margin-top: 1.25rem; }
+.about-comic small { display: block; color: var(--muted); font-size: .8rem; }
+.about-comic strong { display: block; margin-top: .2rem; font: 400 1.4rem/1.15 var(--font-display); }
+.about-comic em { display: block; margin-top: .35rem; color: var(--muted); font-size: .82rem; font-style: normal; }
+
+@media (max-width: 800px) { .approach-intro { grid-template-columns: 1fr; } .site-header { grid-template-columns: 1fr auto; } .header-cv { grid-column: 2; grid-row: 1; } }
+@media (max-width: 767px) {
+  .site-header { grid-template-columns: 1fr auto; }
+  .site-header .header-cv { display: none; }
+}
+@media (max-width: 600px) {
+  .hero { grid-template-columns: 1fr; padding-top: .5rem; }
+  .hero h1 { max-width: none; font-size: clamp(3.6rem, 21vw, 6rem); line-height: .92; white-space: normal; }
+  .hero-role { margin-block: 1rem 1.25rem; padding-top: .9rem; font-size: .95rem; }
+  .hero-portrait { grid-row: 3; aspect-ratio: 1.15; margin-bottom: 1.5rem; }
+  .hero-actions .button { flex: 1; white-space: nowrap; }
+  .credential-strip ul { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; }
+  .quote-band h2 { padding-inline: 0; font-size: 2.1rem; }
+  .proof-strip span { font-size: .82rem; }
+}
+@media print { .header-cv { display: none !important; } .quote-band { color: var(--ink); background: #fff; } .quote-band em { color: var(--ink); } .hero-portrait { max-width: 60mm; } }

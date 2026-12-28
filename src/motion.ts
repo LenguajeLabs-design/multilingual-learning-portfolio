@@ -9,7 +9,7 @@ const revealTargets = [
   ".timeline > li", ".experience-logo", ".case-study-row", ".project-logo",
   ".resource-feature-copy", ".resource-copy", ".resource-feature-cover", ".resource-image",
   ".approach-grid > li", ".workflow-copy", ".workflow-visual", ".workflow-steps > li", ".session-list > li",
-  ".capstone-layout > *", ".about-portrait img", ".about-section .section-description", ".about-current", ".about-languages", ".career-comic", ".contact-actions",
+  ".capstone-layout > *", ".about-comic img", ".about-section .section-description", ".about-current", ".about-languages", ".contact-actions",
 ].join(",");
 
 /** Settle content into place the first time it scrolls into view. Returns a cleanup function. */
