@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My research library</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141518);--ink:light-dark(#1d1f24,#f1f1f4);--soft:light-dark(#5a5f6b,#a9adb8);--panel:light-dark(#f2f2f5,#212329);--line:light-dark(#dcdde3,#33363e);--brand:light-dark(#7b1e3a,#f0a3b5);--mark:light-dark(#a3264c,#f0a3b5);--band:#25324a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,"Avenir Next","Segoe UI",system-ui,"PingFang SC",sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-size:24px;line-height:1.15;letter-spacing:-.01em}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--panel);font-weight:600}
+.btn.on,.btn.main{background:var(--ink);color:var(--bg)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<script>
+/* ================= EDIT START =================
+   Change only what is between EDIT START and EDIT END. The rest of the file is the design. */
+
+const SITE = {
+  example: true,                      // set to false once your own videos are in
+  name: "My Research Library",        // your own name; do not use "YouTube" in it
+  color: "#25324a",                   // main colour; must be dark enough for white text
+  question: "Write your research question here?",
+  tagline: "One sentence on who this is for.",
+  maker: "Your name, your role",
+  email: "",                          // for corrections or removal requests; leave empty to hide
+  pattern: "What did sorting the videos show? Say why it is a lead and not a finding.",
+  chosen: [                           // how the videos were found and checked, in plain words
+    "Which topics were searched, and when.",
+    "How each link, title, channel and length was confirmed.",
+    "Whether the notes come from watching the videos or from titles and descriptions."
+  ]
+};
+
+// 3 or 4 labels for where a video stands on the question. Each video gets one.
+// Label colours: dark enough for white text, and different from the main colour.
+const LABELS = {
+  builds:  { name: "Builds the teacher",   about: "AI aimed at what teachers know and do", color: "#b32a52" },
+  makes:   { name: "Makes materials",      about: "AI producing tasks and texts",          color: "#4c5160" },
+  asks:    { name: "Questions the premise", about: "Evidence, limits and doubts",          color: "#b0432f" },
+  base:    { name: "Foundations",          about: "What was known before AI",              color: "#3f5f8a" }
+};
+
+// 3 to 9 shelves, one for each sub-topic. words: extra search words.
+// art: speech, rows, letters, circles, stop, steps, lines, pair or loop.
+const SHELVES = {
+  coaching: { name: "AI that coaches teachers", about: "The AI gives something back to the teacher.", words: "coaching feedback", art: "speech", background: "#7b1e3a", text: "#ffffff", accent: "#f3b1c1" },
+  learners: { name: "AI and multilingual learners", about: "Where much of the conversation is now.", words: "eal ell esl", art: "letters", background: "#c23a5a", text: "#ffffff", accent: "#ffd3dc" },
+  caution:  { name: "Reasons for caution", about: "Watch these before making claims.", words: "risk evidence critique", art: "stop", background: "#191a1f", text: "#ffffff", accent: "#ff7a66" },
+  method:   { name: "Studying your own practice", about: "Ways to turn the question into a study.", words: "action research methods", art: "loop", background: "#f6d5dd", text: "#4a1023", accent: "#a12a4e" }
+};
+
+// One entry for each video. id is the 11 characters after "watch?v=" in the YouTube address.
+// year can be "". seller is true if it comes from a company with something to sell.
+// The first 12 videos appear first on the home page.
+const VIDEOS = [
+  { id: "ZS2jRxtojFI", title: "How can AI support teacher training? Featuring Professor Dora Demszky", channel: "Stanford Graduate School of Education", length: "2:12", year: 2024, shelf: "coaching", label: "builds", seller: false,
+    poster: "Feedback on teaching, not on students", why: "A two-minute entry to Stanford research on an AI feedback tool used in teachers' professional learning.", ask: "How might a coach's job change once a teacher already has data about their own talk?" },
+  { id: "JtlbMv6qCUM", title: "Get Your Students Talking with TeachFX", channel: "TeachFX", length: "2:09", year: 2024, shelf: "coaching", label: "builds", seller: true,
+    poster: "Who did the talking?", why: "A short product film on AI feedback about classroom talk.", ask: "Would the tool hear a newcomer's contribution as talk?" },
+  { id: "-CzxtDJnptM", title: "Office Hours: Four Ways AI Can Affect Multilingual Learners", channel: "UMD College of Education", length: "3:04", year: 2026, shelf: "learners", label: "asks", seller: false,
+    poster: "Four effects in three minutes", why: "Shannon Kane sets out four ways AI can affect multilingual learners.", ask: "Which of the four depends most on what the teacher knows?" },
+  { id: "vHvfsvatDSE", title: "Help Multilingual Learners Discuss Grade-Level Text with AI | Episode 14", channel: "AI for Busy Teachers", length: "10:30", year: 2026, shelf: "learners", label: "makes", seller: false,
+    poster: "Keep the text hard", why: "A how-to for planning language supports without simplifying the text or the thinking.", ask: "Could the teacher plan the next support without the chatbot?" },
+  { id: "yExSYXVYmtQ", title: "Can We Trust AI Education Research? | AI in the Classroom", channel: "Dan Cogan-Drew", length: "10:17", year: 2026, shelf: "caution", label: "asks", seller: false,
+    poster: "Check the evidence first", why: "Explores a gap in the research behind AI in education.", ask: "How strong is the best study you were planning to lean on?" },
+  { id: "LsHGoG4BAx4", title: "Exploratory Action Research: An Introduction by Dr Jason Anderson", channel: "Jason Anderson", length: "10:58", year: 2021, shelf: "method", label: "base", seller: false,
+    poster: "Understand first, act second", why: "An approach designed for teachers to use as professional development.", ask: "What would you explore before introducing any AI?" }
+];
+
+// Short sequences to watch in order. videos: ids from the list above.
+const PATHS = [
+  { name: "A quick start", about: "The shortest way into the question.", videos: ["ZS2jRxtojFI", "-CzxtDJnptM", "yExSYXVYmtQ"] }
+];
+
+/* ================= EDIT END ================= */
+</script>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:10px 24px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:450;letter-spacing:-.03em;min-height:44px}.logo svg{width:27px;flex:none}.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--band);color:#fff;font-size:18px;font-weight:700}
+.find{flex:1;max-width:620px;margin:0 auto;display:flex}
+.find input{width:100%;height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--panel);font-size:16px}
+.shell{display:grid;grid-template-columns:248px minmax(0,1fr)}
+.side{position:sticky;top:65px;align-self:start;height:calc(100vh - 65px);overflow-y:auto;padding:14px 12px 30px}
+.side a{display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:40px;padding:6px 12px;border-radius:10px;font-size:15px;line-height:1.25}
+.side a:hover{background:var(--panel)}.side a[aria-current]{background:var(--panel);font-weight:700}
+.side span{color:var(--soft);font-size:13px;font-weight:400}.side b{display:block;padding:18px 12px 6px;font-size:14px}
+@media(max-width:900px){.shell{display:block}.side{position:static;height:auto;display:flex;overflow-x:auto;padding:8px 16px;gap:4px;border-bottom:1px solid var(--line)}.side a{flex:none;min-height:44px}.side b,.side a span{display:none}.top{padding:10px 16px;gap:12px}}
+@media(max-width:420px){.logo span{display:none}}
+</style>
+<header class="top">
+  <a class="logo" href="#home" id="logo"></a>
+  <form class="find" id="find" role="search"><input id="q" type="search" placeholder="Search videos and notes" aria-label="Search videos" autocomplete="off"></form>
+</header>
+<div class="shell">
+<nav class="side" id="side" aria-label="Library"></nav>
+<main id="main">
+<style>
+.hero{background:var(--band);color:#fff;padding:clamp(24px,3.4vw,44px) clamp(16px,2.6vw,36px) 28px}
+.hero h1{max-width:24ch}.hero>p{max-width:62ch;margin-top:12px;color:#f6dbe2}
+.split{display:flex;gap:4px;margin-top:26px}
+.split button{border:0;box-shadow:inset 0 0 0 1px #ffffff40;text-align:left;padding:12px 14px;min-height:92px;color:#fff;border-radius:6px;display:flex;flex-direction:column;justify-content:space-between;font-size:14px;line-height:1.2;transition:opacity .15s}
+.split strong{font-size:30px;line-height:1}
+.split.sel button:not([aria-pressed=true]){opacity:.42}
+.split button:focus-visible{outline-color:#fff}
+@media(max-width:700px){.split{flex-direction:column}.split button{width:100%!important;flex:none!important;min-height:52px;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;font-size:16px}.split strong{font-size:24px;width:34px}}
+.page{padding:22px clamp(16px,2.6vw,36px) 70px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:20px}.tools p{margin-left:auto;color:var(--soft);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:28px 18px}
+.card{display:block}.card h3{font-size:16px;line-height:1.3;margin:10px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.card p{font-size:14px;color:var(--soft);line-height:1.4}.card:hover h3{text-decoration:underline;text-underline-offset:3px}
+.tag{display:inline-flex;align-items:center;gap:6px}.tag::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c)}
+.poster{position:relative;display:block;aspect-ratio:16/9;border-radius:12px;overflow:hidden;container-type:inline-size;isolation:isolate;width:100%}
+.poster svg,.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster em{position:absolute;left:6cqw;top:6cqw;width:64cqw;font-style:normal;font-weight:750;font-size:max(17px,7.6cqw);line-height:1.04;letter-spacing:-.025em;text-wrap:balance}
+.poster img~em{display:none}
+.poster time{position:absolute;right:8px;bottom:8px;background:#111c;color:#fff;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:600}
+.poster small{position:absolute;left:8px;bottom:8px;background:#fff;color:#1d1f24;border-radius:5px;padding:2px 7px;font-size:13px;font-weight:600}
+.head{margin-bottom:22px}.head p{color:var(--soft);max-width:65ch;margin-top:8px}
+.more{display:flex;justify-content:center;margin-top:34px}
+.empty{background:var(--panel);border-radius:14px;padding:36px 24px;max-width:640px}.empty p{margin:8px 0 18px;color:var(--soft)}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px}
+@media(max-width:1180px){.watch{grid-template-columns:minmax(0,1fr)}}
+.watch .poster em{font-size:max(22px,6cqw);width:58cqw}
+.watch iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block;background:#000}
+.watch h1{font-size:clamp(23px,2.4vw,30px);line-height:1.2;margin:18px 0 6px}
+.meta{color:var(--soft);display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
+.why{background:var(--panel);border-radius:14px;padding:20px 22px;display:grid;gap:14px;max-width:760px}.why h2{font-size:16px;margin-bottom:3px}.why p{max-width:66ch}
+.notes{max-width:760px;margin-top:22px}.notes label{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:150px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);line-height:1.5;resize:vertical;font-size:16px}
+.hint{font-size:14px;color:var(--soft);margin-top:6px}
+.rel{display:grid;gap:16px;align-content:start}.rel h2{font-size:18px}
+.rel .card{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px}.rel .card h3{margin:0 0 3px;font-size:15px}.rel .poster em{font-size:15px;width:86cqw}.rel .poster svg{opacity:0}
+.paths{display:grid;gap:14px}
+.path{display:grid;grid-template-columns:260px minmax(0,1fr) auto;gap:22px;align-items:center;padding:16px;background:var(--panel);border-radius:16px}.path p{color:var(--soft);margin-top:6px;max-width:56ch}.path strong{font-size:22px;white-space:nowrap}
+@media(max-width:760px){.path{grid-template-columns:minmax(0,1fr)}}
+.steps .card{display:grid;grid-template-columns:minmax(150px,260px) minmax(0,1fr);gap:18px;padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.steps .card h3{margin:0 0 6px;font-size:18px}
+@media(max-width:520px){.steps .card{grid-template-columns:minmax(0,1fr)}}
+.entry{border-top:1px solid var(--line);padding:18px 0;max-width:760px}.entry a{font-weight:700;text-decoration:underline;text-underline-offset:3px}.entry p{white-space:pre-wrap;margin-top:8px;overflow-wrap:anywhere}
+.prompt{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border-radius:14px;padding:22px 24px;margin:18px 0 0;max-width:780px;font:16px/1.55 inherit;font-family:inherit}
+.about{max-width:720px;display:grid;gap:14px}.about h2{margin-top:20px}.about li{margin-bottom:8px}.about ul{margin:0;padding-left:20px}.about a{text-decoration:underline;text-underline-offset:3px}
+.gap{display:grid;gap:8px;margin:4px 0}.gap div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:12px;align-items:center;font-size:15px}.gap i{display:block;height:30px;border-radius:4px;color:#fff;font-style:normal;font-weight:700;padding:3px 10px;min-width:32px}
+@media(max-width:520px){.gap div{grid-template-columns:minmax(0,1fr);gap:3px}}
+</style>
+<div id="view"></div>
+</main>
+</div>
+<script>
+{
+// ---------- Engine: turns the lists above into the site ----------
+const problems=[];
+const S=Object.fromEntries(Object.entries(SHELVES).map(([k,s])=>[k,[s.name,s.about,s.background,s.text,s.accent,s.art,s.words||'']]));
+const L=Object.fromEntries(Object.entries(LABELS).map(([k,l])=>[k,[l.name,l.about,l.color]]));
+const V=VIDEOS.filter((v,i)=>{const at='Video '+(i+1)+' ('+(v.title||'no title')+'): ';let ok=true;const bad=m=>{problems.push(at+m);ok=false};
+  if(!/^[\w-]{11}$/.test(v.id||''))bad('the id must be the 11 characters from the YouTube address');
+  else if(VIDEOS.findIndex(x=>x.id===v.id)!==i)bad('the same id appears twice');
+  if(!S[v.shelf])bad('shelf "'+v.shelf+'" is not in SHELVES');
+  if(!L[v.label])bad('label "'+v.label+'" is not in LABELS');
+  if(!/^\d+(:\d\d){1,2}$/.test(v.length||''))bad('length should look like 12:34 or 1:02:03');
+  return ok}).map(v=>({id:v.id,slug:v.id,title:v.title,ch:v.channel,len:v.length,shelf:v.shelf,lane:v.label,vend:v.seller,hook:v.poster,why:v.why,ask:v.ask,year:v.year||'',sec:v.length.split(':').reduce((a,b)=>a*60+ +b,0)}));
+const P=Object.fromEntries(PATHS.map((p,i)=>['p'+(i+1),[p.name,p.about,p.videos.filter(id=>V.some(v=>v.id===id)||(problems.push('Path "'+p.name+'": '+id+' is not in VIDEOS'),false))]]).filter(x=>x[1][2].length));
+document.documentElement.style.setProperty('--band',SITE.color);
+
+const $=s=>document.querySelector(s),view=$('#view'),by=Object.fromEntries(V.map(v=>[v.slug,v]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const span=s=>{const m=Math.round(s/60),h=Math.floor(m/60);return h?h+' h '+(m%60?m%60+' min':''):m+' min'};
+const sum=a=>a.reduce((t,v)=>t+v.sec,0);
+const yt=v=>'https://www.youtube.com/watch?v='+v.id;
+
+// ---------- Saved videos, watched marks and notes ----------
+const KEY='library-'+SITE.name.toLowerCase().replace(/[^a-z0-9]+/g,'-');let mine={};try{mine=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+let coll=null;const dirty=new Set(),busy=new Set(),timers={};
+const my=v=>mine[v.id]||{};
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(mine))}catch(e){}};
+async function push(id){if(!coll){dirty.add(id);return}if(busy.has(id)){dirty.add(id);return}
+  busy.add(id);dirty.delete(id);
+  try{await coll.doc('v_'+id).set({...mine[id]})}catch(e){dirty.add(id)}
+  busy.delete(id);if(dirty.has(id)&&!timers[id])timers[id]=setTimeout(()=>{timers[id]=0;push(id)},4000)}
+function put(v,ch){mine[v.id]={saved:false,seen:false,note:'',...my(v),...ch,t:Date.now()};keep();side();clearTimeout(timers[v.id]);timers[v.id]=setTimeout(()=>{timers[v.id]=0;push(v.id)},600)}
+(async()=>{try{
+  if(!window.claude?.use)return;
+  const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);if(!db||!user)return;
+  const uid=await user.id();if(!uid)return;coll=db.collection('data/users/'+uid);
+  [...dirty].forEach(push);
+  coll.onSnapshot(s=>{let ch=false;s.docs.forEach(d=>{const id=d.id.slice(2),r=d.data();if(!d.id.startsWith('v_')||!r)return;if((r.t||0)>(mine[id]?.t||0)){mine[id]={saved:!!r.saved,seen:!!r.seen,note:String(r.note||''),t:r.t};ch=true}});
+    if(ch){keep();side();if(document.activeElement?.id!=='note')show(true)}},()=>{});
+}catch(e){}})();
+
+// ---------- Posters ----------
+const art={
+speech:(a,n)=>`<path d="M196 78h92a12 12 0 0 1 12 12v44a12 12 0 0 1-12 12h-14v20l-22-20h-56a12 12 0 0 1-12-12V90a12 12 0 0 1 12-12z" fill="${a}"/>`+[...Array(9)].map((_,i)=>{const h=8+((i*7+n*5)%11)*2.6;return`<rect x="${198+i*10.5}" y="${112-h/2}" width="5.5" height="${h}" rx="2.7" fill="#7b1e3a"/>`}).join(''),
+rows:(a,n)=>[...Array(15)].map((_,i)=>{const x=186+(i%5)*27,y=84+Math.floor(i/5)*30,on=i===(n*4+7)%15;return`<circle cx="${x+9}" cy="${y}" r="7" fill="${on?'#fff':a}" opacity="${on?1:.55}"/><rect x="${x-2}" y="${y+9}" width="22" height="8" rx="3" fill="${on?'#fff':a}" opacity="${on?1:.55}"/>`}).join(''),
+letters:(a,n)=>['文','한','ñ','あ','Ж','ü'].map((g,i,s)=>`<text x="${[236,176,284,196,262,300][i]}" y="${[166,158,96,104,104,160][i]}" font-size="${[92,52,56,40,44,46][i]}" font-weight="700" fill="${i?a:'#fff'}" opacity="${i?.62:1}" text-anchor="middle">${s[(i+n)%6]}</text>`).join(''),
+circles:(a,n)=>`<g fill="none" stroke="${a}" stroke-width="5"><circle cx="222" cy="122" r="36"/><circle cx="264" cy="122" r="36"/><circle cx="243" cy="88" r="36"/></g><circle cx="243" cy="111" r="${8+n%4*2}" fill="#fff"/>`,
+stop:(a,n)=>`<path d="M224 62h44l30 30v44l-30 30h-44l-30-30V92z" fill="${a}"/><rect x="${n%2?240:216}" y="${n%2?84:108}" width="${n%2?12:60}" height="${n%2?36:12}" rx="6" fill="#191a1f"/>${n%2?'<circle cx="246" cy="138" r="8" fill="#191a1f"/>':''}`,
+steps:(a,n)=>[0,1,2,3,4].map(i=>`<rect x="${174+i*28}" y="${150-i*20}" width="26" height="${40+i*20}" fill="${i===(n+4)%5||i===4?a:'#a9afc0'}"/>`).join(''),
+lines:(a,n)=>[0,1,2,3,4].map(r=>{let x=182;return[34,22,44,18].map((w,i)=>{w=w+((r*7+n*3+i)%3)*4;const s=`<rect x="${x}" y="${78+r*18}" width="${w}" height="9" rx="4.5" fill="${(r*2+i+n)%5===0?'#fff':a}" opacity="${(r*2+i+n)%5===0?1:.5}"/>`;x+=w+6;return s}).join('')}).join(''),
+pair:(a,n)=>`<circle cx="218" cy="122" r="42" fill="${a}"/><circle cx="268" cy="122" r="42" fill="#7b1e3a"/><path d="M243 88.300a42 42 0 0 1 0 67.400a42 42 0 0 1 0-67.400z" fill="#fff"/>`,
+loop:(a,n)=>`<g fill="none" stroke="${a}" stroke-width="12" stroke-linecap="round" transform="rotate(${n*32} 246 118)"><path d="M206 118a40 40 0 0 1 72-24"/><path d="M286 118a40 40 0 0 1-72 24"/></g><circle cx="246" cy="118" r="11" fill="#4a1023"/>`};
+let live=false; // true once real frames from YouTube load
+const poster=v=>{const s=S[v.shelf],n=V.indexOf(v);return`<span class="poster" style="background:${s[2]};color:${s[3]}"><svg viewBox="0 0 320 180" aria-hidden="true">${(art[s[5]]||art.lines)(s[4],n)}</svg>${live?`<img src="https://i.ytimg.com/vi/${v.id}/hq2.jpg" alt="" loading="lazy" onerror="this.remove()">`:''}<em>${esc(v.hook)}</em>${my(v).seen?'<small>Watched</small>':''}<time>${v.len}</time></span>`};
+const lane=v=>`<span class="tag" style="--c:${L[v.lane][2]}">${esc(L[v.lane][0])}</span>`;
+const card=v=>`<a class="card" href="#v-${v.slug}">${poster(v)}<span><h3>${esc(v.title)}</h3><p>${esc(v.ch)}${v.year?' · '+v.year:''}</p><p>${lane(v)}</p></span></a>`;
+
+// ---------- Views ----------
+const st={lane:'',len:'',n:24};let page='home';
+const mixed=(()=>{const top=V.slice(0,12),q=Object.keys(S).map(k=>V.filter(v=>v.shelf===k&&!top.includes(v))),out=[...top];while(q.some(a=>a.length))q.forEach(a=>a.length&&out.push(a.shift()));return out})();
+const lens={s:["Under 10 min",v=>v.sec<600],m:["10 to 30 min",v=>v.sec>=600&&v.sec<=1800],l:["Longs",v=>v.sec>1800]};
+V.forEach(v=>v.text=[v.title,v.ch,v.hook,v.why,v.ask,S[v.shelf][0],L[v.lane][0],S[v.shelf][6]].join(' ').toLowerCase());
+const search=t=>{const w=t.toLowerCase().split(/\s+/).filter(Boolean);return V.map(v=>[v,w.every(x=>v.text.includes(x))?w.reduce((a,x)=>a+(v.title.toLowerCase().includes(x)?3:1),0):0]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).map(x=>x[0])};
+
+function list(arr){let a=arr.filter(v=>(!st.lane||v.lane===st.lane)&&(!st.len||lens[st.len][1](v)));
+  return`<div class="tools">${Object.entries(lens).map(([k,l])=>`<button class="btn ${st.len===k?'on':''}" data-len="${k}" aria-pressed="${st.len===k}">${l[0]}</button>`).join('')}${st.lane||st.len?'<button class="btn" data-clear>Clear filters</button>':''}<p>${a.length} videos, ${span(sum(a))}</p></div>`+
+  (a.length?`<div class="grid">${a.slice(0,st.n).map(card).join('')}</div>${a.length>st.n?'<div class="more"><button class="btn main" data-more>Show more videos</button></div>':''}`:'<div class="empty"><h2>Nothing matches these filters</h2><p>Clear them to see the rest of this list.</p><button class="btn main" data-clear>Clear filters</button></div>')}
+const head=(h,p)=>`<div class="head"><h1>${h}</h1>${p?`<p>${p}</p>`:''}</div>`;
+const empty=(h,p)=>`<div class="empty"><h2>${h}</h2><p>${p}</p><a class="btn main" href="#home">Browse videos</a></div>`;
+
+// No autoplay: YouTube only counts a view when the viewer presses its own play button.
+const screen=v=>live&&/^http/.test(location.protocol)?`<iframe id="screen" src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`:`<a id="screen" href="${yt(v)}" target="_blank" rel="noopener" aria-label="Play ${esc(v.title)}">${poster(v)}</a>`;
+const pages={
+home(){const c=k=>V.filter(v=>v.lane===k).length;return`${problems.length?`<div class="page" style="padding-bottom:22px"><div class="why" role="alert"><div><h2>Fix these in the EDIT block</h2>${problems.map(p=>`<p>${esc(p)}</p>`).join('')}</div></div></div>`:''}<section class="hero"><h1>${esc(SITE.question)}</h1><p>${esc(SITE.tagline)} ${V.length} videos from YouTube. Choose a block to filter.${SITE.example?' These are example videos, waiting to be replaced.':''}</p><div class="split ${st.lane?'sel':''}">${Object.entries(L).map(([k,l])=>`<button data-lane="${k}" aria-pressed="${st.lane===k}" style="flex:${Math.max(c(k),V.length*.18)} 1 0;background:${l[2]}" title="${esc(l[1])}"><strong>${c(k)}</strong>${esc(l[0])}</button>`).join('')}</div></section><div class="page">${list(mixed)}</div>`},
+search(){const t=$('#q').value.trim(),r=search(t);return`<div class="page">${head('Results for “'+esc(t)+'”')}${r.length?list(r):empty('No videos found','Try a broader word.')}</div>`},
+shelf(k){return`<div class="page">${head(esc(S[k][0]),esc(S[k][1]))}${list(V.filter(v=>v.shelf===k))}</div>`},
+saved(){const a=V.filter(v=>my(v).saved);return`<div class="page">${head('Watch later')}${a.length?`<div class="grid">${a.map(card).join('')}</div>`:empty('Nothing saved yet','Press “Watch later” on any video and it will wait for you here.')}</div>`},
+notebook(){const a=V.filter(v=>(my(v).note||'').trim());return`<div class="page">${head('Notebook','Everything you have written, with the source beside it.')}${a.length?`<button class="btn main" data-copy>Copy all as Markdown</button><div style="margin-top:20px">${a.map(v=>`<div class="entry"><a href="#v-${v.slug}">${esc(v.title)}</a><div class="hint">${esc(v.ch)}${v.year?', '+v.year:''}</div><p>${esc(my(v).note)}</p></div>`).join('')}</div>`:empty('No notes yet','Open a video and write under it. Your notes gather here, ready to copy into a literature review.')}</div>`},
+paths(){return`<div class="page">${head('Watching paths','Short sequences, each with a purpose.')}<div class="paths">${Object.entries(P).map(([k,p])=>{const a=p[2].map(s=>by[s]);return`<a class="path" href="#path-${k}">${poster(a[0])}<div><h2>${esc(p[0])}</h2><p>${esc(p[1])}</p></div><strong>${span(sum(a))}</strong></a>`}).join('')}</div></div>`},
+path(k){const p=P[k],a=p[2].map(s=>by[s]);return`<div class="page steps">${head(esc(p[0]),esc(p[1])+' '+a.length+' videos, '+span(sum(a))+'.')}${a.map(v=>`<a class="card" href="#v-${v.slug}">${poster(v)}<span><h3>${esc(v.title)}</h3><p>${esc(v.ch)}</p><p style="color:var(--ink);font-size:16px;margin-top:8px;max-width:60ch">${esc(v.why)}</p></span></a>`).join('')}</div>`},
+video(s){const v=by[s],m=my(v),rel=V.filter(x=>x!==v).map(x=>[x,(x.shelf===v.shelf?3:0)+(x.lane===v.lane?1:0)]).sort((a,b)=>b[1]-a[1]).slice(0,6).map(x=>x[0]);
+return`<div class="page watch"><div>${screen(v)}<h1>${esc(v.title)}</h1><div class="meta"><span>${esc(v.ch)}</span>${v.year?`<span>${v.year}</span>`:''}<a href="#shelf-${v.shelf}" style="text-decoration:underline;text-underline-offset:3px">${esc(S[v.shelf][0])}</a>${lane(v)}</div>
+<div class="acts"><a class="btn main" href="${yt(v)}" target="_blank" rel="noopener">Watch on YouTube</a><button class="btn ${m.saved?'on':''}" data-flag="saved" aria-pressed="${!!m.saved}">Watch later</button><button class="btn ${m.seen?'on':''}" data-flag="seen" aria-pressed="${!!m.seen}">Watched</button></div>
+<div class="why"><div><h2>Why it is here</h2><p>${esc(v.why)}</p></div><div><h2>Hold this question</h2><p>${esc(v.ask)}</p></div>${v.vend?'<div><h2>Know the source</h2><p>This video comes from, or features, an organisation with a product or service to promote. Treat its claims as claims.</p></div>':''}</div>
+<div class="notes"><label for="note">Your notes</label><textarea id="note" placeholder="What does this say about the question?">${esc(m.note||'')}</textarea><p class="hint">Saved as you type. Only you see these.</p></div></div>
+<aside class="rel"><h2>Watch next</h2>${rel.map(card).join('')}</aside></div>`},
+about(){const c=k=>V.filter(v=>v.lane===k).length;return`<div class="page"><div class="about"><h1>About this library</h1><p>${esc(SITE.question)}</p>
+<h2>What sorting them showed</h2><div class="gap">${Object.entries(L).map(([k,l])=>`<div><span>${esc(l[0])}</span><i style="width:${c(k)/Math.max(V.length,1)*100}%;background:${l[2]}">${c(k)}</i></div>`).join('')}</div><p>${esc(SITE.pattern)}</p>
+<h2>How videos were chosen</h2><ul>${SITE.chosen.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+<h2>Who made it</h2><p>${esc(SITE.maker)}, with an AI assistant.</p>
+<h2>For the people who made these videos</h2><p>Every video plays in YouTube’s own player or on YouTube, with its channel named. Nothing is copied or downloaded.${SITE.email?` If a label or note about your video is wrong, or you would like it removed, write to <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>.`:''}</p>
+<h2>Credits</h2><p>Built from the <a href="https://federicoorozco.co/ealtube/" target="_blank" rel="noopener">EALTube</a> template by Federico Orozco, inspired by Andrej Karpathy’s <a href="https://hackertube.org" target="_blank" rel="noopener">HackerTube</a>. Not affiliated with YouTube or with any channel shown here.</p></div></div>`}
+};
+function side(){const n=V.filter(v=>my(v).saved).length,m=V.filter(v=>(my(v).note||'').trim()).length,a=(h,t,c)=>`<a href="#${h}" ${page===h?'aria-current="page"':''}>${t}${c?`<span>${c}</span>`:''}</a>`;
+  $('#side').innerHTML=a('home','Home')+a('paths','Watching paths')+a('saved','Watch later',n)+a('notebook','Notebook',m)+'<b>Shelves</b>'+Object.entries(S).map(([k,s])=>a('shelf-'+k,esc(s[0]),V.filter(v=>v.shelf===k).length)).join('')+'<b>This site</b>'+a('about','About')}
+function show(stay){const h=location.hash.slice(1)||'home',y=scrollY;let f;
+  if($('#q').value.trim()&&h==='home'){page='';f=pages.search}
+  else{page=h;const [,t,k]=h.match(/^(v|shelf|path)-(.+)$/)||[];
+    f=t==='v'&&by[k]?()=>pages.video(k):t==='shelf'&&S[k]?()=>pages.shelf(k):t==='path'&&P[k]?()=>pages.path(k):['paths','saved','notebook','about'].includes(h)?pages[h]:(page='home',pages.home)}
+  view.innerHTML=f();side();const v=h.startsWith('v-')&&by[h.slice(2)];document.title=v?v.title:SITE.name;scrollTo(0,stay?y:0)}
+addEventListener('hashchange',()=>{if(location.hash.slice(1)!=='home'&&location.hash)$('#q').value='';st.n=24;st.len='';if(!/^#?(home)?$/.test(location.hash))st.lane='';show()});
+let wait;$('#q').addEventListener('input',()=>{clearTimeout(wait);wait=setTimeout(()=>{st.lane=st.len='';st.n=24;if(!/^#?(home)?$/.test(location.hash)){const t=$('#q').value;if(!t.trim())return;history.replaceState(null,'','#home')}show()},180)});
+$('#find').addEventListener('submit',e=>{e.preventDefault();$('#q').blur()});
+document.querySelector('.logo').addEventListener('click',()=>{$('#q').value='';st.lane=st.len='';show()});
+$('#side').addEventListener('click',e=>{if(e.target.closest('a[href="#home"]')){$('#q').value='';st.lane=st.len='';show()}});
+view.addEventListener('click',e=>{const b=e.target.closest('button'),v=by[location.hash.slice(3)];
+  if(!b)return;const d=b.dataset;
+  if(d.lane){st.lane=st.lane===d.lane?'':d.lane;st.n=24;show(true)}
+  else if(d.len){st.len=st.len===d.len?'':d.len;st.n=24;show(true)}
+  else if('clear'in d){st.lane=st.len='';show(true)}
+  else if('more'in d){st.n+=24;show(true)}
+  else if(d.flag&&v){const on=!my(v)[d.flag];put(v,{[d.flag]:on});b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+  else if('copy'in d){const md='# Notes\n\n'+V.filter(v=>(my(v).note||'').trim()).map(v=>`## ${v.title}\n${v.ch}${v.year?' ('+v.year+')':''}. ${yt(v)}\n\n${my(v).note.trim()}\n`).join('\n');navigator.clipboard.writeText(md).then(()=>b.textContent='Copied',()=>b.textContent='Copying was blocked. Select the text below.')}});
+view.addEventListener('input',e=>{const v=by[location.hash.slice(3)];if(e.target.id==='note'&&v)put(v,{note:e.target.value})});
+addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();$('#q').focus()}});
+$('#logo').innerHTML=`<b>${esc(SITE.name.trim()[0]||'?')}</b><span>${esc(SITE.name)}</span>`;
+show();
+// On an ordinary web host, use a real frame from the middle of each video and play in the page.
+if(!window.claude&&!/claude/.test(location.hostname)){const t=new Image();t.onload=()=>{live=true;if(document.activeElement?.id!=='note')show(true)};t.src='https://i.ytimg.com/vi/'+(V[0]?.id||'ZS2jRxtojFI')+'/hq2.jpg'}
+}
+</script>
+</body>
+</html>
