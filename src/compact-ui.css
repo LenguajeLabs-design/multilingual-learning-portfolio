@@ -98,6 +98,8 @@
   .project-description { max-width: 30ch; }
   .capstone-layout { align-items: flex-start; text-align: left; }
   .capstone-actions { justify-content: flex-start; }
+  .research-next { grid-template-columns: 1fr; gap: 1.5rem; }
+  .research-next p:not(.eyebrow) { font-size: .88rem; }
   .point-of-view { padding-block: 4rem; }
   .capstone-actions { gap: .65rem; }
   .capstone-actions .text-link { font-size: .72rem; white-space: normal; }

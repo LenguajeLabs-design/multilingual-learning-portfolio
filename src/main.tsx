@@ -452,6 +452,15 @@ export function App() {
           <p className="section-description">An action-research project developed through the Multilingual Learning Research Center, translating WIDA language-development information into a clearer resource for teachers, families, and school leaders.</p>
           <div className="capstone-actions"><a className="button" href={asset("resources/mlrc-action-research-capstone.pdf")} download>Read the capstone <span aria-hidden="true">↓</span></a><a className="text-link" href="https://www.mymultilingualfamily.com/">Visit My Multilingual Family <span aria-hidden="true">↗</span></a></div>
         </div>
+        <div className="research-next">
+          <a className="research-next-image" href="/ealtube/" tabIndex={-1} aria-hidden="true"><img src="/ealtube/ealtube-share.png" alt="" width="1200" height="627" loading="lazy" /></a>
+          <div>
+            <p className="eyebrow">The question I’m exploring now</p>
+            <h3>How can AI build teacher capacity, not just teaching materials?</h3>
+            <p>EALTube gathers 70 YouTube videos around that question, sorted by what the AI is for. It also shares the prompt, so teachers can build a library for a question of their own.</p>
+            <a className="button" href="/ealtube/">Explore EALTube <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
       </section>
       <section className="about-section section container" id="about" aria-labelledby="about-title">
         <div className="about-portrait"><img src={asset("federico-orozco-headshot.jpeg")} alt="Federico Orozco" width="800" height="800" loading="lazy" /></div><div><p className="eyebrow">About Federico</p><h2 id="about-title">Classroom teacher.<br /><em>Learning designer.</em></h2>
