@@ -18,6 +18,9 @@ Build with `npm run build`. The current revision is on `codex/portfolio-feedback
 The page contains a hero, proof strip, point of view, five project rows, leadership evidence, capstone, approach, experience and credentials, About/contact, and footer.
 
 - `src/main.tsx`: approved copy, project links, experience, course data, and the centralized contact email.
+- `src/structured-data.ts`: the machine-readable identity and project list for search engines.
+- `scripts/prerender.mjs`: writes the finished home page into `dist/index.html` during `npm run build`, so it can be read without JavaScript.
+- `ai-eal-planning-workflow/index.html`: the web version of the planning workflow guide, styled by `src/guide.css`. Add new pages to `vite.config.ts` and `public/sitemap.xml`.
 - `src/styles.css`: shared containers, fonts, palette, typography, and component styling.
 - `src/compact-ui.css`: tablet, mobile, and reduced-motion rules.
 - `public/fonts/`: self-hosted Inter and Source Serif 4 with OFL licenses.
