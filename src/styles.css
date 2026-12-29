@@ -301,6 +301,7 @@ em { font-weight: 400; }
 .session-meta .session-upcoming { width: fit-content; margin-top: .6rem; padding: .15rem .6rem; border: 1px solid var(--accent); color: var(--ink); font-size: .8rem; font-weight: 600; }
 .session-venue { margin-top: .75rem; color: var(--ink); font-size: .9rem; font-weight: 600; }
 .session-detail { margin-top: .25rem; color: var(--muted); font-size: .9rem; }
+.session-more { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
 @media (max-width: 720px) { .session-list li { grid-template-columns: 1fr; padding-block: 1.5rem; } }
 
 /* Burgundy is too dark on charcoal, so dark bands use silver as their accent. */

@@ -48,6 +48,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 
 - The home page is prerendered at build time. Anything that depends on the date, the window, or storage must run in an effect, or the browser's version won't match the HTML.
 - Structured data (src/structured-data.ts) may only state what the page itself states: no ratings, endorsements, or usage claims. Shared projects list Federico as a contributor.
+- Keep /appearances/ in step with the sessions list in src/main.tsx. List only confirmed appearances, and link to the organizer’s page.
 - Keep the wording of /ai-eal-planning-workflow/ and its PDF in step.
 
 ## Before publishing

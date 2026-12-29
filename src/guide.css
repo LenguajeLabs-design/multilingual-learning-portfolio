@@ -24,6 +24,13 @@
 .guide-more { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: .9rem; font-weight: 600; }
 .guide-more a { display: inline-flex; align-items: center; min-height: 44px; }
 .guide-footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+/* /appearances/ reuses the home page's session styles. */
+.appearance-list { margin: 3.5rem 0 0; padding: 0; list-style: none; }
+.appearance-list li { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 1rem 2.5rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
+.appearance-list h2 { font-size: clamp(1.6rem, 3vw, 2rem); }
+.appearance-list .nowrap { white-space: nowrap; }
+.appearance-more { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+@media (max-width: 720px) { .appearance-list li { grid-template-columns: 1fr; } }
 @media (max-width: 600px) {
   .guide-steps li { padding: 4.5rem 0 2rem; }
   .guide-steps li::before { top: 2rem; }
