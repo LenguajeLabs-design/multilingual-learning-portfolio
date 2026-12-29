@@ -2,6 +2,9 @@
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --settle: cubic-bezier(.22, .7, .25, 1); }
 
+  /* The opening moves boxes in from beyond the edge; this stops a sideways scrollbar while they arrive. */
+  html, body { overflow-x: clip; }
+
   /* Content arrives once, the first time it is reached. Each kind has its own gesture. */
   [data-reveal="waiting"] { opacity: 0; translate: 0 44px; }
   [data-reveal="shown"] { animation: settle 900ms var(--settle) var(--reveal-delay, 0ms) backwards; }
