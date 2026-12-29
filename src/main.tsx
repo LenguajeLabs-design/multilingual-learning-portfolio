@@ -1,7 +1,8 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
+import { hydrateRoot } from "react-dom/client";
 import { goToSection, startCounts, startReveals, turnPage } from "./motion";
+import { structuredData } from "./structured-data";
 import "./styles.css";
 import "./compact-ui.css";
 import "./motion.css";
@@ -283,8 +284,8 @@ function PlanningWorkflow() {
         <p className="eyebrow">Planning in practice</p>
         <h3 id="workflow-title">AI-Supported EAL Planning Workflow</h3>
         <p>A six-step workflow that connects curriculum, WIDA standards, and learners’ language strengths. Teacher judgment guides each stage; classroom reflection shapes the next plan.</p>
-        <a className="button workflow-link" href={asset("resources/ai-supported-eal-planning-workflow.pdf")}>Read the workflow (PDF) <span aria-hidden="true">↗</span></a>
-        <small className="workflow-format">8-page illustrated guide · For teachers and EAL teams</small>
+        <a className="button workflow-link" href="/ai-eal-planning-workflow/">Read the workflow <span aria-hidden="true">→</span></a>
+        <small className="workflow-format">For teachers and EAL teams · Also an <a href={asset("resources/ai-supported-eal-planning-workflow.pdf")}>8-page illustrated guide (PDF)</a></small>
       </div>
       <a className="workflow-visual" href={asset("resources/ai-supported-eal-planning-workflow.pdf")} aria-label="Open the illustrated workflow guide (PDF)">
         <img src={asset("resources/ai-supported-eal-planning-workflow-diagram.png")} alt="Diagram of the workflow: six steps in sequence, with an ongoing reflective feedback loop from step six back to steps two to five" width="1160" height="990" loading="lazy" />
@@ -332,7 +333,7 @@ const courses = [
   { name: "Differentiated Instruction Made Practical", institution: "HGSE Professional Education certificate", year: "2022" },
 ];
 
-// The "Upcoming" label disappears after `upcomingUntil`. Add slides or a handout as `link` once supplied.
+// The "Upcoming" label is added in the browser, never in the prerendered HTML, and disappears after `upcomingUntil`. Add slides or a handout as `link` once supplied.
 const sessions: { date: string; type: string; title: string; venue: string; detail: string; upcomingUntil?: string; link?: { label: string; href: string } }[] = [
   { date: "January 23, 2027", type: "Conference session", title: "Language Support in Every Classroom: Building Teacher Capacity with AI",
     venue: "EdTechGZ 2027 · American International School of Guangzhou, Science Park Campus", detail: "40-minute session", upcomingUntil: "2027-01-24T00:00:00+08:00" },
@@ -341,11 +342,17 @@ const sessions: { date: string; type: string; title: string; venue: string; deta
     link: { label: "Open the companion toolkit", href: "https://www.languagesupporttoolkit.app/" } },
 ];
 
+function Upcoming({ until }: { until: string }) {
+  const [upcoming, setUpcoming] = useState(false);
+  useEffect(() => setUpcoming(Date.now() < Date.parse(until)), [until]);
+  return upcoming ? <p className="session-upcoming">Upcoming</p> : null;
+}
+
 function Speaking() {
   return <section className="speaking-section section container" id="speaking" aria-labelledby="speaking-title">
     <div className="section-heading"><div><p className="eyebrow">Speaking &amp; workshops</p><h2 id="speaking-title">Language support, shared with teachers.</h2></div></div>
     <ol className="session-list">{sessions.map((session) => <li key={session.title}>
-      <div className="session-meta"><p className="session-date">{session.date}</p><p>{session.type}</p>{session.upcomingUntil && Date.now() < Date.parse(session.upcomingUntil) && <p className="session-upcoming">Upcoming</p>}</div>
+      <div className="session-meta"><p className="session-date">{session.date}</p><p>{session.type}</p>{session.upcomingUntil && <Upcoming until={session.upcomingUntil} />}</div>
       <div><h3>{session.title}</h3><p className="session-venue">{session.venue}</p><p className="session-detail">{session.detail}</p>{session.link && <a className="role-feature" href={session.link.href}>{session.link.label} <span aria-hidden="true">↗</span></a>}</div>
     </li>)}</ol>
   </section>;
@@ -366,7 +373,7 @@ function Statement() {
   })}</h2>;
 }
 
-function App() {
+export function App() {
   useEffect(() => startReveals(), []);
   useEffect(() => startCounts(), []);
   useEffect(() => {
@@ -382,14 +389,7 @@ function App() {
     return () => document.removeEventListener("click", onClick);
   }, []);
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-      "@context": "https://schema.org", "@type": "Person", name: "Federico Orozco",
-      url: "https://federicoorozco.co/", jobTitle: profileLabel, description: summary,
-      email: `mailto:${contactEmail}`, sameAs: [linkedIn],
-      worksFor: { "@type": "EducationalOrganization", name: "Suzhou Singapore International School" },
-      knowsLanguage: ["en", "es", "it", "ko", "zh"],
-      alumniOf: [{ "@type": "CollegeOrUniversity", name: "Nova Southeastern University" }, { "@type": "CollegeOrUniversity", name: "University of Illinois Chicago" }],
-    }) }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData({ jobTitle: profileLabel, description: summary, email: contactEmail, linkedIn, projects })) }} />
     <a className="skip-link" href="#experience">Skip to experience</a>
     <SiteHeader />
     <main>
@@ -470,8 +470,9 @@ function App() {
         </div>
       </section>
     </main>
-    <footer className="site-footer container"><div><a className="wordmark" href="#top">Federico Orozco<span>.</span></a><p>{profileLabel}</p></div><p className="footer-summary">{summary}</p><div className="footer-contact"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a><a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div><p className="footer-legal">© {new Date().getFullYear()} Federico Orozco</p></footer>
+    <footer className="site-footer container"><div><a className="wordmark" href="#top">Federico Orozco<span>.</span></a><p>{profileLabel}</p></div><p className="footer-summary">{summary}</p><div className="footer-contact"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a><a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div><p className="footer-legal">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Federico Orozco</p></footer>
   </>;
 }
 
-createRoot(document.getElementById("root")!).render(<App />);
+// The build prerenders this same page into index.html (see scripts/prerender.mjs), so the browser only makes it interactive.
+if (typeof document !== "undefined") hydrateRoot(document.getElementById("root")!, <App />);
