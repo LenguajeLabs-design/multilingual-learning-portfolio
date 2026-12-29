@@ -335,6 +335,8 @@ const courses = [
 
 // The "Upcoming" label is added in the browser, never in the prerendered HTML, and disappears after `upcomingUntil`. Add slides or a handout as `link` once supplied.
 const sessions: { date: string; type: string; title: string; venue: string; detail: string; upcomingUntil?: string; link?: { label: string; href: string } }[] = [
+  { date: "February 9, 2027", type: "Webinar · 8 AM UK time", title: "Every Lesson Is a Language Lesson: Using AI to Strengthen Tier 1 Instruction for Multilingual Learners",
+    venue: "Oxford Collaborative for Multilingualism in Education (OCME)", detail: "Part of the Research into Practice webinar series", upcomingUntil: "2027-02-10T00:00:00Z" },
   { date: "January 23, 2027", type: "Conference session", title: "Language Support in Every Classroom: Building Teacher Capacity with AI",
     venue: "EdTechGZ 2027 · American International School of Guangzhou, Science Park Campus", detail: "40-minute session", upcomingUntil: "2027-01-24T00:00:00+08:00" },
   { date: "November 2026", type: "Staff PD · Co-led", title: "Every Lesson Is a Language Lesson",
@@ -355,6 +357,7 @@ function Speaking() {
       <div className="session-meta"><p className="session-date">{session.date}</p><p>{session.type}</p>{session.upcomingUntil && <Upcoming until={session.upcomingUntil} />}</div>
       <div><h3>{session.title}</h3><p className="session-venue">{session.venue}</p><p className="session-detail">{session.detail}</p>{session.link && <a className="role-feature" href={session.link.href}>{session.link.label} <span aria-hidden="true">↗</span></a>}</div>
     </li>)}</ol>
+    <p className="session-more"><a className="text-link" href="/appearances/">See all appearances <span aria-hidden="true">→</span></a></p>
   </section>;
 }
 
