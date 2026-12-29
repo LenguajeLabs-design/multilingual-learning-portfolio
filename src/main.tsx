@@ -357,7 +357,7 @@ function Speaking() {
       <div className="session-meta"><p className="session-date">{session.date}</p><p>{session.type}</p>{session.upcomingUntil && <Upcoming until={session.upcomingUntil} />}</div>
       <div><h3>{session.title}</h3><p className="session-venue">{session.venue}</p><p className="session-detail">{session.detail}</p>{session.link && <a className="role-feature" href={session.link.href}>{session.link.label} <span aria-hidden="true">↗</span></a>}</div>
     </li>)}</ol>
-    <p className="session-more"><a className="text-link" href="/appearances/">See all appearances <span aria-hidden="true">→</span></a></p>
+    <p className="session-more"><a className="button" href="/appearances/">See all appearances <span aria-hidden="true">→</span></a></p>
   </section>;
 }
 
