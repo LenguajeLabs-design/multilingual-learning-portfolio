@@ -11,7 +11,7 @@ import "./motion.css";
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
 const cvRequest = `mailto:${contactEmail}?subject=CV%20request`;
-const linkedIn = "https://www.linkedin.com/in/federico-orozco-m-a-687b5431/";
+const linkedIn = "https://www.linkedin.com/in/federicoorozco-eal/";
 const profileLabel = "EAL Specialist · Learning Designer";
 const summary = "I design practical tools, teacher learning, and family resources, many of them AI-powered, that help schools serve multilingual learners.";
 
@@ -105,7 +105,7 @@ const shelf = [
 function Hero() {
   return <section className="hero" aria-labelledby="hero-title">
     <div className="container hero-top">
-      <h1 id="hero-title">I teach multilingual learners, and I make things that help their teachers and families.</h1>
+      <h1 id="hero-title">I’m an EAL specialist who builds the tools I wish I’d had in my own classroom.</h1>
       <div className="hero-person">
         <img src={asset("federico-orozco-headshot.jpeg")} alt="" width="800" height="800" />
         <p><strong>Federico Orozco</strong>EAL Specialist · Learning Designer<br />16+ years in language education, in South Korea and China</p>
