@@ -201,7 +201,7 @@ em, cite { font-style: normal; }
 }
 .project-logo > span { font: 650 1.35rem/1 var(--font-display); letter-spacing: -.03em; color: var(--ink); }
 .project-film { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: end; gap: 1rem; margin-top: 1.1rem; }
-.project-film video { width: 112px; height: auto; aspect-ratio: 9 / 16; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; background: var(--ink); }
+.project-film video { width: 112px; height: auto; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; background: var(--ink); }
 .project-film figcaption { color: var(--muted); font-size: .84rem; font-weight: 500; }
 @media print { .project-film { display: none; } }
 .contact-band { background: var(--ink); color: var(--paper); }
@@ -259,8 +259,8 @@ em, cite { font-style: normal; }
 .qualification-list li { display: inline-flex; align-items: center; gap: .55rem; }
 .qualification-list img { height: 20px; width: auto; }
 /* Full screen: drop the small player's size, crop and frame so the whole portrait film shows. */
-.project-film video:fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: #000; }
-.project-film video.is-fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto; object-fit: contain; border: 0; border-radius: 0; background: #000; }
+.project-film video:fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto !important; object-fit: contain; border: 0; border-radius: 0; background: #000; }
+.project-film video.is-fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto !important; object-fit: contain; border: 0; border-radius: 0; background: #000; }
 .career-comic { display: flex; align-items: center; gap: 1.1rem; width: fit-content; max-width: 100%; margin-top: 1.75rem; padding: .75rem 1.25rem .75rem .75rem; border: 1px solid var(--line); text-decoration: none; transition: border-color 180ms ease; }
 .career-comic:hover { border-color: var(--accent); }
 .career-comic img { flex: 0 0 72px; width: 72px; box-shadow: 0 10px 22px -14px rgba(23, 24, 28, .6); }

@@ -95,7 +95,7 @@ function SiteHeader() {
 // Work people can open today. Give each cover its real pixel size.
 const shelf = [
   { title: "Scaffold", kind: "Lesson support tool, in beta", image: "media/scaffold-film-poster.jpg", size: [720, 1280], href: "https://scaffolded.app/" },
-  { title: "LinguaFlow Teacher", kind: "Mentor text builder", image: "linguaflow-home.jpg", size: [1280, 824], href: "https://readlinguaflow.com/" },
+  { title: "LinguaFlow", kind: "Mentor text builder", image: "linguaflow-home.jpg", size: [1280, 824], href: "https://readlinguaflow.com/" },
   { title: "My Multilingual Family", kind: "Family guide in 7 languages", image: "family-guide-home.jpg", size: [1280, 824], href: "https://www.mymultilingualfamily.com/" },
   { title: "AI as an Additional Language", kind: "Illustrated book, 72 pages", image: "resources/ai-as-an-additional-language-cover.jpg", size: [935, 1313], href: "/ai-as-an-additional-language/" },
   { title: "AI-Supported EAL Planning Workflow", kind: "Six-step guide for teachers", image: "resources/ai-supported-eal-planning-workflow-diagram.png", size: [1160, 990], href: "/ai-eal-planning-workflow/" },
@@ -124,19 +124,18 @@ function Hero() {
 
 const projects = [
   {
-    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg", captions: "media/scaffold-film.en.vtt" }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg", captions: "media/scaffold-film.en.vtt", size: [720, 1280], seconds: 30 }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://scaffolded.app/", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
   },
   {
-    name: "LinguaFlow Teacher", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
+    name: "LinguaFlow", film: { src: "media/linguaflow-film.mp4", poster: "media/linguaflow-film-poster.jpg", captions: "", size: [864, 1080], seconds: 44 }, role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
     contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at an international school.",
     download: "resources/linguaflow-teacher-introduction.pdf",
-    // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
   {
     name: "My Multilingual Family", role: "Designed and built by Federico", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
@@ -190,7 +189,7 @@ function ProjectRows() {
       <div className="case-study-contribution">
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
         {project.evidence && <small>{project.evidence}</small>}
-        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width="720" height="1280" aria-label={`${project.name}: 30-second film`}><source src={asset(project.film.src)} type="video/mp4" /><track kind="captions" src={asset(project.film.captions)} srcLang="en" label="English" default /></video><figcaption>Watch the 30-second film</figcaption></figure>}
+        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width={project.film.size[0]} height={project.film.size[1]} style={{ aspectRatio: project.film.size.join(" / ") }} aria-label={`${project.name}: ${project.film.seconds}-second film`}><source src={asset(project.film.src)} type="video/mp4" />{project.film.captions && <track kind="captions" src={asset(project.film.captions)} srcLang="en" label="English" default />}</video><figcaption>Watch the {project.film.seconds}-second film</figcaption></figure>}
         {project.screenshot && <details className="project-preview"><summary>View the tool</summary><img src={asset(project.screenshot)} alt={project.screenshotAlt} width={project.screenshotSize?.[0]} height={project.screenshotSize?.[1]} loading="lazy" /></details>}
       </div>
       <div className="case-study-actions">
@@ -436,7 +435,7 @@ export function App() {
         <div><Statement /></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow Teacher have been used by teachers at an international school.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow have been used by teachers at an international school.</p></div>
         <ProjectRows />
       </section>
       <section className="approach-band" id="approach" aria-labelledby="approach-title">
