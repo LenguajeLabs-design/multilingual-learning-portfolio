@@ -113,7 +113,7 @@ function Hero() {
     </div>
     <div className="shelf" role="region" aria-label="Things Federico has made" tabIndex={0}>
       <ul>{shelf.map((item) => <li key={item.title} style={{ "--ratio": item.size[0] / item.size[1] } as CSSProperties}>
-        <a href={item.href}><img src={asset(item.image)} alt="" width={item.size[0]} height={item.size[1]} /><strong>{item.title}</strong><span>{item.kind}</span></a>
+        <a onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} href={item.href}><img src={asset(item.image)} alt="" width={item.size[0]} height={item.size[1]} /><strong>{item.title}</strong><span>{item.kind}</span></a>
       </li>)}</ul>
     </div>
   </section>;
