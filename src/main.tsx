@@ -202,8 +202,19 @@ function ProjectRows() {
 
 const books = [
   {
+    title: "AI as an Additional Language",
+    subtitle: "An illustrated field guide for teachers who build",
+    eyebrow: "New · Free illustrated field guide",
+    meta: "72 pages · 144 entries · 15 essential terms to start with",
+    description: "AI literacy for teachers who want to understand, not just use, AI.",
+    cover: "ai-as-an-additional-language-cover.jpg",
+    alt: "Cover of AI as an Additional Language, an illustrated field guide for teachers who build",
+    href: "/ai-as-an-additional-language/",
+  },
+  {
     title: "Word Bank Games",
     subtitle: "50 vocabulary games for multilingual learners in the elementary classroom",
+    eyebrow: "Featured · Free teacher handbook",
     meta: "58 pages · Works with any unit word bank · Free to copy and share for classroom use",
     description: "Low-prep games with scaffolds for WIDA levels 2–3, a game picker, and printable templates. None of them needs special materials.",
     cover: "word-bank-games-cover.jpg",
@@ -222,12 +233,14 @@ function ClassroomResources() {
         <article className="resource-feature" key={book.title}>
           <img className="resource-feature-cover" src={asset(`resources/${book.cover}`)} alt={book.alt} width="340" height="480" loading="lazy" />
           <div className="resource-feature-copy">
-            <p className="eyebrow">Featured · Free teacher handbook</p>
+            <p className="eyebrow">{book.eyebrow}</p>
             <h3>{book.title}</h3>
             <p className="resource-feature-sub">{book.subtitle}</p>
             <p>{book.description}</p>
             <p className="resource-feature-meta">{book.meta}</p>
-            <a className="button" href={asset(`resources/${book.pdf}`)} download aria-label={`Download ${book.title} (PDF)`}>Download the handbook <span aria-hidden="true">↓</span></a>
+            {book.href
+              ? <a className="button" href={book.href} aria-label={`See the book: ${book.title}`}>See the book <span aria-hidden="true">→</span></a>
+              : <a className="button" href={asset(`resources/${book.pdf}`)} download aria-label={`Download ${book.title} (PDF)`}>Download the handbook <span aria-hidden="true">↓</span></a>}
           </div>
         </article>
       ))}
