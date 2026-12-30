@@ -94,11 +94,13 @@ function SiteHeader() {
 
 // Work people can open today. Give each cover its real pixel size.
 const shelf = [
+  { title: "Scaffold", kind: "Lesson support tool, in beta", image: "media/scaffold-film-poster.jpg", size: [720, 1280], href: "https://scaffolded.app/" },
+  { title: "LinguaFlow Teacher", kind: "Mentor text builder", image: "linguaflow-home.jpg", size: [1280, 824], href: "https://readlinguaflow.com/" },
+  { title: "My Multilingual Family", kind: "Family guide in 7 languages", image: "family-guide-home.jpg", size: [1280, 824], href: "https://www.mymultilingualfamily.com/" },
   { title: "AI as an Additional Language", kind: "Illustrated book, 72 pages", image: "resources/ai-as-an-additional-language-cover.jpg", size: [935, 1313], href: "/ai-as-an-additional-language/" },
+  { title: "AI-Supported EAL Planning Workflow", kind: "Six-step guide for teachers", image: "resources/ai-supported-eal-planning-workflow-diagram.png", size: [1160, 990], href: "/ai-eal-planning-workflow/" },
   { title: "The Language Support Toolkit", kind: "Website for teachers", image: "language-support-toolkit-supports.jpg", size: [1252, 698], href: "https://www.languagesupporttoolkit.app/" },
   { title: "Word Bank Games", kind: "Handbook, 50 classroom games", image: "resources/word-bank-games-cover.jpg", size: [678, 960], href: asset("resources/word-bank-games.pdf") },
-  { title: "Scaffold", kind: "Lesson support tool, in beta", image: "media/scaffold-film-poster.jpg", size: [720, 1280], href: "https://scaffolded.app/" },
-  { title: "My Multilingual Family", kind: "Family guide in 7 languages", image: "family-guide.png", size: [1280, 977], href: "https://www.mymultilingualfamily.com/" },
   { title: "More Than One Language", kind: "My career as a comic", image: "resources/more-than-one-language-cover.jpg", size: [300, 424], href: asset("resources/more-than-one-language.pdf") },
 ];
 
@@ -141,7 +143,7 @@ const projects = [
     href: "https://www.mymultilingualfamily.com/", action: "Open project",
     description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
     evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
-    screenshot: "family-guide.png", screenshotAlt: "My Multilingual Family interface showing the six WIDA levels", screenshotSize: [1280, 977],
+    screenshot: "family-guide-home.jpg", screenshotAlt: "My Multilingual Family interface showing the six WIDA levels", screenshotSize: [1280, 824],
   },
   {
     name: "The Language Support Toolkit", status: "Live", audience: "Teachers", logo: "language-support-toolkit-logo.png",
