@@ -25,6 +25,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 - Keep credentials accurate: Harvard courses must say “Professional Education” and must not be presented as degrees. Keep the shield beside that course group only.
 - Leave testimonials and unverified project evidence disabled with TODO comments until supplied.
 - Use the confirmed contact address hello@federicoorozco.co, centralized in contactEmail for all contact links and structured metadata.
+- The contact form (src/contact-form.tsx) asks only for name, email, organization (optional) and a note. With an empty `accessKey` it opens a filled-in email; with a Web3Forms key it delivers to the inbox. Never put what a visitor typed in a web address on this site, and always keep the plain email address beside the form.
 - Keep the full CV private and available on request; do not restore a résumé PDF under public/. The site may show the approved professional timeline and credentials.
 - Leave dates off the degrees and the pre-teaching career. Keep dates on teaching roles.
 - Use the user-confirmed figures: 16+ years in language education (not 17), an estimated 10,000+ elementary students taught in residential English programs (always labeled as an estimate), and 150+ Korean English teachers trained.

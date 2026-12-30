@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { hydrateRoot } from "react-dom/client";
+import { ContactForm } from "./contact-form";
 import { goToSection, startCounts, startReveals, turnPage } from "./motion";
 import { structuredData } from "./structured-data";
 import "./styles.css";
@@ -85,9 +86,9 @@ function SiteHeader() {
   return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
     <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
     <nav className="main-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a></nav>
-    <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
+    <a className="header-contact" href="#contact"><span className="contact-long">Start a conversation</span><span className="contact-short">Contact</span><span aria-hidden="true">↓</span></a>
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
-    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
+    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>;
 }
 
@@ -474,13 +475,17 @@ export function App() {
       </section>
       <section className="contact-band" id="contact" aria-labelledby="contact-title">
         <div className="section container contact-layout">
-          <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let’s talk about multilingual learners <em>at your school.</em></h2></div>
-          <div className="contact-actions">
-            <p>A short email is the best way to reach me. My full CV is available on request.</p>
-            <a className="button contact-button" href={`mailto:${contactEmail}`}>Email Federico <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={cvRequest}>Request the full CV <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title">Let’s talk about multilingual learners <em>at your school.</em></h2>
+            <div className="contact-actions">
+              <p>Tell me a little about your school and what you have in mind. You can also write to me directly.</p>
+              <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={cvRequest}>Request the full CV <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
+          <ContactForm email={contactEmail} />
         </div>
       </section>
     </main>
