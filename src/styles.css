@@ -126,7 +126,7 @@ em, cite { font-style: normal; }
 .planning-workflow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: clamp(2rem, 5vw, 5rem); margin-top: 4.5rem; padding-top: 4.5rem; border-top: 1px solid rgba(250, 250, 251, .3); }
 .workflow-copy, .workflow-steps { grid-column: 1; }
 .workflow-visual { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: block; overflow: hidden; background: #FCFDFE; }
-.workflow-visual img { width: 100%; }
+.workflow-visual .cover { width: 100%; }
 .workflow-copy h3 { max-width: 20ch; margin-top: .75rem; font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.12; letter-spacing: -.025em; }
 .workflow-copy > p:not(.eyebrow) { max-width: 42rem; margin-top: 1.15rem; font-size: .95rem; color: var(--paper); }
 .workflow-link { margin-top: 1.5rem; color: var(--ink); background: var(--paper); border-color: var(--paper); }
@@ -263,7 +263,7 @@ em, cite { font-style: normal; }
 .project-film video.is-fullscreen { width: 100% !important; height: 100% !important; max-width: none; max-height: none; aspect-ratio: auto !important; object-fit: contain; border: 0; border-radius: 0; background: #000; }
 .career-comic { display: flex; align-items: center; gap: 1.1rem; width: fit-content; max-width: 100%; margin-top: 1.75rem; padding: .75rem 1.25rem .75rem .75rem; border: 1px solid var(--line); text-decoration: none; transition: border-color 180ms ease; }
 .career-comic:hover { border-color: var(--accent); }
-.career-comic img { flex: 0 0 72px; width: 72px; box-shadow: 0 10px 22px -14px rgba(23, 24, 28, .6); }
+.career-comic .cover { flex: 0 0 72px; width: 72px; box-shadow: 0 10px 22px -14px rgba(23, 24, 28, .6); }
 .career-comic small { display: block; color: var(--muted); font-size: .84rem; font-weight: 600; }
 .career-comic strong { display: block; margin-top: .3rem; font: 650 1.3rem/1.15 var(--font-display); }
 .career-comic em { display: block; margin-top: .35rem; color: var(--muted); font-size: .84rem; font-style: normal; }
@@ -305,11 +305,13 @@ em, cite { font-style: normal; }
 .shelf ul { display: flex; gap: clamp(1.25rem, 2.2vw, 2.25rem); width: max-content; padding: 2.25rem var(--edge) 1.75rem; list-style: none; }
 .shelf li { width: calc(var(--tall) * var(--ratio)); }
 .shelf a { display: block; text-decoration: none; }
-.shelf img { width: 100%; height: var(--tall); object-fit: cover; box-shadow: 0 14px 26px -14px rgba(23, 24, 28, .55); }
+/* Some browser extensions add their own icon beside links to PDFs, so these rules name our pictures only. */
+.shelf .cover { width: 100%; height: var(--tall); object-fit: cover; box-shadow: 0 14px 26px -14px rgba(23, 24, 28, .55); }
 .shelf strong { display: block; margin-top: 1rem; font-size: 1rem; line-height: 1.25; }
 .shelf a:hover strong { text-decoration: underline; }
-.shelf span { display: block; margin-top: .2rem; font-size: .88rem; line-height: 1.35; }
+.shelf .shelf-kind { display: block; margin-top: .2rem; font-size: .88rem; line-height: 1.35; }
 .proof-strip { border-top: 0; }
 @media (max-width: 1000px) and (min-width: 768px) { .hero-top { grid-template-columns: 1fr; } .hero-person { grid-template-columns: 76px 1fr auto; } .hero-actions { grid-column: auto; } }
 @media (max-width: 767px) { .hero-top { grid-template-columns: 1fr; padding-top: .5rem; } .hero h1 { font-size: clamp(2.1rem, 9.4vw, 3rem); } .shelf { --tall: 250px; } }
+:is(.shelf, .workflow-visual, .career-comic) img:not(.cover) { max-width: 1.5rem; max-height: 1.5rem; }
 @media print { .shelf { display: none; } }
