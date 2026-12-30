@@ -45,6 +45,8 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .25em
 button, a, summary { -webkit-tap-highlight-color: transparent; }
 button, summary { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 5px; }
+/* Sections and the header receive focus after an in-page link so keyboard users continue from there; they are not controls, so no outline. */
+[tabindex="-1"]:focus-visible { outline: none; }
 ::selection { color: var(--ink); background: var(--silver); }
 p, h1, h2, h3, h4, h5, ol, ul, figure { margin: 0; }
 h1, h2, h3, h4, h5 { text-wrap: pretty; }

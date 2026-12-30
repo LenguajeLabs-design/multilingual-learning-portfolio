@@ -6,6 +6,8 @@ import { structuredData } from "./structured-data";
 import "./styles.css";
 import "./compact-ui.css";
 import "./motion.css";
+import { LookHero, LookSwitch, looks, type Look } from "./looks";
+import "./looks.css";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
@@ -89,36 +91,6 @@ function SiteHeader() {
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
     <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
   </header>;
-}
-
-const ecosystemNodes = [
-  { id: "students", label: "Students", verb: "Participate", thought: "Open access without lowering the thinking." },
-  { id: "families", label: "Families", verb: "Understand", thought: "Make language development easier to understand and support." },
-  { id: "teachers", label: "Teachers", verb: "Act", thought: "Turn language research into the next teaching move." },
-  { id: "systems", label: "Schools", verb: "Connect", thought: "Bring classroom teaching, teacher learning, and families together." },
-] as const;
-
-function Ecosystem() {
-  const [active, setActive] = useState(2);
-  return (
-    <div className="ecosystem" role="group" aria-label="Support around the learner">
-      <div className="ecosystem-stage">
-        <svg className="ecosystem-paths" viewBox="0 0 500 460" aria-hidden="true">
-          <circle cx="250" cy="230" r="172" /><circle cx="250" cy="230" r="118" />
-          <path d="M250 70V390M70 230H430" /><circle className="orbit-point" cx="250" cy="58" r="4" />
-        </svg>
-        <div className="ecosystem-center"><span>At the heart</span><strong>The learner</strong></div>
-        {ecosystemNodes.map((node, index) => (
-          <button key={node.id} type="button" className={`ecosystem-node node-${node.id} ${index === active ? "is-active" : ""}`}
-            aria-pressed={index === active} style={{ "--i": index } as CSSProperties} onClick={() => setActive(index)} onPointerEnter={() => setActive(index)}>
-            <span className="node-index">0{index + 1}</span>
-            <span><strong>{node.label}</strong><small>{node.verb}</small></span>
-          </button>
-        ))}
-      </div>
-      <p className="ecosystem-thought" aria-live="polite"><span key={active}><b>{ecosystemNodes[active].label}</b>{ecosystemNodes[active].thought}</span></p>
-    </div>
-  );
 }
 
 const projects = [
@@ -377,6 +349,10 @@ function Statement() {
 }
 
 export function App() {
+  const [look, setLook] = useState<Look>("work");
+  // Allows opening one version directly, such as #portrait-version.
+  useEffect(() => { const wanted = looks.find(({ id }) => `#${id}-version` === window.location.hash); if (wanted) setLook(wanted.id); }, []);
+  useLayoutEffect(() => { document.documentElement.dataset.look = look; }, [look]);
   useEffect(() => startReveals(), []);
   useEffect(() => startCounts(), []);
   useEffect(() => {
@@ -396,16 +372,7 @@ export function App() {
     <a className="skip-link" href="#experience">Skip to experience</a>
     <SiteHeader />
     <main>
-      <section className="hero container" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">{profileLabel}</p>
-          <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
-          <p className="hero-intro">An EAL specialist with 16+ years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
-          <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
-          <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE professional education certificates</p>
-        </div>
-        <Ecosystem />
-      </section>
+      <LookHero look={look} />
       <section className="proof-strip container" aria-label="Experience and work in numbers">
         {[["16+", "years in language education"], ["10,000+", "elementary students taught in residential English programs (estimated)"], ["150+", "Korean English teachers trained"], ["6", "tools for teachers and families"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
@@ -482,6 +449,7 @@ export function App() {
         </div>
       </section>
     </main>
+    <LookSwitch look={look} onChange={(next) => { setLook(next); window.scrollTo(0, 0); }} />
     <footer className="site-footer container"><div><a className="wordmark" href="#top">Federico Orozco<span>.</span></a><p>{profileLabel}</p></div><p className="footer-summary">{summary}</p><div className="footer-contact"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a><a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div><p className="footer-legal">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Federico Orozco</p></footer>
   </>;
 }
