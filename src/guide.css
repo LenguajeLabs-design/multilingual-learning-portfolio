@@ -2,28 +2,28 @@
 @import "./styles.css";
 .guide-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; min-height: 92px; padding-block: 1rem; border-bottom: 1px solid var(--line); }
 .guide-header nav { display: flex; gap: 1.5rem; }
-.guide-header nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8rem; font-weight: 600; text-decoration: none; }
+.guide-header nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .84rem; font-weight: 600; text-decoration: none; }
 .guide-header nav a:hover { text-decoration: underline; }
 .guide article { max-width: 46rem; margin-inline: auto; padding-block: clamp(3rem, 7vw, 6rem); }
-.guide h1 { margin-top: 1rem; font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.06; letter-spacing: -.045em; }
-.guide .eyebrow { font-size: .75rem; }
-.guide-byline { margin-top: 1.25rem; font-size: .9rem; font-weight: 500; }
+.guide h1 { margin-top: 1rem; font-size: clamp(2.5rem, 5.5vw, 4rem); line-height: 1.06; letter-spacing: -.03em; }
+.guide .eyebrow { font-size: .84rem; }
+.guide-byline { margin-top: 1.25rem; font-size: .90rem; font-weight: 500; }
 .guide-summary { margin-block: 1.5rem 2rem; color: var(--muted); font-size: 1.1rem; line-height: 1.7; }
-.guide .button { font-size: .8rem; }
+.guide .button { font-size: .84rem; }
 .guide-diagram { margin-top: 3.5rem; border: 1px solid var(--line); }
 .guide-steps { counter-reset: step; margin-top: 4rem; padding: 0; list-style: none; }
 .guide-steps li { counter-increment: step; position: relative; padding: 2.5rem 0 2.5rem 4.5rem; border-top: 1px solid var(--line); }
-.guide-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 2.75rem; color: var(--accent); font: 400 1.75rem/1.1 var(--font-display); }
+.guide-steps li::before { content: counter(step, decimal-leading-zero); position: absolute; left: 0; top: 2.75rem; color: var(--accent); font: 650 1.75rem/1.1 var(--font-display); }
 .guide h2 { font-size: clamp(1.8rem, 3.4vw, 2.3rem); line-height: 1.15; letter-spacing: -.03em; }
-.guide-lead { margin-top: .5rem; font: italic 400 1.25rem/1.45 var(--font-display); }
+.guide-lead { margin-top: .5rem; font: 650 1.25rem/1.45 var(--font-display); }
 .guide-steps li > p:not(.guide-lead):not(.guide-note), .guide-close p { margin-top: 1rem; }
 .guide-practice { padding: 1rem 1.25rem; border-left: 2px solid var(--accent); background: #fff; }
-.guide-practice strong { display: block; margin-bottom: .2rem; font-size: .8rem; }
+.guide-practice strong { display: block; margin-bottom: .2rem; font-size: .84rem; }
 .guide-note { margin-top: 1rem; color: var(--muted); font-size: .95rem; }
 .guide-close { padding-top: 2.5rem; border-top: 1px solid var(--line); }
-.guide-more { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: .9rem; font-weight: 600; }
+.guide-more { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; font-size: .90rem; font-weight: 600; }
 .guide-more a { display: inline-flex; align-items: center; min-height: 44px; }
-.guide-footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .8rem; }
+.guide-footer { padding-block: 2rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .84rem; }
 /* /appearances/ reuses the home page's session styles. */
 .appearance-list { margin: 3.5rem 0 0; padding: 0; list-style: none; }
 .appearance-list li { display: grid; grid-template-columns: minmax(0, .5fr) minmax(0, 1.5fr); gap: 1rem 2.5rem; padding-block: 2.25rem; border-top: 1px solid var(--line); }
@@ -37,12 +37,12 @@
 }
 /* /ai-as-an-additional-language/ : the book landing page. */
 .book-hero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .8fr); align-items: center; gap: clamp(2.5rem, 7vw, 7rem); padding-block: clamp(2.5rem, 5vw, 4.5rem); }
-.book h1 { margin-top: 1rem; font-size: clamp(2.4rem, 4.8vw, 4.25rem); line-height: 1.06; letter-spacing: -.04em; text-wrap: balance; }
-.book .eyebrow { font-size: .75rem; }
+.book h1 { margin-top: 1rem; font-size: clamp(2.4rem, 4.8vw, 4.25rem); line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
+.book .eyebrow { font-size: .84rem; }
 .book-title { margin-block: 1.5rem 2rem; font-size: 1.1rem; }
-.book-title cite { font: italic 400 1.3rem/1.4 var(--font-display); }
+.book-title cite { font: 650 1.3rem/1.4 var(--font-display); }
 .book .button { padding: 1rem 1.75rem; font-size: 1rem; }
-.book-format { margin-top: .9rem; color: var(--muted); font-size: .9rem; }
+.book-format { margin-top: .9rem; color: var(--muted); font-size: .90rem; }
 .book-cover { display: block; width: 100%; max-width: 25rem; height: auto; margin-inline: auto; box-shadow: 0 18px 44px rgba(23, 24, 28, .22); }
 .book-section { padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--line); }
 .book h2 { font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.12; letter-spacing: -.03em; }
@@ -50,7 +50,7 @@
 .book-why { display: grid; grid-template-columns: minmax(0, .6fr) minmax(0, 1.4fr); gap: 1.5rem 3rem; }
 .book-why p { max-width: 42rem; font-size: 1.1rem; line-height: 1.7; }
 .book-why p + p { margin-top: 1.1rem; }
-.book-why .book-sign { font: italic 400 1.3rem/1.4 var(--font-display); }
+.book-why .book-sign { font: 650 1.3rem/1.4 var(--font-display); }
 .book-lead { margin-top: .75rem; color: var(--muted); font-size: 1.1rem; }
 .book-pages { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
 .book-pages img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }

@@ -1,6 +1,7 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { hydrateRoot } from "react-dom/client";
+import { ContactForm } from "./contact-form";
 import { goToSection, startCounts, startReveals, turnPage } from "./motion";
 import { structuredData } from "./structured-data";
 import "./styles.css";
@@ -10,7 +11,7 @@ import "./motion.css";
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
 const cvRequest = `mailto:${contactEmail}?subject=CV%20request`;
-const linkedIn = "https://www.linkedin.com/in/federico-orozco-m-a-687b5431/";
+const linkedIn = "https://www.linkedin.com/in/federicoorozco-eal/";
 const profileLabel = "EAL Specialist · Learning Designer";
 const summary = "I design practical tools, teacher learning, and family resources, many of them AI-powered, that help schools serve multilingual learners.";
 
@@ -85,64 +86,63 @@ function SiteHeader() {
   return <header ref={headerRef} className={`site-header container${menuOpen ? " is-menu-open" : ""}`} id="top" role={menuOpen ? "dialog" : undefined} aria-modal={menuOpen || undefined} aria-label={menuOpen ? "Navigation menu" : undefined} onClick={closeOnLink}>
     <a className="wordmark" href="#top">Federico Orozco<span>.</span></a>
     <nav className="main-nav" aria-label="Main navigation"><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a></nav>
-    <a className="header-contact" href={`mailto:${contactEmail}`}><span className="contact-long">Start a conversation</span><span className="contact-short">Email</span><span aria-hidden="true">↗</span></a>
+    <a className="header-contact" href="#contact"><span className="contact-long">Start a conversation</span><span className="contact-short">Contact</span><span aria-hidden="true">↓</span></a>
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
-    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
+    <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
   </header>;
 }
 
-const ecosystemNodes = [
-  { id: "students", label: "Students", verb: "Participate", thought: "Open access without lowering the thinking." },
-  { id: "families", label: "Families", verb: "Understand", thought: "Make language development easier to understand and support." },
-  { id: "teachers", label: "Teachers", verb: "Act", thought: "Turn language research into the next teaching move." },
-  { id: "systems", label: "Schools", verb: "Connect", thought: "Bring classroom teaching, teacher learning, and families together." },
-] as const;
+// Work people can open today. Give each cover its real pixel size.
+const shelf = [
+  { title: "Scaffold", kind: "Lesson support tool, in beta", image: "media/scaffold-film-poster.jpg", size: [720, 1280], href: "https://scaffolded.app/" },
+  { title: "LinguaFlow", kind: "Mentor text builder", image: "linguaflow-home.jpg", size: [1280, 824], href: "https://readlinguaflow.com/" },
+  { title: "My Multilingual Family", kind: "Family guide in 7 languages", image: "family-guide-home.jpg", size: [1280, 824], href: "https://www.mymultilingualfamily.com/" },
+  { title: "AI as an Additional Language", kind: "Illustrated book, 72 pages", image: "resources/ai-as-an-additional-language-cover.jpg", size: [935, 1313], href: "/ai-as-an-additional-language/" },
+  { title: "AI-Supported EAL Planning Workflow", kind: "Six-step guide for teachers", image: "resources/ai-supported-eal-planning-workflow-diagram.png", size: [1160, 990], href: "/ai-eal-planning-workflow/" },
+  { title: "The Language Support Toolkit", kind: "Website for teachers", image: "language-support-toolkit-supports.jpg", size: [1252, 698], href: "https://www.languagesupporttoolkit.app/" },
+  { title: "Word Bank Games", kind: "Handbook, 50 classroom games", image: "resources/word-bank-games-cover.jpg", size: [678, 960], href: asset("resources/word-bank-games.pdf") },
+  { title: "More Than One Language", kind: "My career as a comic", image: "resources/more-than-one-language-cover.jpg", size: [300, 424], href: asset("resources/more-than-one-language.pdf") },
+];
 
-function Ecosystem() {
-  const [active, setActive] = useState(2);
-  return (
-    <div className="ecosystem" role="group" aria-label="Support around the learner">
-      <div className="ecosystem-stage">
-        <svg className="ecosystem-paths" viewBox="0 0 500 460" aria-hidden="true">
-          <circle cx="250" cy="230" r="172" /><circle cx="250" cy="230" r="118" />
-          <path d="M250 70V390M70 230H430" /><circle className="orbit-point" cx="250" cy="58" r="4" />
-        </svg>
-        <div className="ecosystem-center"><span>At the heart</span><strong>The learner</strong></div>
-        {ecosystemNodes.map((node, index) => (
-          <button key={node.id} type="button" className={`ecosystem-node node-${node.id} ${index === active ? "is-active" : ""}`}
-            aria-pressed={index === active} style={{ "--i": index } as CSSProperties} onClick={() => setActive(index)} onPointerEnter={() => setActive(index)}>
-            <span className="node-index">0{index + 1}</span>
-            <span><strong>{node.label}</strong><small>{node.verb}</small></span>
-          </button>
-        ))}
+function Hero() {
+  return <section className="hero" aria-labelledby="hero-title">
+    <div className="container hero-top">
+      <h1 id="hero-title">I’m an EAL specialist who builds the tools I wish I’d had in my own classroom.</h1>
+      <div className="hero-person">
+        <img src={asset("federico-orozco-headshot.jpeg")} alt="" width="800" height="800" />
+        <p><strong>Federico Orozco</strong>EAL Specialist · Learning Designer<br />16+ years in language education, in South Korea and China</p>
+        <div className="hero-actions"><a className="button" href="#experience">View experience</a><a className="button button-quiet" href="#contact">Get in touch</a></div>
       </div>
-      <p className="ecosystem-thought" aria-live="polite"><span key={active}><b>{ecosystemNodes[active].label}</b>{ecosystemNodes[active].thought}</span></p>
     </div>
-  );
+    <div className="shelf" role="region" aria-label="Things Federico has made" tabIndex={0}>
+      <ul>{shelf.map((item) => <li key={item.title} style={{ "--ratio": item.size[0] / item.size[1] } as CSSProperties}>
+        <a onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} href={item.href}><img src={asset(item.image)} alt="" width={item.size[0]} height={item.size[1]} /><strong>{item.title}</strong><span>{item.kind}</span></a>
+      </li>)}</ul>
+    </div>
+  </section>;
 }
 
 const projects = [
   {
-    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg", captions: "media/scaffold-film.en.vtt" }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
+    name: "Scaffold", film: { src: "media/scaffold-film.mp4", poster: "media/scaffold-film-poster.jpg", captions: "media/scaffold-film.en.vtt", size: [720, 1280], seconds: 30 }, role: "Designed and built by Federico", status: "Live beta", audience: "Teachers", logo: "scaffold-icon.png",
     href: "https://scaffolded.app/", action: "Open beta",
     description: "Turn teacher input into structured language support.", contribution: "Support teacher planning and language instruction.",
     evidence: "Piloted with teachers at an international school.", download: "resources/scaffold-teacher-introduction.pdf",
     // TODO: Add an authentic Scaffold screenshot.
   },
   {
-    name: "LinguaFlow Teacher", role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
+    name: "LinguaFlow", film: { src: "media/linguaflow-film.mp4", poster: "media/linguaflow-film-poster.jpg", captions: "", size: [864, 1080], seconds: 44 }, role: "Designed and built by Federico", status: "Live", audience: "Teachers", logo: "lingua-icon.png",
     href: "https://www.readlinguaflow.com/", action: "Open project",
     description: "Mentor texts and language analysis for purposeful classroom planning.",
     contribution: "Make instructional decisions explicit.", evidence: "Used by teachers at an international school.",
     download: "resources/linguaflow-teacher-introduction.pdf",
-    // TODO: Add an authentic LinguaFlow Teacher screenshot.
   },
   {
     name: "My Multilingual Family", role: "Designed and built by Federico", status: "Live", audience: "Families", logo: "mmlf-logo.svg",
     href: "https://www.mymultilingualfamily.com/", action: "Open project",
     description: "A WIDA family guide in 7 languages.", contribution: "Strengthen family understanding and partnership.",
     evidence: "English, Spanish, French, Chinese, Japanese, Korean, and German · organized around the six WIDA levels.",
-    screenshot: "family-guide.png", screenshotAlt: "My Multilingual Family interface showing the six WIDA levels", screenshotSize: [1280, 977],
+    screenshot: "family-guide-home.jpg", screenshotAlt: "My Multilingual Family interface showing the six WIDA levels", screenshotSize: [1280, 824],
   },
   {
     name: "The Language Support Toolkit", status: "Live", audience: "Teachers", logo: "language-support-toolkit-logo.png",
@@ -189,7 +189,7 @@ function ProjectRows() {
       <div className="case-study-contribution">
         <p className="eyebrow">Contribution</p><p>{project.contribution}</p>
         {project.evidence && <small>{project.evidence}</small>}
-        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width="720" height="1280" aria-label={`${project.name}: 30-second film`}><source src={asset(project.film.src)} type="video/mp4" /><track kind="captions" src={asset(project.film.captions)} srcLang="en" label="English" default /></video><figcaption>Watch the 30-second film</figcaption></figure>}
+        {project.film && <figure className="project-film"><video controls preload="none" playsInline poster={asset(project.film.poster)} width={project.film.size[0]} height={project.film.size[1]} style={{ aspectRatio: project.film.size.join(" / ") }} aria-label={`${project.name}: ${project.film.seconds}-second film`}><source src={asset(project.film.src)} type="video/mp4" />{project.film.captions && <track kind="captions" src={asset(project.film.captions)} srcLang="en" label="English" default />}</video><figcaption>Watch the {project.film.seconds}-second film</figcaption></figure>}
         {project.screenshot && <details className="project-preview"><summary>View the tool</summary><img src={asset(project.screenshot)} alt={project.screenshotAlt} width={project.screenshotSize?.[0]} height={project.screenshotSize?.[1]} loading="lazy" /></details>}
       </div>
       <div className="case-study-actions">
@@ -409,16 +409,7 @@ export function App() {
     <a className="skip-link" href="#experience">Skip to experience</a>
     <SiteHeader />
     <main>
-      <section className="hero container" aria-labelledby="hero-title">
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">{profileLabel}</p>
-          <h1 id="hero-title">Practical tools and teacher learning <em>for multilingual learners.</em></h1>
-          <p className="hero-intro">An EAL specialist with 16+ years of classroom teaching, teacher training, and language assessment in South Korea and China. I support multilingual learners in class, lead teacher learning, and build the tools and family resources that help it last.</p>
-          <div className="hero-actions"><a className="button" href="#experience">View experience <span aria-hidden="true">↓</span></a><a className="text-link" href="#contact">Get in touch <span aria-hidden="true">↓</span></a></div>
-          <p className="hero-credentials">M.A. in TEFL · CELTA · Washington, DC teaching license · Harvard GSE professional education certificates</p>
-        </div>
-        <Ecosystem />
-      </section>
+      <Hero />
       <section className="proof-strip container" aria-label="Experience and work in numbers">
         {[["16+", "years in language education"], ["10,000+", "elementary students taught in residential English programs (estimated)"], ["150+", "Korean English teachers trained"], ["6", "tools for teachers and families"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
@@ -444,7 +435,7 @@ export function App() {
         <div><Statement /></div>
       </section>
       <section className="work-section section container" id="work" aria-labelledby="work-title">
-        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow Teacher have been used by teachers at an international school.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">Selected work</p><h2 id="work-title">Six projects, six ways to support multilingual learners.</h2></div><p>Shaped by classroom teaching, teacher learning, and conversations with families. Scaffold and LinguaFlow have been used by teachers at an international school.</p></div>
         <ProjectRows />
       </section>
       <section className="approach-band" id="approach" aria-labelledby="approach-title">
@@ -485,13 +476,17 @@ export function App() {
       </section>
       <section className="contact-band" id="contact" aria-labelledby="contact-title">
         <div className="section container contact-layout">
-          <div><p className="eyebrow">Contact</p><h2 id="contact-title">Let’s talk about multilingual learners <em>at your school.</em></h2></div>
-          <div className="contact-actions">
-            <p>A short email is the best way to reach me. My full CV is available on request.</p>
-            <a className="button contact-button" href={`mailto:${contactEmail}`}>Email Federico <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={cvRequest}>Request the full CV <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <div>
+            <p className="eyebrow">Contact</p>
+            <h2 id="contact-title">Let’s talk about multilingual learners <em>at your school.</em></h2>
+            <div className="contact-actions">
+              <p>Tell me a little about your school and what you have in mind. You can also write to me directly.</p>
+              <a className="text-link" href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={cvRequest}>Request the full CV <span aria-hidden="true">↗</span></a>
+              <a className="text-link" href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
+          <ContactForm email={contactEmail} />
         </div>
       </section>
     </main>
