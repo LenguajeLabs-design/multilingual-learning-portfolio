@@ -116,7 +116,7 @@ function Hero() {
     </div>
     <div className="shelf" role="region" aria-label="Things Federico has made" tabIndex={0}>
       <ul>{shelf.map((item) => <li key={item.title} style={{ "--ratio": item.size[0] / item.size[1] } as CSSProperties}>
-        <a onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} href={item.href}><img src={asset(item.image)} alt="" width={item.size[0]} height={item.size[1]} /><strong>{item.title}</strong><span>{item.kind}</span></a>
+        <a onFocus={(event) => event.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest" })} href={item.href}><img className="cover" src={asset(item.image)} alt="" width={item.size[0]} height={item.size[1]} /><strong>{item.title}</strong><span className="shelf-kind">{item.kind}</span></a>
       </li>)}</ul>
     </div>
   </section>;
@@ -301,7 +301,7 @@ function PlanningWorkflow() {
         <small className="workflow-format">For teachers and EAL teams · Also an <a href={asset("resources/ai-supported-eal-planning-workflow.pdf")}>8-page illustrated guide (PDF)</a></small>
       </div>
       <a className="workflow-visual" href={asset("resources/ai-supported-eal-planning-workflow.pdf")} aria-label="Open the illustrated workflow guide (PDF)">
-        <img src={asset("resources/ai-supported-eal-planning-workflow-diagram.png")} alt="Diagram of the workflow: six steps in sequence, with an ongoing reflective feedback loop from step six back to steps two to five" width="1160" height="990" loading="lazy" />
+        <img className="cover" src={asset("resources/ai-supported-eal-planning-workflow-diagram.png")} alt="Diagram of the workflow: six steps in sequence, with an ongoing reflective feedback loop from step six back to steps two to five" width="1160" height="990" loading="lazy" />
       </a>
       <ol className="workflow-steps">{workflowSteps.map((step) => <li key={step}>{step}</li>)}</ol>
     </article>
@@ -471,7 +471,7 @@ export function App() {
           <p className="section-description">I'm an EAL specialist and learning designer with 16+ years in language education, after an earlier career in multilingual research and data.</p><p className="section-description">I connect pedagogy, research, and practical design to help schools serve multilingual learners, building tools, teacher learning, and family resources that people actually use.</p>
           <p className="about-current">Currently EAL Specialist Teacher at Suzhou Singapore International School, China.</p>
           <p className="about-languages">Speaks English and Spanish (native or bilingual), with elementary Italian, Korean, and Chinese.</p>
-          <a className="career-comic" href={asset("resources/more-than-one-language.pdf")} target="_blank" rel="noopener"><img src={asset("resources/more-than-one-language-cover.jpg")} alt="Cover of More Than One Language, a comic about Federico's career" width="300" height="424" loading="lazy" /><span><small>My career as a comic</small><strong>More Than One Language</strong><em>Five ideas about multilingual learners · 7 pages (PDF) ↗</em></span></a>
+          <a className="career-comic" href={asset("resources/more-than-one-language.pdf")} target="_blank" rel="noopener"><img className="cover" src={asset("resources/more-than-one-language-cover.jpg")} alt="Cover of More Than One Language, a comic about Federico's career" width="300" height="424" loading="lazy" /><span><small>My career as a comic</small><strong>More Than One Language</strong><em>Five ideas about multilingual learners · 7 pages (PDF) ↗</em></span></a>
         </div>
       </section>
       <section className="contact-band" id="contact" aria-labelledby="contact-title">
