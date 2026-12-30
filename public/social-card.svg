@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <rect width="1200" height="630" fill="#FAFAFB"/>
-  <path d="M72 104H1128M72 548H1128" stroke="#7B1E3A" stroke-width="1"/>
-  <text x="72" y="78" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="500" fill="#17181C">FEDERICO OROZCO</text>
-  <text x="72" y="185" font-family="Inter, Arial, sans-serif" font-size="21" letter-spacing="2" fill="#5D6069">EAL SPECIALIST · LEARNING DESIGNER</text>
-  <text x="72" y="296" font-family="'Source Serif 4', Georgia, serif" font-size="76" fill="#17181C">Practical tools and</text>
-  <text x="72" y="380" font-family="'Source Serif 4', Georgia, serif" font-size="76" fill="#17181C">teacher learning</text>
-  <text x="72" y="464" font-family="'Source Serif 4', Georgia, serif" font-size="72" font-style="italic" fill="#7B1E3A">for multilingual learners.</text>
-  <text x="72" y="590" font-family="Inter, Arial, sans-serif" font-size="20" fill="#17181C">federicoorozco.co</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" font-family="'Schibsted Grotesk', Arial, sans-serif" fill="#17181C">
+  <rect width="1200" height="630" fill="#FFFFFF"/>
+  <rect y="470" width="1200" height="160" fill="#DFE1E6"/>
+  <text font-size="72" font-weight="700" letter-spacing="-2.2"><tspan x="72" y="130">I teach multilingual learners,</tspan><tspan x="72" y="212">and I make things that help</tspan><tspan x="72" y="294">their teachers and families.</tspan></text>
+  <text x="72" y="545" font-size="34" font-weight="700">Federico Orozco</text>
+  <text x="72" y="588" font-size="25">EAL Specialist · Learning Designer</text>
+  <text x="1128" y="588" font-size="25" text-anchor="end">federicoorozco.co</text>
 </svg>

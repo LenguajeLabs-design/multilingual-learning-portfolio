@@ -26,7 +26,7 @@ The page contains a hero, proof strip, point of view, five project rows, leaders
 - `public/ealtube/index.html`: EALTube, a standalone page served as is at `/ealtube/`, linked from the home page’s Research section. Its video list is at the top of its script. `ealtube-template.html` beside it is the blank version teachers download; carry design or code changes across to it.
 - `src/styles.css`: shared containers, fonts, palette, typography, and component styling.
 - `src/compact-ui.css`: tablet, mobile, and reduced-motion rules.
-- `public/fonts/`: self-hosted Inter and Source Serif 4 with OFL licenses.
+- `public/fonts/`: self-hosted Schibsted Grotesk (Inter is only for EALTube), with OFL licenses.
 - `public/assets/resources/`: teacher introductions and the capstone.
 - The full CV is kept outside this repository and offered by email on request; no résumé PDF is published.
 

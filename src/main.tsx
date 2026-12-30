@@ -6,8 +6,6 @@ import { structuredData } from "./structured-data";
 import "./styles.css";
 import "./compact-ui.css";
 import "./motion.css";
-import { LookHero, LookSwitch, looks, type Look } from "./looks";
-import "./looks.css";
 
 const asset = (path: string) => `${import.meta.env.BASE_URL}assets/${path}`;
 const contactEmail = "hello@federicoorozco.co";
@@ -91,6 +89,34 @@ function SiteHeader() {
     <button ref={menuButtonRef} type="button" className="mobile-menu-button" aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? "Close menu" : "Open menu"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? "Close" : "Menu"} <span aria-hidden="true">{menuOpen ? "×" : "☰"}</span></button>
     <nav className="mobile-nav" id="mobile-navigation" aria-label="Mobile navigation" hidden={!menuOpen}><a href="#experience">Experience</a><a href="#work">Work</a><a href="#approach">Approach</a><a href="#resources">Resources</a><a href="#speaking">Speaking</a><a href="#about">About</a><a href={`mailto:${contactEmail}`}>Email <span aria-hidden="true">↗</span></a></nav>
   </header>;
+}
+
+// Work people can open today. Give each cover its real pixel size.
+const shelf = [
+  { title: "AI as an Additional Language", kind: "Illustrated book, 72 pages", image: "resources/ai-as-an-additional-language-cover.jpg", size: [935, 1313], href: "/ai-as-an-additional-language/" },
+  { title: "The Language Support Toolkit", kind: "Website for teachers", image: "language-support-toolkit-supports.jpg", size: [1252, 698], href: "https://www.languagesupporttoolkit.app/" },
+  { title: "Word Bank Games", kind: "Handbook, 50 classroom games", image: "resources/word-bank-games-cover.jpg", size: [678, 960], href: asset("resources/word-bank-games.pdf") },
+  { title: "Scaffold", kind: "Lesson support tool, in beta", image: "media/scaffold-film-poster.jpg", size: [720, 1280], href: "https://scaffolded.app/" },
+  { title: "My Multilingual Family", kind: "Family guide in 7 languages", image: "family-guide.png", size: [1280, 977], href: "https://www.mymultilingualfamily.com/" },
+  { title: "More Than One Language", kind: "My career as a comic", image: "resources/more-than-one-language-cover.jpg", size: [300, 424], href: asset("resources/more-than-one-language.pdf") },
+];
+
+function Hero() {
+  return <section className="hero" aria-labelledby="hero-title">
+    <div className="container hero-top">
+      <h1 id="hero-title">I teach multilingual learners, and I make things that help their teachers and families.</h1>
+      <div className="hero-person">
+        <img src={asset("federico-orozco-headshot.jpeg")} alt="" width="800" height="800" />
+        <p><strong>Federico Orozco</strong>EAL Specialist · Learning Designer<br />16+ years in language education, in South Korea and China</p>
+        <div className="hero-actions"><a className="button" href="#experience">View experience</a><a className="button button-quiet" href="#contact">Get in touch</a></div>
+      </div>
+    </div>
+    <div className="shelf" role="region" aria-label="Things Federico has made" tabIndex={0}>
+      <ul>{shelf.map((item) => <li key={item.title} style={{ "--ratio": item.size[0] / item.size[1] } as CSSProperties}>
+        <a href={item.href}><img src={asset(item.image)} alt="" width={item.size[0]} height={item.size[1]} /><strong>{item.title}</strong><span>{item.kind}</span></a>
+      </li>)}</ul>
+    </div>
+  </section>;
 }
 
 const projects = [
@@ -362,10 +388,6 @@ function Statement() {
 }
 
 export function App() {
-  const [look, setLook] = useState<Look>("work");
-  // Allows opening one version directly, such as #portrait-version.
-  useEffect(() => { const wanted = looks.find(({ id }) => `#${id}-version` === window.location.hash); if (wanted) setLook(wanted.id); }, []);
-  useLayoutEffect(() => { document.documentElement.dataset.look = look; }, [look]);
   useEffect(() => startReveals(), []);
   useEffect(() => startCounts(), []);
   useEffect(() => {
@@ -385,7 +407,7 @@ export function App() {
     <a className="skip-link" href="#experience">Skip to experience</a>
     <SiteHeader />
     <main>
-      <LookHero look={look} />
+      <Hero />
       <section className="proof-strip container" aria-label="Experience and work in numbers">
         {[["16+", "years in language education"], ["10,000+", "elementary students taught in residential English programs (estimated)"], ["150+", "Korean English teachers trained"], ["6", "tools for teachers and families"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
@@ -462,7 +484,6 @@ export function App() {
         </div>
       </section>
     </main>
-    <LookSwitch look={look} onChange={(next) => { setLook(next); window.scrollTo(0, 0); }} />
     <footer className="site-footer container"><div><a className="wordmark" href="#top">Federico Orozco<span>.</span></a><p>{profileLabel}</p></div><p className="footer-summary">{summary}</p><div className="footer-contact"><a href={`mailto:${contactEmail}`}>{contactEmail} <span aria-hidden="true">↗</span></a><a href={linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div><p className="footer-legal">© <span suppressHydrationWarning>{new Date().getFullYear()}</span> Federico Orozco</p></footer>
   </>;
 }
