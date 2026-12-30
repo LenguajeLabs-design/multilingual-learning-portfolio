@@ -280,10 +280,10 @@ em, cite { font-style: normal; }
 .hero-person p { font-size: .95rem; line-height: 1.5; }
 .hero-person strong { display: block; font-size: 1.1rem; }
 .hero-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: .75rem; }
-.shelf { --tall: clamp(230px, 40vh, 400px); --edge: max(var(--gutter), calc((100vw - 1280px) / 2)); overflow-x: auto; background: #DFE1E6; scroll-snap-type: x proximity; scroll-padding-left: var(--edge); }
+.shelf { --tall: clamp(230px, 40vh, 400px); --edge: max(var(--gutter), calc((100vw - 1280px) / 2)); overflow-x: auto; background: #DFE1E6; scroll-padding-inline: var(--edge); }
 .shelf:focus-visible { outline-offset: -4px; }
 .shelf ul { display: flex; gap: clamp(1.25rem, 2.2vw, 2.25rem); width: max-content; padding: 2.25rem var(--edge) 1.75rem; list-style: none; }
-.shelf li { width: calc(var(--tall) * var(--ratio)); scroll-snap-align: start; }
+.shelf li { width: calc(var(--tall) * var(--ratio)); }
 .shelf a { display: block; text-decoration: none; }
 .shelf img { width: 100%; height: var(--tall); object-fit: cover; box-shadow: 0 14px 26px -14px rgba(23, 24, 28, .55); }
 .shelf strong { display: block; margin-top: 1rem; font-size: 1rem; line-height: 1.25; }
