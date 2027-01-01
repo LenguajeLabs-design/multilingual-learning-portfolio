@@ -6,7 +6,7 @@ const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches
 // How each kind of content arrives is set per element in motion.css.
 const revealTargets = [
   ".section-heading h2", ".section-heading p:not(.eyebrow)", ".section-heading .resume-link", ".approach-band h2", ".contact-band h2", ".about-section h2",
-  ".timeline > li", ".experience-logo", ".case-study-row", ".project-logo",
+  ".values-section h2", ".values-list > li", ".timeline > li", ".experience-logo", ".case-study-row", ".project-logo",
   ".resource-feature-copy", ".resource-copy", ".resource-feature-cover", ".resource-image",
   ".approach-grid > li", ".workflow-copy", ".workflow-visual", ".workflow-steps > li", ".session-list > li",
   ".capstone-layout > *", ".about-portrait img", ".about-section .section-description", ".about-current", ".about-languages", ".career-comic", ".contact-actions",

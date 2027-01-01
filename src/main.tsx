@@ -407,6 +407,22 @@ function Statement() {
   })}</h2>;
 }
 
+// Federico's brand values. Each example must be something the page already shows.
+const values = [
+  { name: "Collaborate", description: "I plan and build alongside teachers, specialists, and families.", example: "Classroom Compass, co-created with a head of student services", href: "#work" },
+  { name: "Innovate", description: "I use AI to bring a specialist’s questions into everyday lesson planning.", example: "Scaffold, now in beta and piloted with teachers", href: "#work" },
+  { name: "Elevate", description: "I help teachers build their own expertise, so language support doesn’t depend on one person.", example: "Every Lesson Is a Language Lesson, staff PD", href: "#speaking" },
+];
+function Values() {
+  return <section className="values-section section container" id="values" aria-labelledby="values-title">
+    <h2 id="values-title">I build tools that put a language specialist in the room with every teacher.</h2>
+    <ul className="values-list">{values.map((value) => <li key={value.name}>
+      <h3>{value.name}</h3>
+      <div><p>{value.description}</p><a href={value.href}>{value.example} <span aria-hidden="true">↓</span></a></div>
+    </li>)}</ul>
+  </section>;
+}
+
 export function App() {
   useEffect(() => startReveals(), []);
   useEffect(() => startCounts(), []);
@@ -431,6 +447,7 @@ export function App() {
       <section className="proof-strip container" aria-label="Experience and work in numbers">
         {[["16+", "years in language education"], ["10,000+", "elementary students taught in residential English programs (estimated)"], ["150+", "Korean English teachers trained"], ["6", "tools for teachers and families"]].map(([number, label]) => <div key={label}><strong>{number}</strong><span>{label}</span></div>)}
       </section>
+      <Values />
       <section className="experience-section section container" id="experience" aria-labelledby="experience-title">
         <div className="section-heading"><div><p className="eyebrow">Experience &amp; credentials</p><h2 id="experience-title">Classroom depth.<br /><em>A wider perspective.</em></h2></div><div><p>Teacher training, classroom teaching, language assessment, and EAL support in South Korea and China.</p><CvLink /></div></div>
         <div className="experience-grid">

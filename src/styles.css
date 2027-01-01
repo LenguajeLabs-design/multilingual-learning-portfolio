@@ -68,6 +68,17 @@ em, cite { font-style: normal; }
 .proof-strip > div:first-child { padding-left: 0; border: 0; }
 .proof-strip strong { display: block; font: 650 3.25rem/1 var(--font-display); letter-spacing: -.03em; }
 .proof-strip span { display: block; max-width: 24ch; margin-top: .8rem; color: var(--ink); font-size: .84rem; line-height: 1.6; font-weight: 600; }
+.values-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: start; gap: clamp(2rem, 6vw, 6rem); }
+.values-section h2 { max-width: 17ch; }
+.values-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+.values-list li { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 1.5rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.values-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+.values-list h3 { font-size: 1.45rem; line-height: 1.15; letter-spacing: -.025em; }
+.values-list p { font-size: 1.05rem; line-height: 1.55; }
+.values-list a { display: inline-block; margin-top: .6rem; padding-block: .25rem; font-size: .88rem; line-height: 1.5; }
+.values-list a:hover { text-decoration-thickness: 2px; }
+@media (max-width: 1000px) { .values-section { grid-template-columns: 1fr; } .values-section h2 { max-width: 22ch; } }
+@media (max-width: 480px) { .values-list li { grid-template-columns: 1fr; gap: .5rem; } .values-list a { padding-block: .6rem; } }
 .point-of-view { display: grid; grid-template-columns: 1fr 2.3fr; gap: 3rem; }
 .point-of-view { padding-block: clamp(5rem, 10vw, 10rem); }
 .point-of-view h2 { max-width: 26ch; font-size: clamp(2.1rem, 3.4vw, 3.4rem); line-height: 1.18; }
