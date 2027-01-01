@@ -1,5 +1,5 @@
 # Builds /readme_file/ from public/readme_file/README.md, so the page, the copy button and the download always match.
-# After editing README.md or page.template.html, run: python3 scripts/readme-page/build.py
+# The short version comes from starter.md. After editing README.md, starter.md or page.template.html, run: python3 scripts/readme-page/build.py
 from pathlib import Path
 import re, html, json
 root=Path(__file__).resolve().parents[2]/'public'
@@ -54,7 +54,8 @@ while i<len(lines):
 out=root/'readme_file'
 out.mkdir(exist_ok=True)
 safe_json=json.dumps(text,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
-page=template.replace('@@READABLE@@','\n'.join(result)).replace('@@README_JSON@@',safe_json)
+starter=html.escape((out/'starter.md').read_text().strip())
+page=template.replace('@@READABLE@@','\n'.join(result)).replace('@@README_JSON@@',safe_json).replace('@@STARTER@@',starter)
 assert '@@' not in page
 (out/'index.html').write_text(page)
 print("HTML generated:",len(page),"characters")
