@@ -295,6 +295,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .starter,.example{padding-bottom:clamp(55px,7.5vw,100px)}
 .starter-grid,.example{border:0}
 .starter p{font-size:18px;line-height:1.7;color:var(--muted);margin-bottom:26px}
+.starter .starter-help{font-size:15px;margin:14px 0 0}
+.js .small-note .js-only{display:inline}
+.small-note strong{color:var(--ink)}
 .starter-text{margin:0;padding:26px 24px;background:#f5f5f6;border:1px solid var(--line);font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .example-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
 .example-panel{border:1px solid var(--line);padding:26px 24px 12px}
@@ -324,6 +327,224 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
     </nav>
   </header>
   <main id="main" class="shell">
+<!-- Guided first visit. Opens over the page at #guide; answers stay in this browser tab (sessionStorage) and never go in the address. -->
+<style>
+.guide{display:none;padding-block:clamp(28px,4vw,56px) clamp(56px,7vw,100px)}
+.guiding .guide{display:block}
+.guiding .hero,.guiding .explainer,.guiding .starter,.guiding .steps-section,.guiding .example,.guiding .closing{display:none}
+.guide-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.guide-count{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
+.guide-track{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 clamp(28px,4vw,50px)}
+.guide-track i{height:4px;background:#e2e3e7}
+.guide-track i.done{background:var(--accent)}
+.text-button{border:0;background:none;padding:0;white-space:nowrap;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.text-button:hover{color:var(--accent)}
+.guide h2{font-size:clamp(31px,3.7vw,48px);margin-bottom:14px;max-width:20ch}
+.guide h2:focus{outline:none}
+.guide-lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:58ch;margin-bottom:28px}
+.guide-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
+.guide-field{margin-bottom:28px}
+.guide-field label{display:block;font-size:18px;font-weight:650;letter-spacing:-.015em}
+.guide-hint{margin:3px 0 10px;color:var(--muted);font-size:15px}
+.guide-field input,.guide-field textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #85888f;border-radius:0;padding:12px 14px}
+.guide-field textarea{min-height:86px;resize:vertical}
+.guide-field input:focus,.guide-field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.guide-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.guide-chips span{width:100%;font-size:14px;color:var(--muted)}
+.guide-chips button{min-height:44px;border:1px solid var(--line);background:#f5f5f6;color:var(--ink);padding:8px 13px;font-size:14px;font-weight:550}
+.guide-chips button:hover{border-color:var(--accent);color:var(--accent)}
+.guide-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
+.guide-private{margin:22px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+.guide-build{background:#f5f5f6;border:1px solid var(--line);padding:22px}
+.guide-build h3,.guide-box h3{font-size:16px;letter-spacing:-.015em;margin-bottom:10px}
+.guide-message{margin:0;font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.guide-message .filled{background:#f1dfe5;color:#5e142a}
+.guide-message .blank{color:#63666f}
+.guide-do{margin:0 0 30px;padding-left:22px;font-size:17px;line-height:1.7}
+.guide-copy{background:#f5f5f6;border:1px solid var(--line);padding:22px;margin-bottom:18px}
+.guide-box{border:1px solid var(--line);padding:22px;margin-top:22px}
+.guide-box p,.guide-box li{font-size:16px;line-height:1.6}
+.guide-box ul{padding-left:20px;margin:0}
+.guide-box p{margin-bottom:10px;color:var(--muted)}
+.guide-box p b{color:var(--ink);font-weight:650}
+.guide-sub{font-size:22px;letter-spacing:-.03em;margin:44px 0 8px}
+.guide-says{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.guide-says li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0;font-size:16px}
+.guide-says span b{display:block;font-size:14px;font-weight:650}
+.guide-says span{color:var(--muted)}
+.guide-after{margin-top:36px}
+.guide-start{margin-top:0}
+@media(max-width:780px){.guide-cols{grid-template-columns:1fr}.guide-build{display:none}.guide-lead{font-size:17px}}
+</style>
+<section class="guide" id="guided-start" aria-label="Plan your first lesson">
+ <div class="guide-bar"><p class="guide-count" id="guide-count" aria-live="polite"></p><button class="text-button" type="button" data-leave="">Leave the guide</button></div>
+ <div class="guide-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <form id="guide-form" autocomplete="off">
+ <div class="guide-cols" id="guide-questions">
+  <div>
+   <div data-step="1">
+    <h2 tabindex="-1">First, who are you teaching?</h2>
+    <p class="guide-lead">AI plans better when it knows your class. Answer five short questions, and this page will write your first message to it. Skip anything you’re not sure about.</p>
+    <div class="guide-field"><label for="g-class">Grade and subject</label><p class="guide-hint" id="h-class">For example: Grade 4 language arts</p><input id="g-class" aria-describedby="h-class"></div>
+    <div class="guide-field"><label for="g-time">How long is the lesson?</label><p class="guide-hint" id="h-time">For example: 45 minutes</p><input id="g-time" aria-describedby="h-time"></div>
+   </div>
+   <div data-step="2" hidden>
+    <h2 tabindex="-1">What should students be able to do?</h2>
+    <p class="guide-lead">Start with the learning, not the activity. One sentence is enough.</p>
+    <div class="guide-field"><label for="g-goal">Your unit and learning goal</label><p class="guide-hint" id="h-goal">For example: In our advertising unit, students choose a persuasive technique and explain why they chose it.</p><textarea id="g-goal" aria-describedby="h-goal"></textarea></div>
+   </div>
+   <div data-step="3" hidden>
+    <h2 tabindex="-1">What do your students bring?</h2>
+    <p class="guide-lead">Begin with strengths, then name what gets in the way. Describe the class as a whole, and leave out names and personal details.</p>
+    <div class="guide-field"><label for="g-can">What can they already do?</label><p class="guide-hint" id="h-can">For example: Share opinions aloud and describe a picture</p><textarea id="g-can" aria-describedby="h-can"></textarea>
+     <div class="guide-chips" data-for="g-can"><span>Not sure how to say it? Tap to add.</span><button type="button">Share ideas aloud with a partner</button><button type="button">Describe a picture</button><button type="button">Write simple sentences</button><button type="button">Read short texts with support</button></div></div>
+    <div class="guide-field"><label for="g-need">Where do they need support?</label><p class="guide-hint" id="h-need">For example: Explaining their reasons in writing</p><textarea id="g-need" aria-describedby="h-need"></textarea>
+     <div class="guide-chips" data-for="g-need"><span>Tap to add.</span><button type="button">Learning key vocabulary</button><button type="button">Explaining ideas in writing</button><button type="button">Building background knowledge</button><button type="button">Following multi-step instructions</button></div></div>
+   </div>
+   <div class="guide-nav"><button class="button button-primary" type="submit" id="guide-next">Next</button><button class="text-button" type="button" id="guide-back">Back</button></div>
+   <p class="guide-private">Your answers stay in this browser tab and disappear when you close it. They are not sent to this website. <button class="text-button" type="button" id="guide-clear">Clear my answers</button></p>
+  </div>
+  <aside class="guide-build" aria-label="Your message so far"><h3>Your message so far</h3><p class="guide-message" id="guide-lines"></p></aside>
+ </div>
+ </form>
+
+ <div data-step="4" hidden>
+  <h2 tabindex="-1">Your message is ready.</h2>
+  <p class="guide-lead" id="guide-ready"></p>
+  <div class="guide-cols">
+   <div>
+    <div class="guide-copy"><p class="guide-message" id="guide-message"></p></div>
+    <div class="guide-nav"><button class="button button-primary" type="button" id="guide-copy">Copy my message</button><button class="text-button" type="button" data-go="3">Change my answers</button></div>
+   </div>
+   <div>
+    <div class="guide-box guide-start"><h3>What to do with it</h3><ol class="guide-do" style="margin-bottom:0"><li>Copy the message.</li><li>Open the AI tool your school approves, and start a new chat.</li><li>Paste the message and send it.</li><li>Come back here, and choose Next to check the reply.</li></ol></div>
+   </div>
+  </div>
+  <div class="guide-after guide-nav"><button class="button button-secondary" type="button" data-go="5">Next: check the reply</button></div>
+ </div>
+
+ <div data-step="5" hidden>
+  <h2 tabindex="-1">Did you get a useful reply?</h2>
+  <p class="guide-lead">Yours will look different from this one. This sample was written for this page, using a Grade 4 advertising unit.</p>
+  <div class="guide-cols">
+   <div class="guide-box guide-start"><h3>Sample reply</h3>
+    <p><b>Goal:</b> Students choose one persuasive technique and explain the choice.</p>
+    <p><b>Language they will need:</b> “I used ___ because ___.”</p>
+    <p><b>Lesson:</b> Look at one advertisement (5 min). Find the techniques together (10). Plan with a partner (10). Draft a slogan and a reason (12). Share and check (8).</p>
+    <p><b>Support:</b> A picture word bank, because naming the techniques is the first barrier.</p>
+    <p><b>Quick check:</b> Show a new advertisement. Which technique is this, and how does it persuade?</p>
+    <p style="margin-bottom:0"><b>One question for you:</b> Have students met these techniques before?</p>
+   </div>
+   <div class="guide-box guide-start"><h3>Check yours before you use it</h3><ul><li>Does it start from your goal?</li><li>Does it name the language students will need?</li><li>Does each support solve a real problem?</li><li>Are students doing the thinking?</li><li>Are the facts right, and is the timing realistic?</li></ul></div>
+  </div>
+  <h3 class="guide-sub">Not quite right? Say so.</h3>
+  <p class="guide-lead">You don’t need to start again. Reply in the same chat with one of these.</p>
+  <ul class="guide-says">
+   <li><span><b>It’s too much</b><q>Make this simpler. I have ten minutes to prepare.</q></span><button class="text-button" type="button">Copy</button></li>
+   <li><span><b>It guessed something</b><q>What did you assume about my class? Ask me about it, then revise the plan.</q></span><button class="text-button" type="button">Copy</button></li>
+   <li><span><b>It does the work for students</b><q>Give students more of the thinking to do, and keep the supports.</q></span><button class="text-button" type="button">Copy</button></li>
+  </ul>
+  <div class="guide-after guide-nav"><button class="button button-primary" type="button" data-go="6">Next: after the lesson</button><button class="text-button" type="button" data-go="4">Back</button></div>
+ </div>
+
+ <div data-step="6" hidden>
+  <h2 tabindex="-1">After you teach, tell it what happened.</h2>
+  <p class="guide-lead">This is the step that turns one prompt into a planning partner. Go back to the same chat, and finish these three sentences.</p>
+  <div class="guide-copy"><p class="guide-message" id="guide-reflect">Today, students actually: [what you saw or heard]
+Understanding broke down when: [the moment, not the student]
+Next time, I want to change: [one thing]
+
+Use this to plan the next lesson. Tell me which supports to keep, change or remove.</p></div>
+  <button class="button button-primary" type="button" id="guide-copy-reflect">Copy the reflection</button>
+  <p class="guide-private">Teaching it later? Save this page’s address now, and it will open here at this step.</p>
+  <h3 class="guide-sub">When you’re ready for more</h3>
+  <ul class="guide-says">
+   <li><span><b>See a full example</b>A profile, lesson and reflection from an advertising unit.</span><button class="text-button" type="button" data-leave="example">See it</button></li>
+   <li><span><b>Use the full README</b>The same idea for a whole unit, so you don’t explain your class each time.</span><button class="text-button" type="button" data-leave="page-title">Open it</button></li>
+   <li><span><b>Learn the six-step workflow</b>How the planning fits together.</span><a class="text-button" style="display:inline-flex;align-items:center" href="/ai-eal-planning-workflow/">Read it</a></li>
+  </ul>
+  <div class="guide-after guide-nav"><button class="text-button" type="button" data-go="5">Back</button><button class="text-button" type="button" data-go="1">Plan another lesson</button></div>
+ </div>
+</section>
+<script>
+(function(){
+  "use strict";
+  const $=id=>document.getElementById(id), root=document.documentElement, guide=$("guided-start");
+  const starter="You are my lesson-planning partner. Help me think; the final decisions are mine.\n\nMy class: [grade, subject, lesson length]\nUnit and learning goal: [what students are working toward]\nWhat students can already do: [no names or identifying details]\nWhere they need support: [language, background knowledge, access]\n\nPlan one lesson from that goal. Name the language students will need, add only the supports that remove a specific barrier, and leave the thinking to the students. End with one quick check for understanding.\n\nDo not invent curriculum requirements or student needs. If something important is missing, ask me first.\n\nAfter I teach it, I will tell you what students actually did. Use that to plan the next lesson.", key="readme-guide", fields=["class","time","goal","can","need"];
+  const names=["Your class","Your goal","Your students","Ask your AI","Check the reply","After the lesson"];
+  const input=f=>$("g-"+f), value=f=>input(f).value.trim().replace(/\s+/g," ");
+  let step=0;
+  try{const saved=JSON.parse(sessionStorage.getItem(key)||"{}");fields.forEach(f=>{input(f).value=saved[f]||"";});}catch(e){}
+  function save(){try{const o={};fields.forEach(f=>{o[f]=input(f).value;});sessionStorage.setItem(key,JSON.stringify(o));}catch(e){}}
+
+  // The message is starter.md with the bracketed prompts replaced by the teacher's answers. Blanks keep their brackets.
+  function parts(){
+    const answers=[[value("class"),value("time")].filter(Boolean).join(", "),value("goal"),value("can"),value("need")];
+    let n=0;
+    return starter.split(/(\[[^\]]+\])/).map(t=>{
+      if(t[0]!=="[") return {text:t};
+      const a=answers[n++]; return a?{text:a,kind:"filled"}:{text:t,kind:"blank"};
+    });
+  }
+  function write(el,list){el.replaceChildren(...list.map(p=>{const s=document.createElement("span");s.textContent=p.text;if(p.kind)s.className=p.kind;return s;}));}
+  function refresh(){
+    const all=parts(), text=all.map(p=>p.text).join("");
+    write($("guide-message"),all);
+    // Only the lines the teacher is filling in, without the instructions around them.
+    const first=starter.indexOf("My class:"), lines=[];let pos=0;
+    starter.split(/(\[[^\]]+\])/).forEach((t,i)=>{
+      const end=pos+t.length;
+      if(all[i].kind) lines.push(all[i]);
+      else if(end>first&&lines.filter(p=>p.kind).length<4) lines.push({text:t.slice(Math.max(0,first-pos))});
+      pos=end;
+    });
+    write($("guide-lines"),lines);
+    const blanks=all.filter(p=>p.kind==="blank").length;
+    $("guide-ready").textContent=blanks?"Your answers are highlighted. Anything still in brackets is a blank: fill it in, or leave it and let your AI ask you.":"Your answers are highlighted. Read it once, and change anything that doesn’t sound like your class.";
+    return text;
+  }
+  function show(n,focus){
+    step=n; root.classList.toggle("guiding",n>0);
+    if(!n) return;
+    guide.querySelectorAll("[data-step]").forEach(s=>{s.hidden=+s.dataset.step!==n;});
+    $("guide-form").hidden=n>3; $("guide-back").hidden=n===1;
+    $("guide-next").textContent=n===3?"See my message":"Next";
+    $("guide-count").textContent="Step "+n+" of 6: "+names[n-1];
+    guide.querySelectorAll(".guide-track i").forEach((b,i)=>b.classList.toggle("done",i<n));
+    refresh();
+    if(focus){window.scrollTo({top:0,behavior:"instant"});guide.querySelector('[data-step="'+n+'"] h2').focus({preventScroll:true});}
+  }
+  function fromAddress(){const m=/^#guide(?:-([1-6]))?$/.exec(location.hash);return m?+(m[1]||1):0;}
+  function go(n){if(n===step)return;try{history.pushState(null,"","#guide-"+n);}catch(e){}show(n,true);}
+  function leave(id){
+    try{history.pushState(null,"",id==="example"?"#example":location.pathname+location.search);}catch(e){}
+    show(0);
+    const t=$(id||"page-title"); if(id) t.scrollIntoView({behavior:"instant"}); else window.scrollTo({top:0,behavior:"instant"});
+    t.tabIndex=-1; t.style.outline="none"; t.focus({preventScroll:true});
+  }
+  const sync=()=>{const n=fromAddress();if(n!==step)show(n,n>0);};
+  addEventListener("popstate",sync); addEventListener("hashchange",sync);
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-go],[data-leave]"); if(!b) return;
+    e.preventDefault(); if(b.dataset.go) go(+b.dataset.go); else leave(b.dataset.leave);
+  });
+  $("guide-form").addEventListener("submit",e=>{e.preventDefault();go(step+1);});
+  $("guide-back").addEventListener("click",()=>go(step-1));
+  $("guide-form").addEventListener("input",()=>{save();refresh();});
+  $("guide-clear").addEventListener("click",()=>{fields.forEach(f=>{input(f).value="";});try{sessionStorage.removeItem(key);}catch(e){}refresh();go(1);});
+  guide.querySelectorAll(".guide-chips button").forEach(b=>b.addEventListener("click",()=>{
+    const box=$(b.parentElement.dataset.for), now=box.value.trim(), add=b.textContent;
+    if(now.toLowerCase().includes(add.toLowerCase())) return;
+    box.value=now?now.replace(/[.,;]$/,"")+", "+add[0].toLowerCase()+add.slice(1):add; save();refresh();
+  }));
+  const fail="Copy unavailable. Select the text instead.";
+  $("guide-copy").addEventListener("click",()=>window.copyText(refresh(),"Message copied. Paste it into a new chat in your AI tool.",fail));
+  $("guide-copy-reflect").addEventListener("click",()=>window.copyText($("guide-reflect").textContent,"Reflection copied. Paste it into the same chat after you teach.",fail));
+  guide.querySelectorAll(".guide-says q").forEach(q=>q.closest("li").querySelector("button").addEventListener("click",()=>window.copyText(q.textContent,"Copied. Paste it into the same chat.",fail)));
+  show(fromAddress());
+})();
+</script>
+
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <div class="file-label">AI-Supported EAL Planning · README.md</div>
@@ -334,10 +555,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
           <div class="author-details"><a class="author-name" href="/#about">Federico Orozco</a><span class="author-role">EAL Specialist · Learning Designer</span></div>
         </div>
         <div class="actions">
-          <button class="button button-primary js-only copy-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy full README</button>
+          <button class="button button-primary js-only" type="button" data-go="1">Plan my first lesson</button>
+          <button class="button button-secondary js-only copy-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy full README</button>
           <a class="button button-secondary" href="README.md" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"></path></svg>Download .md</a>
         </div>
-        <p class="small-note">Free to adapt. No coding required. Use your school-approved AI tool.<br>Short on time? <a href="#starter">Start with the short version</a>, or <a href="#example">see one filled in</a>.</p>
+        <p class="small-note"><span class="js-only"><strong>New here?</strong> Plan my first lesson takes you through it, one small step at a time. </span>You can also use <a href="#starter">the short version</a> or <a href="#example">see one filled in</a>.<br>Free to adapt. No coding required. Use your school-approved AI tool.</p>
       </div>
       <section class="editor" aria-label="Interactive README file">
         <div class="editor-header">
@@ -468,6 +690,7 @@ NEXT: What will I change, and how will I check progress?</code></pre>
     <h2 id="starter-title">Short on time? Start here.</h2>
     <p>Paste these few lines into your AI tool, fill in the brackets, and plan one lesson. Come back for the full README when you want a partner for the whole unit.</p>
     <button class="button button-primary js-only copy-starter" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy the starter</button>
+    <p class="starter-help js-only">Rather have help filling it in? <button class="text-button" type="button" data-go="1">Answer five short questions</button></p>
   </div>
   <pre class="starter-text reveal" tabindex="0" aria-label="Starter text">You are my lesson-planning partner. Help me think; the final decisions are mine.
 
@@ -650,6 +873,7 @@ After I teach it, I will tell you what students actually did. Use that to plan t
     if(copied) notify(message);
     else notify(fallback);
   }
+  window.copyText=copy;
   document.querySelectorAll(".copy-button").forEach(b=>b.addEventListener("click",()=>copy(source,"README copied. Paste it into your AI planning project.","Copy unavailable. Use Download .md to get the complete file.")));
   document.querySelector(".copy-starter").addEventListener("click",()=>copy(document.querySelector(".starter-text").textContent,"Starter copied. Fill in the brackets before you send it.","Copy unavailable. Select the starter text instead."));
   document.querySelectorAll("a[download]").forEach(a=>a.addEventListener("click",function(event){
