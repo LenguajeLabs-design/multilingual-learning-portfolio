@@ -15,7 +15,7 @@ This site presents Federico Orozco as “EAL Specialist · Learning Designer.”
 
 - Lead with EAL expertise, learning design, teacher development, family partnership, and evidence-informed practice.
 - Primary audience: a school principal deciding whether to invite Federico to interview. Keep the page order: hero (one statement, who Federico is, and a shelf of real work), proof strip, brand values, experience/credentials, point of view, work, approach (with the planning workflow), classroom resources, speaking and workshops, research/capstone, about, contact band, footer. Leadership-focus evidence lives in the project rows and the experience timeline.
-- Federico’s brand values are Collaborate, Innovate, Elevate, in that order. Back each one with work the page already shows, never a general claim.
+- Federico’s brand values are Collaborate, Innovate, Elevate, in that order. The three rings beside them come from his LinkedIn banner: two silver, one burgundy, decorative only, with no numbers or labels. Back each value with work the page already shows, never a general claim.
 - Do not state that Federico is job-seeking or available unless he confirms it.
 - Keep proof lines (evidence, dates, outcomes) readable: at least ~13px and charcoal, not muted footnote text.
 - The CV link only requests the CV by email; do not add logic that publishes a CV file automatically.

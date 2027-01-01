@@ -415,7 +415,11 @@ const values = [
 ];
 function Values() {
   return <section className="values-section section container" id="values" aria-labelledby="values-title">
-    <h2 id="values-title">I build tools that put a language specialist in the room with every teacher.</h2>
+    <div className="values-lead">
+      <h2 id="values-title">I build tools that put a language specialist in the room with every teacher.</h2>
+      {/* The rings from Federico's LinkedIn banner. Decorative: keep them free of numbers and labels. */}
+      <svg className="values-rings" viewBox="0 0 636 731" aria-hidden="true" focusable="false"><circle cx="214" cy="214" r="208" /><circle cx="422" cy="517" r="208" /><circle className="is-accent" cx="322" cy="352" r="208" /></svg>
+    </div>
     <ul className="values-list">{values.map((value) => <li key={value.name}>
       <h3>{value.name}</h3>
       <div><p>{value.description}</p><a href={value.href}>{value.example} <span aria-hidden="true">↓</span></a></div>
