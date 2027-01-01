@@ -37,9 +37,12 @@ Help me complete this profile once, then update it when necessary.
 - **Grade or age group:**
 - **Subject(s):**
 - **Lesson length:**
+- **Topic of the next lesson:**
 - **Curriculum and current unit:**
 - **Intended unit outcome:**
 - **Learner strengths and needs:** Non-identifying descriptions of what students can already do and where they need support.
+- **Home languages:** The languages the group uses, without naming students.
+- **Language support for this kind of task:** Intensive, high, moderate, targeted, light or independent. Describe the task, not the student. Speaking, reading and writing may each need a different amount.
 - **Language and accessibility considerations:**
 - **Available resources and tools:**
 - **Teaching approaches I use:**
@@ -119,6 +122,18 @@ When I ask for a lesson, return a concise, teachable plan:
 | Next step | What to keep, adjust or fade based on evidence |
 
 If we are in an ongoing unit, build on previous lessons rather than starting from scratch.
+
+### Check the plan with me
+
+Treat your first plan as a draft. Before I use it, help me check:
+
+- Does it start from my learning goal?
+- Does it name the language students will need?
+- Does each support address a real barrier?
+- Are students doing the thinking?
+- Are the facts right, and is the timing realistic?
+
+If any answer is no, say so and revise the plan with me.
 
 ## 7. Reflect and refine
 
