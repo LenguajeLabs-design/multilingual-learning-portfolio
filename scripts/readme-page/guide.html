@@ -5,12 +5,22 @@
 .guiding .hero,.guiding .explainer,.guiding .starter,.guiding .steps-section,.guiding .example,.guiding .closing{display:none}
 .guide-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .guide-count{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
-.guide-track{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 clamp(28px,4vw,50px)}
-.guide-track i{height:4px;background:#e2e3e7}
-.guide-track i.done{background:var(--accent)}
+.guide-track{list-style:none;padding:0;display:grid;grid-template-columns:1.4fr 3fr 3fr;gap:8px;margin:8px 0 clamp(28px,4vw,46px);font-size:14px;color:var(--muted)}
+.guide-track li{border-top:4px solid #e2e3e7;padding-top:7px;white-space:nowrap}
+.guide-track li.done{border-color:var(--accent)}
+.guide-track li.now{color:var(--ink);font-weight:650}
+.guide-voice{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:30px;max-width:66ch}
+.guide-voice img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
+.guide-voice b{display:block;font-size:14px;font-weight:650}
+.guide-voice p{margin:2px 0 0;font-size:18px;line-height:1.6;color:var(--ink)}
+.guide-think{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid var(--line)}
+.guide-think li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:8px clamp(20px,4vw,56px);padding:18px 0;border-bottom:1px solid var(--line)}
+.guide-think b{display:block;font-size:14px;font-weight:650}
+.guide-think span{font-size:17px;line-height:1.55}
+.guide-think em{font-style:normal;color:var(--accent);font-size:16px;line-height:1.55}
 .text-button{border:0;background:none;padding:0;white-space:nowrap;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .text-button:hover{color:var(--accent)}
-.guide h2{font-size:clamp(31px,3.7vw,48px);margin-bottom:14px;max-width:20ch}
+.guide h2{font-size:clamp(31px,3.7vw,48px);margin-bottom:22px;max-width:20ch}
 .guide h2:focus{outline:none}
 .guide-lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:58ch;margin-bottom:28px}
 .guide-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -45,60 +55,74 @@
 .guide-says span{color:var(--muted)}
 .guide-after{margin-top:36px}
 .guide-start{margin-top:0}
-@media(max-width:780px){.guide-cols{grid-template-columns:1fr}.guide-build{display:none}.guide-lead{font-size:17px}}
+@media(max-width:780px){.guide-cols{grid-template-columns:1fr}.guide-build{display:none}.guide-lead,.guide-voice p{font-size:17px}.guide-voice{grid-template-columns:48px minmax(0,1fr);gap:12px}.guide-voice img{width:48px;height:48px}.guide-think li{grid-template-columns:1fr}}
 </style>
 <section class="guide" id="guided-start" aria-label="Plan your first lesson">
  <div class="guide-bar"><p class="guide-count" id="guide-count" aria-live="polite"></p><button class="text-button" type="button" data-leave="">Leave the guide</button></div>
- <div class="guide-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+ <ol class="guide-track"><li>Watch me</li><li>Together</li><li>Your turn</li></ol>
+ <div data-step="1" hidden>
+  <h2 tabindex="-1">Let’s plan one lesson together.</h2>
+  <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>Hi, I’m Federico. I’ll go first and show you how I’d set this up. Then we’ll do yours together, one question at a time. After that, you’ll try it with your own AI tool, and I’ll show you what to look for.</p></div></div>
+  <h3 class="guide-sub" style="margin-top:0">What I’d tell my AI, and why</h3>
+  <ul class="guide-think">
+   <li><span><b>My class</b>Grade 4 language arts, 45 minutes</span><em>I start here so the plan fits the time I have.</em></li>
+   <li><span><b>Unit and learning goal</b>In our advertising unit, students choose a persuasive technique and explain why they chose it.</span><em>I name the learning first. The activity comes later.</em></li>
+   <li><span><b>What students can already do</b>Share opinions aloud and describe a picture.</span><em>I put strengths before needs. They show me where to begin.</em></li>
+   <li><span><b>Where they need support</b>Explaining their reasons in writing.</span><em>I choose one clear barrier, not a long list.</em></li>
+  </ul>
+  <p class="guide-private" style="margin:0 0 24px">A sample based on a Grade 4 advertising unit, not a record of real students.</p>
+  <div class="guide-nav"><button class="button button-primary" type="button" data-go="2">Let’s do yours together</button></div>
+ </div>
+
  <form id="guide-form" autocomplete="off">
  <div class="guide-cols" id="guide-questions">
   <div>
-   <div data-step="1">
-    <h2 tabindex="-1">First, who are you teaching?</h2>
-    <p class="guide-lead">AI plans better when it knows your class. Answer five short questions, and this page will write your first message to it. Skip anything you’re not sure about.</p>
-    <div class="guide-field"><label for="g-class">Grade and subject</label><p class="guide-hint" id="h-class">For example: Grade 4 language arts</p><input id="g-class" aria-describedby="h-class"></div>
-    <div class="guide-field"><label for="g-time">How long is the lesson?</label><p class="guide-hint" id="h-time">For example: 45 minutes</p><input id="g-time" aria-describedby="h-time"></div>
-   </div>
-   <div data-step="2" hidden>
-    <h2 tabindex="-1">What should students be able to do?</h2>
-    <p class="guide-lead">Start with the learning, not the activity. One sentence is enough.</p>
-    <div class="guide-field"><label for="g-goal">Your unit and learning goal</label><p class="guide-hint" id="h-goal">For example: In our advertising unit, students choose a persuasive technique and explain why they chose it.</p><textarea id="g-goal" aria-describedby="h-goal"></textarea></div>
+   <div data-step="2">
+    <h2 tabindex="-1">Who are you teaching?</h2>
+    <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>Now yours. I’ll ask five short questions and put your answers into a message as we go. If you’re not sure about one, skip it. We can come back.</p></div></div>
+    <div class="guide-field"><label for="g-class">Grade and subject</label><p class="guide-hint" id="h-class">I’d write: Grade 4 language arts</p><input id="g-class" aria-describedby="h-class"></div>
+    <div class="guide-field"><label for="g-time">How long is the lesson?</label><p class="guide-hint" id="h-time">I’d write: 45 minutes</p><input id="g-time" aria-describedby="h-time"></div>
    </div>
    <div data-step="3" hidden>
+    <h2 tabindex="-1">What should students be able to do?</h2>
+    <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>Think about the end of the lesson. What would you like to see or hear students do? One sentence is enough.</p></div></div>
+    <div class="guide-field"><label for="g-goal">Your unit and learning goal</label><p class="guide-hint" id="h-goal">I’d write: In our advertising unit, students choose a persuasive technique and explain why they chose it.</p><textarea id="g-goal" aria-describedby="h-goal"></textarea></div>
+   </div>
+   <div data-step="4" hidden>
     <h2 tabindex="-1">What do your students bring?</h2>
-    <p class="guide-lead">Begin with strengths, then name what gets in the way. Describe the class as a whole, and leave out names and personal details.</p>
-    <div class="guide-field"><label for="g-can">What can they already do?</label><p class="guide-hint" id="h-can">For example: Share opinions aloud and describe a picture</p><textarea id="g-can" aria-describedby="h-can"></textarea>
-     <div class="guide-chips" data-for="g-can"><span>Not sure how to say it? Tap to add.</span><button type="button">Share ideas aloud with a partner</button><button type="button">Describe a picture</button><button type="button">Write simple sentences</button><button type="button">Read short texts with support</button></div></div>
-    <div class="guide-field"><label for="g-need">Where do they need support?</label><p class="guide-hint" id="h-need">For example: Explaining their reasons in writing</p><textarea id="g-need" aria-describedby="h-need"></textarea>
+    <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>Let’s begin with strengths, then name what gets in the way. Describe the class as a whole, and leave out names and personal details.</p></div></div>
+    <div class="guide-field"><label for="g-can">What can they already do?</label><p class="guide-hint" id="h-can">I’d write: Share opinions aloud and describe a picture</p><textarea id="g-can" aria-describedby="h-can"></textarea>
+     <div class="guide-chips" data-for="g-can"><span>Need words to start? Tap to add.</span><button type="button">Share ideas aloud with a partner</button><button type="button">Describe a picture</button><button type="button">Write simple sentences</button><button type="button">Read short texts with support</button></div></div>
+    <div class="guide-field"><label for="g-need">Where do they need support?</label><p class="guide-hint" id="h-need">I’d write: Explaining their reasons in writing</p><textarea id="g-need" aria-describedby="h-need"></textarea>
      <div class="guide-chips" data-for="g-need"><span>Tap to add.</span><button type="button">Learning key vocabulary</button><button type="button">Explaining ideas in writing</button><button type="button">Building background knowledge</button><button type="button">Following multi-step instructions</button></div></div>
    </div>
    <div class="guide-nav"><button class="button button-primary" type="submit" id="guide-next">Next</button><button class="text-button" type="button" id="guide-back">Back</button></div>
    <p class="guide-private">Your answers stay in this browser tab and disappear when you close it. They are not sent to this website. <button class="text-button" type="button" id="guide-clear">Clear my answers</button></p>
   </div>
-  <aside class="guide-build" aria-label="Your message so far"><h3>Your message so far</h3><p class="guide-message" id="guide-lines"></p></aside>
+  <aside class="guide-build" aria-label="Our message so far"><h3>Our message so far</h3><p class="guide-message" id="guide-lines"></p></aside>
  </div>
  </form>
 
- <div data-step="4" hidden>
-  <h2 tabindex="-1">Your message is ready.</h2>
-  <p class="guide-lead" id="guide-ready"></p>
+ <div data-step="5" hidden>
+  <h2 tabindex="-1">Here’s what we wrote.</h2>
+  <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p id="guide-ready"></p></div></div>
   <div class="guide-cols">
    <div>
     <div class="guide-copy"><p class="guide-message" id="guide-message"></p></div>
-    <div class="guide-nav"><button class="button button-primary" type="button" id="guide-copy">Copy my message</button><button class="text-button" type="button" data-go="3">Change my answers</button></div>
+    <div class="guide-nav"><button class="button button-primary" type="button" id="guide-copy">Copy my message</button><button class="text-button" type="button" data-go="4">Change my answers</button></div>
    </div>
    <div>
     <div class="guide-box guide-start"><h3>What to do with it</h3><ol class="guide-do" style="margin-bottom:0"><li>Copy the message.</li><li>Open the AI tool your school approves, and start a new chat.</li><li>Paste the message and send it.</li><li>Come back here, and choose Next to check the reply.</li></ol></div>
    </div>
   </div>
-  <div class="guide-after guide-nav"><button class="button button-secondary" type="button" data-go="5">Next: check the reply</button></div>
+  <div class="guide-after guide-nav"><button class="button button-secondary" type="button" data-go="6">Next: check the reply</button></div>
  </div>
 
- <div data-step="5" hidden>
-  <h2 tabindex="-1">Did you get a useful reply?</h2>
-  <p class="guide-lead">Yours will look different from this one. This sample was written for this page, using a Grade 4 advertising unit.</p>
+ <div data-step="6" hidden>
+  <h2 tabindex="-1">Let’s read the reply together.</h2>
+  <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>I wouldn’t use the first reply as it is. Here’s a sample next to the questions I’d ask. Yours will look different, so try the same questions on it.</p></div></div>
   <div class="guide-cols">
-   <div class="guide-box guide-start"><h3>Sample reply</h3>
+   <div class="guide-box guide-start"><h3>Sample reply, written for this page</h3>
     <p><b>Goal:</b> Students choose one persuasive technique and explain the choice.</p>
     <p><b>Language they will need:</b> “I used ___ because ___.”</p>
     <p><b>Lesson:</b> Look at one advertisement (5 min). Find the techniques together (10). Plan with a partner (10). Draft a slogan and a reason (12). Share and check (8).</p>
@@ -106,21 +130,21 @@
     <p><b>Quick check:</b> Show a new advertisement. Which technique is this, and how does it persuade?</p>
     <p style="margin-bottom:0"><b>One question for you:</b> Have students met these techniques before?</p>
    </div>
-   <div class="guide-box guide-start"><h3>Check yours before you use it</h3><ul><li>Does it start from your goal?</li><li>Does it name the language students will need?</li><li>Does each support solve a real problem?</li><li>Are students doing the thinking?</li><li>Are the facts right, and is the timing realistic?</li></ul></div>
+   <div class="guide-box guide-start"><h3>What I’d ask before using it</h3><ul><li>Does it start from your goal?</li><li>Does it name the language students will need?</li><li>Does each support solve a real problem?</li><li>Are students doing the thinking?</li><li>Are the facts right, and is the timing realistic?</li></ul></div>
   </div>
   <h3 class="guide-sub">Not quite right? Say so.</h3>
-  <p class="guide-lead">You don’t need to start again. Reply in the same chat with one of these.</p>
+  <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>You don’t need to start again. Answer it the way you’d answer a colleague. Here’s what I’d say.</p></div></div>
   <ul class="guide-says">
    <li><span><b>It’s too much</b><q>Make this simpler. I have ten minutes to prepare.</q></span><button class="text-button" type="button">Copy</button></li>
    <li><span><b>It guessed something</b><q>What did you assume about my class? Ask me about it, then revise the plan.</q></span><button class="text-button" type="button">Copy</button></li>
    <li><span><b>It does the work for students</b><q>Give students more of the thinking to do, and keep the supports.</q></span><button class="text-button" type="button">Copy</button></li>
   </ul>
-  <div class="guide-after guide-nav"><button class="button button-primary" type="button" data-go="6">Next: after the lesson</button><button class="text-button" type="button" data-go="4">Back</button></div>
+  <div class="guide-after guide-nav"><button class="button button-primary" type="button" data-go="7">Next: after the lesson</button><button class="text-button" type="button" data-go="5">Back</button></div>
  </div>
 
- <div data-step="6" hidden>
-  <h2 tabindex="-1">After you teach, tell it what happened.</h2>
-  <p class="guide-lead">This is the step that turns one prompt into a planning partner. Go back to the same chat, and finish these three sentences.</p>
+ <div data-step="7" hidden>
+  <h2 tabindex="-1">Your turn to lead.</h2>
+  <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>This is where it becomes a partner. After you teach, go back to the same chat and finish these three sentences. Small, honest notes are enough.</p></div></div>
   <div class="guide-copy"><p class="guide-message" id="guide-reflect">Today, students actually: [what you saw or heard]
 Understanding broke down when: [the moment, not the student]
 Next time, I want to change: [one thing]
@@ -132,9 +156,11 @@ Use this to plan the next lesson. Tell me which supports to keep, change or remo
   <ul class="guide-says">
    <li><span><b>See a full example</b>A profile, lesson and reflection from an advertising unit.</span><button class="text-button" type="button" data-leave="example">See it</button></li>
    <li><span><b>Use the full README</b>The same idea for a whole unit, so you don’t explain your class each time.</span><button class="text-button" type="button" data-leave="page-title">Open it</button></li>
+   <li><span><b>Try it with a colleague</b>Plan one lesson side by side, and compare what your AI tools suggest.</span></li>
+   <li><span><b>Tell me how it went</b>Questions and ideas are welcome.</span><a class="text-button" style="display:inline-flex;align-items:center" href="/#contact">Write to me</a></li>
    <li><span><b>Learn the six-step workflow</b>How the planning fits together.</span><a class="text-button" style="display:inline-flex;align-items:center" href="/ai-eal-planning-workflow/">Read it</a></li>
   </ul>
-  <div class="guide-after guide-nav"><button class="text-button" type="button" data-go="5">Back</button><button class="text-button" type="button" data-go="1">Plan another lesson</button></div>
+  <div class="guide-after guide-nav"><button class="text-button" type="button" data-go="6">Back</button><button class="text-button" type="button" data-go="2">Plan another lesson together</button></div>
  </div>
 </section>
 <script>
@@ -142,7 +168,7 @@ Use this to plan the next lesson. Tell me which supports to keep, change or remo
   "use strict";
   const $=id=>document.getElementById(id), root=document.documentElement, guide=$("guided-start");
   const starter=@@STARTER_JSON@@, key="readme-guide", fields=["class","time","goal","can","need"];
-  const names=["Your class","Your goal","Your students","Ask your AI","Check the reply","After the lesson"];
+  const names=["My example","Your class","Your goal","Your students","Ask your AI","Check the reply","After the lesson"];
   const input=f=>$("g-"+f), value=f=>input(f).value.trim().replace(/\s+/g," ");
   let step=0;
   try{const saved=JSON.parse(sessionStorage.getItem(key)||"{}");fields.forEach(f=>{input(f).value=saved[f]||"";});}catch(e){}
@@ -171,21 +197,22 @@ Use this to plan the next lesson. Tell me which supports to keep, change or remo
     });
     write($("guide-lines"),lines);
     const blanks=all.filter(p=>p.kind==="blank").length;
-    $("guide-ready").textContent=blanks?"Your answers are highlighted. Anything still in brackets is a blank: fill it in, or leave it and let your AI ask you.":"Your answers are highlighted. Read it once, and change anything that doesn’t sound like your class.";
+    $("guide-ready").textContent=blanks?"Your words are highlighted, and I’ve added the instructions around them. Anything still in brackets is a blank. Fill it in, or leave it and let your AI ask you.":"Your words are highlighted, and I’ve added the instructions around them. Read it once, and change anything that doesn’t sound like your class.";
     return text;
   }
   function show(n,focus){
     step=n; root.classList.toggle("guiding",n>0);
     if(!n) return;
     guide.querySelectorAll("[data-step]").forEach(s=>{s.hidden=+s.dataset.step!==n;});
-    $("guide-form").hidden=n>3; $("guide-back").hidden=n===1;
-    $("guide-next").textContent=n===3?"See my message":"Next";
-    $("guide-count").textContent="Step "+n+" of 6: "+names[n-1];
-    guide.querySelectorAll(".guide-track i").forEach((b,i)=>b.classList.toggle("done",i<n));
+    $("guide-form").hidden=n<2||n>4; 
+    $("guide-next").textContent=n===4?"See our message":"Next";
+    $("guide-count").textContent="Step "+n+" of 7: "+names[n-1];
+    const phase=n===1?0:n<5?1:2;
+    guide.querySelectorAll(".guide-track li").forEach((b,i)=>{b.classList.toggle("done",i<=phase);b.classList.toggle("now",i===phase);if(i===phase)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
     refresh();
     if(focus){window.scrollTo({top:0,behavior:"instant"});guide.querySelector('[data-step="'+n+'"] h2').focus({preventScroll:true});}
   }
-  function fromAddress(){const m=/^#guide(?:-([1-6]))?$/.exec(location.hash);return m?+(m[1]||1):0;}
+  function fromAddress(){const m=/^#guide(?:-([1-7]))?$/.exec(location.hash);return m?+(m[1]||1):0;}
   function go(n){if(n===step)return;try{history.pushState(null,"","#guide-"+n);}catch(e){}show(n,true);}
   function leave(id){
     try{history.pushState(null,"",id==="example"?"#example":location.pathname+location.search);}catch(e){}
@@ -202,7 +229,7 @@ Use this to plan the next lesson. Tell me which supports to keep, change or remo
   $("guide-form").addEventListener("submit",e=>{e.preventDefault();go(step+1);});
   $("guide-back").addEventListener("click",()=>go(step-1));
   $("guide-form").addEventListener("input",()=>{save();refresh();});
-  $("guide-clear").addEventListener("click",()=>{fields.forEach(f=>{input(f).value="";});try{sessionStorage.removeItem(key);}catch(e){}refresh();go(1);});
+  $("guide-clear").addEventListener("click",()=>{fields.forEach(f=>{input(f).value="";});try{sessionStorage.removeItem(key);}catch(e){}refresh();go(2);});
   guide.querySelectorAll(".guide-chips button").forEach(b=>b.addEventListener("click",()=>{
     const box=$(b.parentElement.dataset.for), now=box.value.trim(), add=b.textContent;
     if(now.toLowerCase().includes(add.toLowerCase())) return;
