@@ -295,6 +295,9 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
 .starter,.example{padding-bottom:clamp(55px,7.5vw,100px)}
 .starter-grid,.example{border:0}
 .starter p{font-size:18px;line-height:1.7;color:var(--muted);margin-bottom:26px}
+.starter .starter-help{font-size:15px;margin:14px 0 0}
+.js .small-note .js-only{display:inline}
+.small-note strong{color:var(--ink)}
 .starter-text{margin:0;padding:26px 24px;background:#f5f5f6;border:1px solid var(--line);font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
 .example-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
 .example-panel{border:1px solid var(--line);padding:26px 24px 12px}
@@ -324,6 +327,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
     </nav>
   </header>
   <main id="main" class="shell">
+@@GUIDE@@
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
         <div class="file-label">AI-Supported EAL Planning · README.md</div>
@@ -334,10 +338,11 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
           <div class="author-details"><a class="author-name" href="/#about">Federico Orozco</a><span class="author-role">EAL Specialist · Learning Designer</span></div>
         </div>
         <div class="actions">
-          <button class="button button-primary js-only copy-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy full README</button>
+          <button class="button button-primary js-only" type="button" data-go="1">Plan a lesson with me</button>
+          <button class="button button-secondary js-only copy-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy full README</button>
           <a class="button button-secondary" href="README.md" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"></path></svg>Download .md</a>
         </div>
-        <p class="small-note">Free to adapt. No coding required. Use your school-approved AI tool.<br>Short on time? <a href="#starter">Start with the short version</a>, or <a href="#example">see one filled in</a>.</p>
+        <p class="small-note"><span class="js-only"><strong>New to this?</strong> You’re not alone. I’ll show you mine first, then we’ll do yours together. </span>You can also use <a href="#starter">the short version</a> or <a href="#example">see one filled in</a>.<br>Free to adapt. No coding required. Use your school-approved AI tool.</p>
       </div>
       <section class="editor" aria-label="Interactive README file">
         <div class="editor-header">
@@ -402,6 +407,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
     <h2 id="starter-title">Short on time? Start here.</h2>
     <p>Paste these few lines into your AI tool, fill in the brackets, and plan one lesson. Come back for the full README when you want a partner for the whole unit.</p>
     <button class="button button-primary js-only copy-starter" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy the starter</button>
+    <p class="starter-help js-only">Rather do it together? <button class="text-button" type="button" data-go="1">I’ll walk you through it</button></p>
   </div>
   <pre class="starter-text reveal" tabindex="0" aria-label="Starter text">@@STARTER@@</pre>
  </div>
@@ -573,6 +579,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
     if(copied) notify(message);
     else notify(fallback);
   }
+  window.copyText=copy;
   document.querySelectorAll(".copy-button").forEach(b=>b.addEventListener("click",()=>copy(source,"README copied. Paste it into your AI planning project.","Copy unavailable. Use Download .md to get the complete file.")));
   document.querySelector(".copy-starter").addEventListener("click",()=>copy(document.querySelector(".starter-text").textContent,"Starter copied. Fill in the brackets before you send it.","Copy unavailable. Select the starter text instead."));
   document.querySelectorAll("a[download]").forEach(a=>a.addEventListener("click",function(event){
