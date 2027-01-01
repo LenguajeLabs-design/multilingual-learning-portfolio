@@ -55,7 +55,7 @@ out=root/'readme_file'
 out.mkdir(exist_ok=True)
 safe_json=json.dumps(text,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026')
 guide=(Path(__file__).parent/'guide.html').read_text().replace('@@STARTER_JSON@@',json.dumps((out/'starter.md').read_text().strip(),ensure_ascii=False).replace('<','\\u003c'))
-assert len(re.findall(r'\[[^\]]+\]',(out/'starter.md').read_text()))==4, 'The guided visit fills in four brackets, in order: class, goal, strengths, support'
+assert len(re.findall(r'\[[^\]]+\]',(out/'starter.md').read_text()))==5, 'The guided visit fills in five brackets, in order: class, outcome, language support, strengths, barrier'
 starter=html.escape((out/'starter.md').read_text().strip())
 page=template.replace('@@GUIDE@@',guide).replace('@@READABLE@@','\n'.join(result)).replace('@@README_JSON@@',safe_json).replace('@@STARTER@@',starter)
 assert '@@' not in page
