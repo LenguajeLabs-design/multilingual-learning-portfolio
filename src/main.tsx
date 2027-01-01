@@ -99,6 +99,7 @@ const shelf = [
   { title: "My Multilingual Family", kind: "Family guide in 7 languages", image: "family-guide-home.jpg", size: [1280, 824], href: "https://www.mymultilingualfamily.com/" },
   { title: "AI as an Additional Language", kind: "Illustrated book, 72 pages", image: "resources/ai-as-an-additional-language-cover.jpg", size: [935, 1313], href: "/ai-as-an-additional-language/" },
   { title: "AI-Supported EAL Planning Workflow", kind: "Six-step guide for teachers", image: "resources/ai-supported-eal-planning-workflow-diagram.png", size: [1160, 990], href: "/ai-eal-planning-workflow/" },
+  { title: "My AI Planning Partner", kind: "README to copy into your AI", image: "resources/planning-readme-cover.jpg", size: [1040, 1300], href: "/readme_file/" },
   { title: "The Language Support Toolkit", kind: "Website for teachers", image: "language-support-toolkit-supports.jpg", size: [1252, 698], href: "https://www.languagesupporttoolkit.app/" },
   { title: "Word Bank Games", kind: "Handbook, 50 classroom games", image: "resources/word-bank-games-cover.jpg", size: [678, 960], href: asset("resources/word-bank-games.pdf") },
   { title: "More Than One Language", kind: "My career as a comic", image: "resources/more-than-one-language-cover.jpg", size: [300, 424], href: asset("resources/more-than-one-language.pdf") },
@@ -308,6 +309,23 @@ function PlanningWorkflow() {
   );
 }
 
+function PlanningReadme() {
+  return (
+    <article className="planning-workflow planning-readme" id="planning-readme" aria-labelledby="readme-title">
+      <div className="workflow-copy">
+        <p className="eyebrow">Where to start</p>
+        <h3 id="readme-title">Give your AI a README.</h3>
+        <p>A README is a plain-text file that explains a project and how to work on it. This one tells an AI planning partner how you teach: your curriculum, your learners’ strengths, and the way you plan. Copy it, add your own context, and build on it after each lesson.</p>
+        <a className="button workflow-link" href="/readme_file/">Get the README <span aria-hidden="true">→</span></a>
+        <small className="workflow-format">Free to adapt · No coding required</small>
+      </div>
+      <a className="workflow-visual" href="/readme_file/" aria-label="Open the planning README">
+        <img className="cover" src={asset("resources/planning-readme-cover.jpg")} alt="The opening lines of the README file, titled My AI Planning Partner" width="1040" height="1300" loading="lazy" />
+      </a>
+    </article>
+  );
+}
+
 const approach = [
   { title: "Find the friction", description: "Start from a recurring problem teachers or families actually face." },
   { title: "Ground it in research", description: "Draw on second-language acquisition, WIDA, and UDL." },
@@ -444,6 +462,7 @@ export function App() {
           <h2 id="approach-title">Find the friction. Make the next move visible.</h2>
           <ol className="approach-grid">{approach.map((item) => <li key={item.title}><h3>{item.title}</h3><p>{item.description}</p></li>)}</ol>
           <PlanningWorkflow />
+          <PlanningReadme />
         </div>
       </section>
       <ClassroomResources />

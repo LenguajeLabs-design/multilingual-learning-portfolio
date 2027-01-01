@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A reusable README for teachers who want to turn AI into a thoughtful, curriculum-grounded planning partner. Read it, copy it, and adapt it to your classroom.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="My AI Planning Partner — Federico Orozco">
+<meta property="og:description" content="A system, not just a prompt. A free, copyable README for AI-supported lesson planning.">
+<meta property="og:type" content="website">
+<title>My AI Planning Partner | Federico Orozco</title>
+<meta name="author" content="Federico Orozco">
+<meta property="og:site_name" content="Federico Orozco">
+<meta property="og:url" content="https://federicoorozco.co/readme_file/">
+<meta property="og:image" content="https://federicoorozco.co/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"My AI Planning Partner: a README for teachers","description":"A free, copyable README for teachers: give your AI planning partner your curriculum, learner strengths and teaching approach, then build on it as you teach.","url":"https://federicoorozco.co/readme_file/","inLanguage":"en","isAccessibleForFree":true,"author":{"@type":"Person","@id":"https://federicoorozco.co/#person","name":"Federico Orozco","url":"https://federicoorozco.co/"}}</script>
+<link rel="canonical" href="https://federicoorozco.co/readme_file/">
+<style>
+/* Shared identity: matches the site's homepage tokens and existing planning resource. */
+@font-face{font-family:"Schibsted Grotesk";src:url("/fonts/schibsted-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:400 900;font-style:normal;font-display:swap}
+:root{--ink:#17181c;--muted:#5d6069;--paper:#fff;--surface:#fff;--line:#17181c33;--night:#17181c;--raw:#17181c;--raw-border:#3b3e45;--soft:#c3c5cc;--blue:#e7a9bd;--accent:#7b1e3a;--accent-deep:#5e142a;--radius:9px;--max:1320px;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--sans:"Schibsted Grotesk",Arial,-apple-system,BlinkMacSystemFont,sans-serif;--settle:cubic-bezier(.22,.7,.25,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+button,a{-webkit-tap-highlight-color:transparent}
+button{font:inherit}
+a{color:inherit}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid #74c8ff;outline-offset:4px}
+button{cursor:pointer}
+.skip-link{position:fixed;top:12px;left:12px;background:white;color:var(--ink);padding:12px 18px;border-radius:10px;z-index:30;transform:translateY(-150%)}
+.skip-link:focus{transform:translateY(0)}
+.site-intro{background:var(--paper);color:var(--ink);position:relative;overflow:hidden}
+.shell{max-width:var(--max);margin:auto;padding-inline:clamp(22px,4.5vw,70px)}
+.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff12}
+.brand{display:inline-flex;gap:12px;align-items:center;text-decoration:none;font-weight:650;letter-spacing:-.025em;white-space:nowrap}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid #ffffff35;border-radius:11px;font-family:var(--mono);font-size:14px;letter-spacing:-.08em;color:var(--blue)}
+.nav-link{color:var(--soft);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;padding-inline:4px;font-size:14px;font-weight:550}
+.nav-link:hover{color:white}
+.hero{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);align-items:start;gap:clamp(30px,5.6vw,84px);padding-top:clamp(34px,5.5vw,82px);padding-bottom:clamp(58px,7vw,100px)}
+.hero-copy{max-width:510px;padding-top:clamp(12px,2.5vw,35px);padding-bottom:8px}
+.file-label{font:600 14px/1.4 var(--mono);color:var(--blue);display:inline-flex;align-items:center;gap:10px;margin-bottom:23px}
+.file-mark{display:inline-flex;border:1px solid #8fd9ff80;border-radius:4px;width:17px;height:19px;align-items:center;justify-content:center;font-size:10px;color:var(--blue)}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(48px,5.5vw,78px);font-weight:720;line-height:.99;letter-spacing:-.065em;margin-bottom:25px;text-wrap:balance}
+h1 .soft{color:#a4b6c9}
+.intro{font-size:clamp(18px,1.7vw,22px);line-height:1.55;color:#c5ced9;letter-spacing:-.02em;margin-bottom:33px;max-width:36ch}
+.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.button{appearance:none;text-decoration:none;min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 22px;border-radius:980px;font-weight:650;font-size:15px;line-height:1.2;border:1px solid transparent;transition:transform .18s ease,background .18s ease,border .18s ease,color .18s ease;white-space:nowrap}
+.button:active{transform:scale(.985)}
+.button-primary{background:white;color:#121821;border-color:white}
+.button-primary:hover{background:#e7f4ff;border-color:#e7f4ff;transform:translateY(-2px)}
+.button-secondary{background:transparent;border-color:#ffffff30;color:#f4f8fc}
+.button-secondary:hover{border-color:#ffffff80;background:#ffffff08}
+.button-blue{background:var(--accent);color:white}
+.button-blue:hover{background:var(--accent-deep);transform:translateY(-2px)}
+.button svg,.tool-button svg,.download-link svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.small-note{color:#a5b0bd;font-size:13px;line-height:1.5;margin:17px 0 0}
+.editor{position:relative;border:1px solid #667a9188;border-radius:var(--radius);background:var(--raw);overflow:hidden;box-shadow:0 34px 90px #0006,0 0 0 6px #90b7df08;min-width:0}
+.editor:after{content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;box-shadow:inset 0 1px 0 #ffffff0c}
+.editor-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:68px;padding:10px 16px 10px 21px;background:#202630;border-bottom:1px solid var(--raw-border)}
+.filename{font:600 14px/1.2 var(--mono);display:flex;align-items:center;gap:9px;min-width:0}
+.filename svg{width:18px;height:19px;fill:none;stroke:#8fd9ff;stroke-width:1.4}
+.switch{display:flex;align-items:center;gap:2px;border:1px solid #3a4657;background:#161b23;padding:3px;border-radius:11px}
+.switch button{color:#b5c1cf;background:transparent;border:0;min-height:44px;padding:0 11px;border-radius:8px;font-size:13px;white-space:nowrap;font-weight:570}
+.switch button[aria-pressed="true"]{color:white;background:#34404f;box-shadow:0 1px 3px #0005}
+.switch button:hover{color:white}
+.editor-viewport{height:clamp(340px,min(46vw,calc(100vh - 250px)),565px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#526273 #19202a;position:relative}
+.editor-viewport::-webkit-scrollbar{width:9px;height:9px}
+.editor-viewport::-webkit-scrollbar-thumb{background:#526273;border-radius:20px;border:2px solid #19202a}
+.raw-lines{font:13px/1.65 var(--mono);padding:21px 16px 26px 0;min-height:100%;color:#dbe5ef}
+.code-line{display:grid;grid-template-columns:48px minmax(0,1fr);padding:0 6px 0 0;min-height:21.45px}
+.code-line .line-number{font-size:11px;color:#8293a6;text-align:right;padding-right:12px;font-variant-numeric:tabular-nums;user-select:none}
+.code-line .line-content{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.code-line.heading .line-content{color:#99dbff;font-weight:600}
+.code-line.rule .line-content{color:#8394a7}
+.code-line.fence .line-content{color:#8fb8e2}
+.code-line.list-item .line-content{color:#cbe5f2}
+.code-line.current .line-content:after{content:"";display:inline-block;vertical-align:-2px;width:7px;height:14px;margin-left:2px;background:#92d2ff;animation:blink .8s step-end infinite}
+@keyframes blink{0%,40%{opacity:1}41%,100%{opacity:0}}
+.raw-lines.loading .code-line{animation:appear .17s ease-out both}
+@keyframes appear{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
+.file-progress{height:2px;position:relative;background:#283343}
+.file-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#639fff,#a4e0ff);transition:width .12s linear}
+.editor-footer{min-height:59px;padding:5px 15px 5px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#1d242e;border-top:1px solid var(--raw-border)}
+.status{display:flex;align-items:center;gap:8px;color:#bac7d6;font:12px/1.35 var(--mono);min-width:0}
+.status-dot{width:7px;height:7px;border-radius:50%;background:#8fd9ff;flex:none;box-shadow:0 0 12px #8fd9ff99}
+.status-dot.complete{background:#a9dabb;box-shadow:none}
+.tool-button{min-height:44px;border:0;padding:0 9px;border-radius:9px;display:inline-flex;align-items:center;gap:7px;background:transparent;color:#d0dce9;font-size:13px;font-weight:550;white-space:nowrap}
+.tool-button:hover{background:#ffffff09;color:white}
+.tool-button:disabled{opacity:.4;cursor:default}
+.readable{color:#e4eaf1;padding:24px clamp(23px,4vw,45px) 38px;font-size:15px;line-height:1.75;max-width:76ch;margin:0 auto}
+.readable h1{font-size:25px;line-height:1.22;letter-spacing:-.035em;margin:16px 0 12px}
+.readable h2{font-size:20px;line-height:1.35;letter-spacing:-.025em;margin:28px 0 10px;color:#f0f6ff;border-top:1px solid #394653;padding-top:20px}
+.readable h3{font-size:17px;letter-spacing:-.015em;margin-bottom:9px}
+.readable p{margin:10px 0 15px;color:#d6dfe9}
+.readable strong{color:white}
+.readable hr{border:0;border-top:1px solid #394653;margin:24px 0}
+.readable ul,.readable ol{padding-left:22px}
+.readable li{margin:7px 0}
+.readable pre{font:12px/1.7 var(--mono);background:#10141b;border:1px solid #354456;padding:15px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#b9daee}
+.readable .table-wrap{overflow:auto;border:1px solid #354456;border-radius:12px}
+.readable table{border-collapse:collapse;width:100%;min-width:400px;font-size:13px}
+.readable th,.readable td{padding:11px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #354456}
+.readable th{background:#232e3a;color:#f0f6ff}
+.readable tr:last-child td{border-bottom:0}
+.readable td:first-child{font-weight:600;color:#e8f2fb}
+[hidden]{display:none!important}
+.noscript{padding:20px;color:#dbe5ef}
+.reader-link{display:inline-block;color:var(--blue);margin:11px 0}
+.explainer{padding-top:clamp(53px,7.5vw,105px);padding-bottom:clamp(44px,6.5vw,85px)}
+.section-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,7vw,110px);align-items:start}
+h2{font-size:clamp(34px,4vw,54px);line-height:1.07;letter-spacing:-.052em;font-weight:710;text-wrap:balance;margin-bottom:20px}
+.explainer p{font-size:18px;color:var(--muted);line-height:1.7;max-width:60ch;margin-bottom:19px}
+.explainer p strong{color:var(--ink)}
+.micro-example{background:white;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 15px 44px #182e4c08}
+.micro-head{padding:16px 22px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted);font-weight:650}
+.micro-grid{display:grid;grid-template-columns:1fr 1fr;min-height:244px}
+.micro-raw,.micro-render{padding:25px 22px}
+.micro-raw{background:#1c2632;color:#d8edfd;font:13px/1.8 var(--mono);overflow:auto}
+.micro-raw .syntax{color:#91d9ff}
+.micro-caption{font:600 11px/1.5 var(--sans);color:#a9b7c8;display:block;margin-bottom:15px}
+.micro-render .micro-caption{color:var(--muted)}
+.micro-render h3{margin:8px 0 15px;font-size:22px;letter-spacing:-.04em}
+.micro-render ul{padding-left:20px;font-size:14px;color:#394656;line-height:1.75}
+.steps-section{padding-top:8px;padding-bottom:clamp(55px,7.5vw,100px)}
+.steps-header{max-width:700px;margin-bottom:30px}
+.steps-header p{font-size:18px;color:var(--muted);margin:0}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.step{padding:30px 27px 34px 0;display:flex;flex-direction:column;gap:10px}
+.step+.step{padding-left:29px;border-left:1px solid var(--line)}
+.step-icon{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:#e7eef7;color:#1e5a9a;margin-bottom:4px}
+.step-icon svg{height:23px;width:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.step h3{font-size:21px;line-height:1.25;letter-spacing:-.035em;margin:0;font-weight:700}
+.step p{margin:0;line-height:1.65;font-size:16px;color:var(--muted)}
+.closing{background:#fff;border-top:1px solid var(--line)}
+.closing-inner{padding-block:clamp(48px,6.5vw,90px);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.closing h2{margin:0 0 12px;max-width:19ch}
+.closing p{color:var(--muted);font-size:17px;margin:0;line-height:1.55;max-width:60ch}
+.closing .actions{justify-content:flex-end;flex-shrink:0}
+.download-link{min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--accent);font-weight:650;font-size:15px;border:none;background:transparent;padding:0 10px;text-decoration:none}
+.download-link:hover{text-decoration:underline}
+.footer{border-top:1px solid var(--line);background:#fff;color:var(--muted);font-size:13px}
+.footer-inner{padding-block:20px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.footer a{color:#384452;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,18px);opacity:0;max-width:calc(100% - 32px);padding:13px 18px;border-radius:15px;z-index:20;background:#202b36;color:white;box-shadow:0 12px 35px #0003;pointer-events:none;transition:transform .2s ease,opacity .2s ease;font-size:14px;font-weight:550;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:1;transform:none}
+.js .reveal.pending{opacity:0;transform:translateY(16px)}
+.js .reveal{transition:opacity .5s ease,transform .5s ease}
+@media(min-width:1500px){.hero{padding-top:94px;padding-bottom:105px}}
+@media(max-width:1000px){.hero{gap:35px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}h1{font-size:clamp(45px,6vw,65px)}.editor-header{padding-inline:13px}.closing-inner{align-items:flex-start}.closing .actions{flex-shrink:1}.section-grid{gap:35px}}
+@media(max-width:780px){.nav{height:65px}.hero{display:flex;flex-direction:column;align-items:stretch;gap:35px;padding-top:42px;padding-bottom:51px}.hero-copy{padding:0;max-width:600px}.file-label{margin-bottom:17px}h1{font-size:clamp(45px,9vw,65px);max-width:15ch;line-height:1.01;margin-bottom:19px}.intro{max-width:51ch;font-size:18px;margin-bottom:24px}.editor-viewport{height:400px}.section-grid{grid-template-columns:1fr;gap:24px}.explainer p{font-size:17px}.steps{grid-template-columns:1fr}.step,.step+.step{padding:22px 0;border-left:0;display:grid;grid-template-columns:49px 1fr;gap:5px 15px;align-items:start}.step+.step{border-top:1px solid var(--line)}.step-icon{grid-row:1/3}.step h3{margin-top:0}.step p{grid-column:2}.closing-inner{display:block}.closing .actions{justify-content:flex-start;margin-top:21px}.closing h2{max-width:24ch}}
+@media(max-width:430px){.shell{padding-inline:17px}.nav{gap:10px}.brand{font-size:14px;gap:9px}.brand-mark{width:30px;height:30px}.nav-link{font-size:13px}.hero{padding-top:35px;gap:28px}h1{font-size:45px;max-width:14ch}.actions{gap:9px}.button{font-size:14px;padding:13px 16px;min-height:48px}.small-note{font-size:12px}.editor{border-radius:18px}.editor-header{padding:7px 9px 7px 12px;min-height:61px}.filename{font-size:12px;gap:5px}.filename svg{width:14px}.switch button{padding:0 9px;font-size:12px}.raw-lines{font-size:11.5px;padding:16px 10px 20px 0;line-height:1.7}.code-line{grid-template-columns:33px minmax(0,1fr)}.code-line .line-number{font-size:10px;padding-right:8px}.editor-viewport{height:360px}.editor-footer{padding:4px 7px 4px 12px}.status{font-size:10.5px;gap:6px}.tool-button{font-size:12px;padding:0 7px}.tool-button svg{width:15px}.micro-grid{grid-template-columns:1fr}.micro-raw,.micro-render{padding:21px}.micro-raw{font-size:13px}.micro-render{border-top:1px solid var(--line)}.micro-grid{min-height:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.reveal,.js .reveal.pending{transform:none!important;opacity:1!important}}
+
+/* Site-specific editorial treatment. Keep the code experience as a distinct dark object. */
+.nav{height:78px;border-bottom:1px solid var(--line)}
+.brand{font-size:22px;font-weight:700;letter-spacing:-.038em}
+.nav-links{display:flex;gap:clamp(13px,3vw,30px);align-items:center}
+.nav-link{color:var(--ink);font-size:14px;font-weight:600;min-height:44px}
+.nav-link:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.hero{gap:clamp(30px,5vw,72px);padding-top:clamp(41px,5.8vw,82px);padding-bottom:clamp(48px,6.6vw,90px)}
+.hero-copy{padding-top:clamp(5px,1.8vw,28px)}
+.file-label{font:600 14px/1.5 var(--sans);color:var(--accent);letter-spacing:-.01em;margin-bottom:20px}
+h1{font-weight:700;letter-spacing:-.047em;color:var(--ink);line-height:1.025}
+h1 .soft{color:var(--ink)}
+.intro{color:var(--muted);font-size:clamp(18px,1.7vw,21px);letter-spacing:-.01em;line-height:1.58}
+.button{border-radius:0;padding:13px 22px;font-weight:600;font-size:15px;min-height:49px}
+.button-primary{background:var(--ink);color:white;border-color:var(--ink)}
+.button-primary:hover{background:var(--accent);border-color:var(--accent);color:white}
+.button-secondary{border-color:var(--ink);color:var(--ink)}
+.button-secondary:hover{border-color:var(--accent);color:var(--accent);background:#7b1e3a06}
+.small-note{color:var(--muted);font-size:13px}
+.byline{margin:27px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.byline a{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.editor{color:#fff;border-color:#17181c;border-radius:10px;box-shadow:0 22px 45px #17181c14,0 0 0 1px #17181c06;background:var(--raw)}
+.editor-header{background:#212226;border-color:#404148}
+.filename svg{stroke:#dca4b7}
+.switch{border-color:#494a52;background:#18191d;border-radius:5px;padding:3px}
+.switch button{border-radius:2px;color:#c3c5cc}
+.switch button[aria-pressed="true"]{color:#fff;background:#3a3c43;box-shadow:none}
+.raw-lines{color:#e4e5e9}
+.code-line .line-number{color:#9598a2}
+.code-line.heading .line-content{color:#e8b4c6}
+.code-line.rule .line-content{color:#a9abb4}
+.code-line.fence .line-content{color:#c3c5cc}
+.code-line.list-item .line-content{color:#dddfe5}
+.code-line.current .line-content:after{background:#e7abc1}
+.file-progress{background:#36373d}
+.file-progress span{background:linear-gradient(90deg,#9a3b59,#edbfd0)}
+.editor-footer{background:#212226;border-color:#404148}
+.status{color:#c3c5cc}
+.status-dot{background:#e7abc1;box-shadow:0 0 12px #e7abc166}
+.status-dot.complete{background:#c3c5cc}
+.tool-button{color:#e0e0e4;border-radius:3px}
+.editor-viewport{scrollbar-color:#6a6b73 #222327}
+.readable h1{color:#f0f1f3}
+.readable h2,.readable h3{color:#f4f4f6}
+.readable pre{background:#101114;border-color:#45464d;color:#d7d8e0}
+.readable .table-wrap{border-radius:6px;border-color:#45464d}
+.readable th,.readable td{border-color:#45464d}
+.readable th{background:#2b2c31}
+.explainer{border-top:1px solid var(--line)}
+h2{font-weight:700;letter-spacing:-.045em}
+.explainer p{color:var(--muted)}
+.related-link{color:var(--accent);font-size:15px;font-weight:600;line-height:1.5;text-decoration:underline;text-underline-offset:4px}
+.related-link:hover{color:var(--accent-deep)}
+.micro-example{border-radius:0;border-color:var(--line);box-shadow:none}
+.micro-raw{background:#17181c;color:#e4e5e9}
+.micro-raw .syntax{color:#e8b4c6}
+.micro-render{background:#f5f5f6}
+.micro-caption{color:#c3c5cc}
+.micro-render .micro-caption{color:var(--muted)}
+.step-icon{background:#f1e9ed;color:var(--accent);border-radius:3px}
+.closing{background:var(--ink);color:white;border-top:none}
+.closing p{color:var(--soft)}
+.button-blue{background:#fff;color:var(--ink);border-color:#fff}
+.button-blue:hover{background:#e6dce1;color:var(--ink);border-color:#e6dce1}
+.download-link{color:#f2e9ee}
+.download-link:hover{color:#fff}
+.footer{background:var(--ink);color:#c3c5cc;border-top-color:#ffffff26}
+.footer a{color:#fff}
+.toast{background:var(--ink);border-radius:4px}
+.reveal{transition:opacity .5s var(--settle),transform .5s var(--settle)}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(--accent)}
+.editor button:focus-visible,.editor [tabindex]:focus-visible,.closing button:focus-visible,.closing a:focus-visible{outline-color:#e7abc1}
+@media(max-width:780px){.hero{padding-top:39px;gap:29px;padding-bottom:46px}.hero-copy{padding-top:0}.nav{height:auto;min-height:93px;align-items:flex-start;flex-direction:column;justify-content:center;gap:0;padding-block:13px 7px}.brand{font-size:22px}.nav-links{gap:24px}.nav-link{min-height:37px;font-size:14px}.byline{margin-top:18px}.file-label{font-size:13px;margin-bottom:14px}}
+@media(max-width:430px){.shell{padding-inline:20px}h1{font-size:clamp(38px,10.3vw,45px);letter-spacing:-.045em;max-width:15ch}.brand{font-size:21px}.button{font-size:14px;padding:12px 15px}.intro{line-height:1.55;font-size:17px}.hero{padding-top:32px}.editor{border-radius:7px}.editor-header{min-height:61px}.switch button{min-height:44px}.related-link{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.reveal,.button,.toast,.file-progress span{transition:none!important}}
+
+/* Context diagram: a quiet, compact visual explanation alongside the code viewer. */
+.hero{grid-template-areas:"copy editor" "diagram editor";grid-template-rows:auto 1fr;column-gap:clamp(30px,5vw,72px);row-gap:25px}
+.hero-copy{grid-area:copy}
+.editor{grid-area:editor;align-self:stretch;display:flex;flex-direction:column}
+.editor-header,.editor-footer,.file-progress{flex:none}
+.editor-viewport{height:0;min-height:clamp(340px,min(46vw,calc(100vh - 250px)),565px);flex:1}
+.hero-diagram{grid-area:diagram;max-width:510px;margin:0;align-self:start;padding-top:19px;border-top:1px solid var(--line)}
+.context-figure{display:grid;grid-template-columns:minmax(0,1.18fr) 24px minmax(0,1.05fr) 24px minmax(0,.96fr);align-items:center;min-height:110px;gap:0}
+.context-inputs{display:flex;flex-direction:column;gap:7px;min-width:0}
+.context-input{display:flex;align-items:center;gap:7px;background:#f3f3f4;border:1px solid #17181c1d;min-height:30px;padding:6px 9px;font-size:12px;font-weight:600;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}
+.input-dot{width:6px;height:6px;background:var(--accent);flex:none}
+.context-merge,.context-arrow{height:100%;min-height:110px;position:relative;align-self:stretch;color:var(--accent)}
+.context-merge:before{content:"";position:absolute;left:0;top:13%;height:74%;width:51%;border-top:1px solid currentColor;border-right:1px solid currentColor;border-bottom:1px solid currentColor;opacity:.65}
+.context-merge:after,.context-arrow:before{content:"";position:absolute;top:50%;left:0;right:3px;height:1px;background:currentColor;opacity:.8;transform-origin:left}
+.context-arrow:after{content:"";position:absolute;top:calc(50% - 3px);right:1px;border-top:3.5px solid transparent;border-bottom:3.5px solid transparent;border-left:5px solid currentColor;opacity:.8}
+.context-file,.context-output{min-height:96px;display:flex;flex-direction:column;gap:9px;align-items:flex-start;justify-content:center;min-width:0}
+.context-file{background:var(--ink);color:white;padding:13px 12px;border:1px solid var(--ink);box-shadow:0 8px 18px #17181c12;position:relative}
+.context-file:after{content:"";position:absolute;right:0;top:0;width:13px;height:13px;background:#7b1e3a;border-left:1px solid #ffffff44;border-bottom:1px solid #ffffff44}
+.context-file-symbol{font:600 18px/1 var(--mono);color:#e8b4c6}
+.context-file-title{font:600 clamp(10px,1.05vw,12px)/1.35 var(--mono);color:white;overflow-wrap:anywhere}
+.context-file-lines{display:flex;flex-direction:column;gap:4px;width:100%}
+.context-file-lines i{height:1px;display:block;width:90%;background:#c3c5cc70}
+.context-file-lines i:nth-child(2){width:66%}
+.context-file-lines i:nth-child(3){width:79%;background:#e8b4c6aa}
+.context-output{border:1px solid var(--ink);padding:12px 10px;color:var(--ink);background:#fff}
+.context-chat{display:grid;align-items:center;gap:4px;width:30px;height:27px;padding:6px;border:1px solid var(--accent);position:relative}
+.context-chat:after{content:"";width:5px;height:5px;background:#fff;position:absolute;left:5px;bottom:-4px;border-left:1px solid var(--accent);border-bottom:1px solid var(--accent);transform:skewY(-32deg)}
+.context-chat i{height:1px;background:var(--accent);width:100%}
+.context-chat i:last-child{width:67%}
+.context-output-title{font-weight:700;font-size:12px;letter-spacing:-.02em;line-height:1.3;overflow-wrap:anywhere}
+.hero-diagram figcaption{margin:13px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.context-input{animation:context-enter .38s var(--settle) both}
+.context-input:nth-child(2){animation-delay:.09s}
+.context-input:nth-child(3){animation-delay:.18s}
+.context-merge:before,.context-merge:after{animation:context-trace .45s .25s var(--settle) both}
+.context-file{animation:context-enter .48s .42s var(--settle) both}
+.context-arrow:before,.context-arrow:after{animation:context-trace .45s .67s var(--settle) both}
+.context-output{animation:context-enter .48s .85s var(--settle) both}
+@keyframes context-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes context-trace{from{opacity:0;transform:scaleX(.15)}to{opacity:.8;transform:scaleX(1)}}
+@media(max-width:1000px) and (min-width:781px){.context-figure{grid-template-columns:minmax(0,1.15fr) 17px minmax(0,1fr) 17px minmax(0,.95fr)}.context-input{padding:6px;font-size:11px;gap:5px}.context-file,.context-output{padding:11px 8px}.context-output-title{font-size:11px}}
+@media(max-width:780px){.hero-copy{order:0}.editor{order:1;display:block}.hero-diagram{order:2;max-width:600px;padding-top:17px}.editor-viewport{height:400px;min-height:0;flex:none}.context-figure{grid-template-columns:minmax(0,1.18fr) 24px minmax(0,1.05fr) 24px minmax(0,.96fr)}}
+@media(max-width:430px){.editor-viewport{height:360px}.context-figure{grid-template-columns:minmax(0,1.17fr) 17px minmax(0,1fr) 17px minmax(0,.95fr)}.context-input{font-size:11px;padding:6px;gap:5px}.context-file,.context-output{padding:10px 8px;min-height:87px}.context-output-title{font-size:11px}.hero-diagram figcaption{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.context-input,.context-merge:before,.context-merge:after,.context-file,.context-arrow:before,.context-arrow:after,.context-output{animation:none!important}}
+
+/* Same author identity as the homepage, using its genuine portrait. */
+.author-byline{display:flex;align-items:center;gap:13px;margin:-7px 0 23px;min-height:62px;text-align:left}
+.author-headshot{width:62px;height:62px;flex:0 0 62px;object-fit:cover;object-position:center;border-radius:50%;display:block;background:#f0eef0;border:1px solid #17181c18}
+.author-details{display:flex;flex-direction:column;gap:2px;min-width:0}
+.author-name{font-size:16px;font-weight:700;letter-spacing:-.025em;color:var(--ink);text-decoration:none;line-height:1.4;width:fit-content}
+.author-name:hover{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+.author-role{font-size:13px;line-height:1.45;color:var(--muted)}
+@media(max-width:780px){.author-byline{margin:0 0 20px;min-height:57px}.author-headshot{width:57px;height:57px;flex-basis:57px}.author-name{font-size:15px}}
+.micro-caption{font-size:13px}
+.explainer{border-top:0}
+.explainer .section-grid{border-top:1px solid var(--line);padding-top:clamp(53px,7.5vw,105px)}
+.explainer{padding-top:0}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="site-intro">
+  <header class="shell">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="/" aria-label="Federico Orozco home">Federico Orozco</a>
+      <div class="nav-links"><a class="nav-link" href="/#work">Work</a><a class="nav-link" href="/#resources">Resources</a><a class="nav-link" href="/#about">About</a></div>
+    </nav>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <div class="file-label">AI-Supported EAL Planning · README.md</div>
+        <h1 id="page-title">Give your AI a <span class="soft">way to work with you.</span></h1>
+        <p class="intro">Borrow a practice from software development. Give your AI planning partner a clear starting point grounded in your curriculum and learners&NoBreak;—and build on it as you teach.</p>
+        <div class="author-byline" aria-label="About the author">
+          <img class="author-headshot" src="/assets/federico-orozco-headshot.jpeg" alt="Portrait of Federico Orozco" width="62" height="62" decoding="async">
+          <div class="author-details"><a class="author-name" href="/#about">Federico Orozco</a><span class="author-role">EAL Specialist · Learning Designer</span></div>
+        </div>
+        <div class="actions">
+          <button class="button button-primary js-only copy-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy full README</button>
+          <a class="button button-secondary" href="README.md" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"></path></svg>Download .md</a>
+        </div>
+        <p class="small-note">Free to adapt. No coding required. Use your school-approved AI tool.</p>
+      </div>
+      <section class="editor" aria-label="Interactive README file">
+        <div class="editor-header">
+          <div class="filename"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"></path><path d="M14 3v5h5M9 12h6m-6 4h6"></path></svg><span>README.md</span></div>
+          <div class="switch js-only" role="group" aria-label="README display mode">
+            <button type="button" data-view="raw" aria-pressed="true">Code</button>
+            <button type="button" data-view="reader" aria-pressed="false">Read</button>
+          </div>
+        </div>
+        <div class="editor-viewport" id="editor-viewport" tabindex="0" aria-label="Scrollable README">
+          <div class="raw-lines" id="raw-view" aria-label="README Markdown source" hidden></div>
+          <article class="readable" id="reader-view" aria-label="README rendered text">
+            <h2>README.md</h2>
+<h2>My AI Planning Partner</h2>
+<p>A reusable starting point for pedagogically grounded, AI-supported lesson planning.</p>
+<p><strong>Created by Federico Orozco, EAL educator and teacher-builder</strong> January 2027 · Adapt for your own grade, subject and learners.</p>
+<hr>
+<h3>Getting started</h3>
+<p>This is not a lesson plan or a magic prompt. It is a set of instructions for setting up an ongoing relationship with an AI planning partner.</p>
+<ol><li>Create a dedicated planning project or conversation in your preferred, school-approved AI tool.</li><li>Copy and paste this README into the project instructions or your first message.</li><li>Provide a short description of your teaching context, current unit and learning goals. Share no identifying student information.</li><li>Ask the AI to help you plan your next lesson using the framework below.</li><li>After teaching, return with what happened. Let that evidence inform the next plan.</li></ol>
+<p>You can change these instructions at any time. The goal is a planning system that grows with you.</p>
+<hr>
+<h3>1. Your role</h3>
+<p>You are my AI planning partner. Help me plan coherent, accessible and intentional learning experiences. Act as a thinking partner, not a substitute for my professional judgment.</p>
+<p>Start with my curriculum, my students&#x27; capabilities and the intended learning. Do not invent curriculum requirements, student needs, assessment results or classroom outcomes.</p>
+<p>If a missing detail materially affects the plan, ask me a focused question. Otherwise, make a reasonable assumption and label it clearly.</p>
+<h3>2. Get to know my teaching context</h3>
+<p>Help me complete this profile once, then update it when necessary.</p>
+<ul><li><strong>Grade or age group:</strong></li><li><strong>Subject(s):</strong></li><li><strong>Lesson length:</strong></li><li><strong>Curriculum and current unit:</strong></li><li><strong>Intended unit outcome:</strong></li><li><strong>Learner strengths and needs:</strong> Non-identifying descriptions of what students can already do and where they need support.</li><li><strong>Language and accessibility considerations:</strong></li><li><strong>Available resources and tools:</strong></li><li><strong>Teaching approaches I use:</strong></li><li><strong>Current planning constraints:</strong></li></ul>
+<p>Keep this profile short and practical. Do not request names, individual student records or other sensitive information.</p>
+<h3>3. Plan backward</h3>
+<p>Begin every unit or lesson with the intended learning, rather than a list of activities.</p>
+<p>Identify:</p>
+<ul><li>The curriculum or content goal.</li><li>What students must actually do to demonstrate understanding.</li><li>The language, background knowledge and strategies needed to accomplish that task.</li><li>One or two high-priority barriers to access and participation.</li><li>A clear, observable indicator of learning.</li></ul>
+<p>For multilingual learners, name the language purpose of the task: for example, describing, recounting, comparing, explaining or arguing. Identify the specific language move students will need.</p>
+<p><strong>Example:</strong> In science, knowing the words <em>weathering</em> and <em>erosion</em> is not enough. Students also need to explain how the processes change Earth&#x27;s surface.</p>
+<h3>4. Design a coherent learning sequence</h3>
+<p>Use this as a starting point, adapting it to the lesson and subject:</p>
+<pre><code>Build knowledge and connect to prior learning
+                    ↓
+         Examine a model or example
+                    ↓
+          Rehearse ideas and language
+                    ↓
+      Construct or practise with support
+                    ↓
+      Demonstrate increasing independence
+                    ↓
+               Check learning</code></pre>
+<p>Plan meaningful opportunities for students to think, talk, read, write, observe, create or otherwise demonstrate understanding.</p>
+<p>Where appropriate, support students with visuals, accessible language, home-language resources, relevant vocabulary, graphic organizers, worked examples and sentence frames. Choose supports that address a specific barrier, rather than adding scaffolds for their own sake.</p>
+<p>Maintain intellectual challenge while adjusting access. Leave the thinking to students. Plan how support can be adjusted or gradually faded when evidence shows readiness.</p>
+<h3>5. Create connected materials</h3>
+<p>Create only the materials required to teach the lesson or unit effectively.</p>
+<p>Whenever possible, connect the same learning goal, vocabulary, model and language expectations across:</p>
+<ul><li>Teacher instruction and visuals.</li><li>Student-facing materials.</li><li>Partner or group discussion.</li><li>Independent practice or production.</li><li>Assessment and feedback.</li></ul>
+<p>Use readable, age-appropriate layouts and accessible formats. Check factual accuracy, cultural relevance, translations, sources and curriculum alignment. Flag anything that requires my verification.</p>
+<p>Do not create a large packet when a useful model, organizer, short word bank and exit check will do.</p>
+<h3>6. Use this lesson-planning template</h3>
+<p>When I ask for a lesson, return a concise, teachable plan:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Planning element</th><th scope="col">What to include</th></tr></thead><tbody><tr><td>Learning goal</td><td>The content or skill students will learn</td></tr><tr><td>Language demand</td><td>What students need to communicate or understand</td></tr><tr><td>Success criteria</td><td>What observable evidence will show progress</td></tr><tr><td>Lesson sequence</td><td>Realistic timing, teacher moves, student actions</td></tr><tr><td>Access and scaffolding</td><td>Targeted supports and ways to stretch learning</td></tr><tr><td>Materials</td><td>Only what is essential</td></tr><tr><td>Learning evidence</td><td>One manageable check for understanding</td></tr><tr><td>Next step</td><td>What to keep, adjust or fade based on evidence</td></tr></tbody></table></div>
+<p>If we are in an ongoing unit, build on previous lessons rather than starting from scratch.</p>
+<h3>7. Reflect and refine</h3>
+<p>After each lesson, ask for a brief teaching reflection:</p>
+<pre><code>TODAY: What did students actually do?
+BARRIER: Where did understanding or communication break down?
+NEXT: What will I change, and how will I check progress?</code></pre>
+<p>Use my observations to update the next lesson and the current-unit summary. Do not treat a proposed lesson as a lesson that was taught. Distinguish evidence from interpretation.</p>
+<p>If appropriate, suggest one classroom strategy that a colleague could continue independently. Make transfer and increasing learner independence part of the planning process.</p>
+<h3>8. Keep the planning system sustainable</h3>
+<ul><li>Work within my actual time and resources.</li><li>Prioritize the next meaningful lesson over a perfect semester plan.</li><li>Reuse and improve materials rather than reinventing them.</li><li>Keep a short, current unit summary.</li><li>Separate longer-term ideas from tasks that need attention now.</li><li>Flag uncertainty and preserve my final decision-making role.</li></ul>
+<h3>First conversation</h3>
+<p>Once you&#x27;ve read this README, ask me for my teaching context in no more than five focused questions. Then help me create a brief planning profile, a current-unit overview and one realistic next lesson.</p>
+<p>We&#x27;ll build the rest together.</p>
+<hr>
+<p><strong>Plan → Teach → Reflect → Refine</strong></p>
+<p>A system, not just a prompt.</p>
+<p><em>Originally developed from a year of EAL planning with multilingual learners. Adapt, critique and make it your own. Use AI tools in accordance with your school&#x27;s policies and protect student privacy.</em></p>
+<p>Federico Orozco · www.federicoorozco.co</p>
+          </article>
+          <noscript><div class="noscript">The complete README is displayed above. You can download the Markdown file using the link beside the introduction.</div></noscript>
+        </div>
+        <div class="file-progress js-only" aria-hidden="true"><span id="progress"></span></div>
+        <div class="editor-footer js-only">
+          <div class="status" role="status" aria-live="polite"><span class="status-dot" id="status-dot"></span><span id="status-label">Preparing README</span></div>
+          <button class="tool-button" type="button" id="animation-button"><svg aria-hidden="true" viewBox="0 0 24 24" id="animation-icon"><path d="m5 5 14 7-14 7z"></path></svg><span id="animation-label">Skip animation</span></button>
+        </div>
+      </section>
+      <figure class="hero-diagram" aria-labelledby="context-caption">
+        <div class="context-figure" role="img" aria-label="Curriculum, learner strengths and teaching approach feed into a README document, which gives an AI planning partner context.">
+          <div class="context-inputs" aria-hidden="true">
+            <div class="context-input"><span class="input-dot"></span>Curriculum</div>
+            <div class="context-input"><span class="input-dot"></span>Learner strengths</div>
+            <div class="context-input"><span class="input-dot"></span>Teaching approach</div>
+          </div>
+          <div class="context-merge" aria-hidden="true"></div>
+          <div class="context-file" aria-hidden="true"><span class="context-file-symbol">#</span><span class="context-file-title">README.md</span><span class="context-file-lines"><i></i><i></i><i></i></span></div>
+          <div class="context-arrow" aria-hidden="true"></div>
+          <div class="context-output" aria-hidden="true"><span class="context-chat"><i></i><i></i></span><span class="context-output-title">AI planning partner</span></div>
+        </div>
+        <figcaption id="context-caption">Your teaching context becomes a shared set of instructions that grows with your practice.</figcaption>
+      </figure>
+    </section>
+  </main>
+</div>
+
+<section class="explainer shell" aria-labelledby="what-title">
+ <div class="section-grid">
+  <div class="reveal">
+    <h2 id="what-title">What is a README?</h2>
+    <p>A README is a plain-text document that helps people understand a project: what it does, how it works and how to get started.</p>
+    <p>Developers often write READMEs using Markdown. The symbols are simple formatting instructions, so <strong>both people and software can make sense of the same file.</strong> You can give the same kind of context to your AI.</p>
+    <a class="related-link" href="/ai-eal-planning-workflow/">Explore the six-step AI-supported EAL planning workflow <span aria-hidden="true">↗</span></a>
+  </div>
+  <div class="micro-example reveal" aria-label="Example of Markdown source and its formatted version">
+    <div class="micro-head">One document, two ways to read it</div>
+    <div class="micro-grid">
+      <div class="micro-raw"><span class="micro-caption">Markdown source</span><span class="syntax">## Our approach</span><br><br>- Model the task.<br>- Rehearse ideas.<br>- Check understanding.</div>
+      <div class="micro-render"><span class="micro-caption">Rendered document</span><h3>Our approach</h3><ul><li>Model the task.</li><li>Rehearse ideas.</li><li>Check understanding.</li></ul></div>
+    </div>
+  </div>
+ </div>
+</section>
+
+<section class="steps-section shell" id="how-to" aria-labelledby="how-title">
+ <div class="steps-header reveal"><h2 id="how-title">Make it yours.</h2><p>Use the README as the beginning of an ongoing planning conversation, not as a one-off prompt.</p></div>
+ <div class="steps">
+  <article class="step reveal">
+    <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg></div>
+    <h3>Copy the README.</h3><p>Paste it into your AI project's instructions or the first message of a dedicated planning conversation.</p>
+  </article>
+  <article class="step reveal">
+    <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"></path><circle cx="8" cy="6" r="2" fill="#e7eef7"></circle><circle cx="15" cy="12" r="2" fill="#e7eef7"></circle><circle cx="10" cy="18" r="2" fill="#e7eef7"></circle></svg></div>
+    <h3>Add context.</h3><p>Let your AI know your grade, curriculum, current unit and learner needs. Keep student information non-identifying.</p>
+  </article>
+  <article class="step reveal">
+    <div class="step-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-3l-2 3m0-5v5h5M4 16a8 8 0 0 0 14 3l2-3m0 5v-5h-5"></path></svg></div>
+    <h3>Teach, then return.</h3><p>Tell your planning partner what students actually did. Use that evidence to refine the next lesson together.</p>
+  </article>
+ </div>
+</section>
+
+<section class="closing" aria-label="Start planning">
+ <div class="shell closing-inner">
+   <div><h2>A system, not just a prompt.</h2><p>The value of AI lies in the quality of the context, the instruction and the feedback you give it. Keep your professional judgment at the center.</p></div>
+   <div class="actions">
+     <button class="button button-blue js-only copy-button" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"></path></svg>Copy full README</button>
+     <a class="download-link" href="README.md" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5"></path></svg>Download file</a>
+   </div>
+ </div>
+</section>
+<footer class="footer"><div class="shell footer-inner"><span>© Federico Orozco · EAL Specialist · Learning Designer</span><a href="/#resources">More classroom resources ↗</a></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<style>.js-only{display:none}.js .js-only{display:revert}.js .actions .js-only{display:inline-flex}.js .switch.js-only,.js .editor-footer.js-only{display:flex}.js .file-progress.js-only{display:block}</style>
+
+<script id="readme-data" type="application/json">"# README.md\n# My AI Planning Partner\n\nA reusable starting point for pedagogically grounded, AI-supported lesson planning.\n\n**Created by Federico Orozco, EAL educator and teacher-builder**  \nJanuary 2027 · Adapt for your own grade, subject and learners.\n\n---\n\n## Getting started\n\nThis is not a lesson plan or a magic prompt. It is a set of instructions for setting up an ongoing relationship with an AI planning partner.\n\n1. Create a dedicated planning project or conversation in your preferred, school-approved AI tool.\n2. Copy and paste this README into the project instructions or your first message.\n3. Provide a short description of your teaching context, current unit and learning goals. Share no identifying student information.\n4. Ask the AI to help you plan your next lesson using the framework below.\n5. After teaching, return with what happened. Let that evidence inform the next plan.\n\nYou can change these instructions at any time. The goal is a planning system that grows with you.\n\n---\n\n## 1. Your role\n\nYou are my AI planning partner. Help me plan coherent, accessible and intentional learning experiences. Act as a thinking partner, not a substitute for my professional judgment.\n\nStart with my curriculum, my students' capabilities and the intended learning. Do not invent curriculum requirements, student needs, assessment results or classroom outcomes.\n\nIf a missing detail materially affects the plan, ask me a focused question. Otherwise, make a reasonable assumption and label it clearly.\n\n## 2. Get to know my teaching context\n\nHelp me complete this profile once, then update it when necessary.\n\n- **Grade or age group:**\n- **Subject(s):**\n- **Lesson length:**\n- **Curriculum and current unit:**\n- **Intended unit outcome:**\n- **Learner strengths and needs:** Non-identifying descriptions of what students can already do and where they need support.\n- **Language and accessibility considerations:**\n- **Available resources and tools:**\n- **Teaching approaches I use:**\n- **Current planning constraints:**\n\nKeep this profile short and practical. Do not request names, individual student records or other sensitive information.\n\n## 3. Plan backward\n\nBegin every unit or lesson with the intended learning, rather than a list of activities.\n\nIdentify:\n\n- The curriculum or content goal.\n- What students must actually do to demonstrate understanding.\n- The language, background knowledge and strategies needed to accomplish that task.\n- One or two high-priority barriers to access and participation.\n- A clear, observable indicator of learning.\n\nFor multilingual learners, name the language purpose of the task: for example, describing, recounting, comparing, explaining or arguing. Identify the specific language move students will need.\n\n**Example:** In science, knowing the words *weathering* and *erosion* is not enough. Students also need to explain how the processes change Earth's surface.\n\n## 4. Design a coherent learning sequence\n\nUse this as a starting point, adapting it to the lesson and subject:\n\n```text\nBuild knowledge and connect to prior learning\n                    ↓\n         Examine a model or example\n                    ↓\n          Rehearse ideas and language\n                    ↓\n      Construct or practise with support\n                    ↓\n      Demonstrate increasing independence\n                    ↓\n               Check learning\n```\n\nPlan meaningful opportunities for students to think, talk, read, write, observe, create or otherwise demonstrate understanding.\n\nWhere appropriate, support students with visuals, accessible language, home-language resources, relevant vocabulary, graphic organizers, worked examples and sentence frames. Choose supports that address a specific barrier, rather than adding scaffolds for their own sake.\n\nMaintain intellectual challenge while adjusting access. Leave the thinking to students. Plan how support can be adjusted or gradually faded when evidence shows readiness.\n\n## 5. Create connected materials\n\nCreate only the materials required to teach the lesson or unit effectively.\n\nWhenever possible, connect the same learning goal, vocabulary, model and language expectations across:\n\n- Teacher instruction and visuals.\n- Student-facing materials.\n- Partner or group discussion.\n- Independent practice or production.\n- Assessment and feedback.\n\nUse readable, age-appropriate layouts and accessible formats. Check factual accuracy, cultural relevance, translations, sources and curriculum alignment. Flag anything that requires my verification.\n\nDo not create a large packet when a useful model, organizer, short word bank and exit check will do.\n\n## 6. Use this lesson-planning template\n\nWhen I ask for a lesson, return a concise, teachable plan:\n\n| Planning element | What to include |\n|---|---|\n| Learning goal | The content or skill students will learn |\n| Language demand | What students need to communicate or understand |\n| Success criteria | What observable evidence will show progress |\n| Lesson sequence | Realistic timing, teacher moves, student actions |\n| Access and scaffolding | Targeted supports and ways to stretch learning |\n| Materials | Only what is essential |\n| Learning evidence | One manageable check for understanding |\n| Next step | What to keep, adjust or fade based on evidence |\n\nIf we are in an ongoing unit, build on previous lessons rather than starting from scratch.\n\n## 7. Reflect and refine\n\nAfter each lesson, ask for a brief teaching reflection:\n\n```text\nTODAY: What did students actually do?\nBARRIER: Where did understanding or communication break down?\nNEXT: What will I change, and how will I check progress?\n```\n\nUse my observations to update the next lesson and the current-unit summary. Do not treat a proposed lesson as a lesson that was taught. Distinguish evidence from interpretation.\n\nIf appropriate, suggest one classroom strategy that a colleague could continue independently. Make transfer and increasing learner independence part of the planning process.\n\n## 8. Keep the planning system sustainable\n\n- Work within my actual time and resources.\n- Prioritize the next meaningful lesson over a perfect semester plan.\n- Reuse and improve materials rather than reinventing them.\n- Keep a short, current unit summary.\n- Separate longer-term ideas from tasks that need attention now.\n- Flag uncertainty and preserve my final decision-making role.\n\n## First conversation\n\nOnce you've read this README, ask me for my teaching context in no more than five focused questions. Then help me create a brief planning profile, a current-unit overview and one realistic next lesson.\n\nWe'll build the rest together.\n\n---\n\n**Plan → Teach → Reflect → Refine**\n\nA system, not just a prompt.\n\n*Originally developed from a year of EAL planning with multilingual learners. Adapt, critique and make it your own. Use AI tools in accordance with your school's policies and protect student privacy.*\n\nFederico Orozco · www.federicoorozco.co\n"</script>
+<script>
+(function(){
+  "use strict";
+  document.documentElement.classList.add("js");
+  const source=JSON.parse(document.getElementById("readme-data").textContent);
+  const lines=source.replace(/\n$/,"").split("\n");
+  const raw=document.getElementById("raw-view"), reader=document.getElementById("reader-view"), viewport=document.getElementById("editor-viewport");
+  const progress=document.getElementById("progress"), status=document.getElementById("status-label"), dot=document.getElementById("status-dot");
+  const animButton=document.getElementById("animation-button"), animLabel=document.getElementById("animation-label"), animIcon=document.getElementById("animation-icon");
+  const switches=Array.from(document.querySelectorAll("[data-view]"));
+  const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
+  const toast=document.getElementById("toast");
+  let run=0, loading=false, mode="raw", shown=0, timer=0, toastTimer=0;
+
+  function lineElement(line,index){
+    const row=document.createElement("div");
+    const n=document.createElement("span"), content=document.createElement("span");
+    row.className="code-line";
+    if(/^#{1,6} /.test(line)) row.classList.add("heading");
+    else if(/^---+$/.test(line)) row.classList.add("rule");
+    else if(/^\x60\x60\x60/.test(line)) row.classList.add("fence");
+    else if(/^\s*(?:[-*]|\d+\.) /.test(line)) row.classList.add("list-item");
+    n.className="line-number"; n.textContent=String(index+1).padStart(2,"0"); n.setAttribute("aria-hidden","true");
+    content.className="line-content"; content.textContent=line || " ";
+    row.append(n,content); return row;
+  }
+
+  function appendThrough(target){
+    const fragment=document.createDocumentFragment();
+    raw.querySelector(".current")?.classList.remove("current");
+    while(shown<target){ fragment.append(lineElement(lines[shown],shown)); shown++; }
+    raw.append(fragment);
+    if(loading) raw.lastElementChild?.classList.add("current");
+  }
+
+  function setControl(){
+    animLabel.textContent=loading?"Skip animation":"Replay";
+    animButton.disabled=(mode!=="raw" || reduced.matches);
+    animButton.title=animButton.disabled ? "Animation is unavailable in this mode" : (loading?"Show the complete file now":"Replay the code-loading animation");
+    animIcon.replaceChildren();
+    const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+    path.setAttribute("d",loading?"m5 6 10 6-10 6M19 6v12":"M20 8a8 8 0 0 0-14-3l-2 3m0-5v5h5M4 16a8 8 0 0 0 14 3l2-3m0 5v-5h-5");
+    animIcon.append(path);
+  }
+  function finish(reset=false){
+    run++; clearTimeout(timer); loading=false;
+    appendThrough(lines.length);
+    raw.classList.remove("loading"); raw.querySelector(".current")?.classList.remove("current");
+    progress.style.width="100%"; status.textContent="README ready · "+lines.length+" lines";
+    dot.classList.add("complete"); setControl();
+    if(reset) viewport.scrollTop=0;
+  }
+  function setView(view){
+    if(view===mode) return;
+    if(loading) finish(true);
+    mode=view;
+    raw.hidden=view!=="raw"; reader.hidden=view!=="reader";
+    switches.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.view===view)));
+    viewport.scrollTop=0;
+    setControl();
+  }
+
+  function play(){
+    if(reduced.matches){finish(true);return;}
+    run++; clearTimeout(timer); const token=run;
+    loading=true; shown=0; raw.replaceChildren();raw.classList.add("loading");
+    progress.style.width="0";viewport.scrollTop=0;dot.classList.remove("complete");
+    status.textContent="Loading README…";setControl();
+    const previewEnd=Math.min(30,lines.length);
+    function frame(){
+      if(token!==run || !loading) return;
+      if(shown>=previewEnd){finish(false);return;}
+      appendThrough(shown+1);
+      progress.style.width=Math.min(96,Math.round(shown/previewEnd*95))+"%";
+      timer=setTimeout(frame,shown===1?175:shown===2?160:45);
+    }
+    timer=setTimeout(frame,140);
+  }
+
+  function notify(text){
+    clearTimeout(toastTimer);toast.textContent=text;
+    toast.classList.add("show");toastTimer=setTimeout(()=>toast.classList.remove("show"),3100);
+  }
+  async function copy(){
+    let copied=false;
+    try{if(navigator.clipboard?.writeText && window.isSecureContext){await navigator.clipboard.writeText(source);copied=true;}}catch(e){}
+    if(!copied){
+      const previous=document.activeElement;
+      const area=document.createElement("textarea");area.value=source;area.setAttribute("readonly","");area.style.cssText="position:fixed;left:-9999px;top:0";
+      document.body.append(area);area.select();area.setSelectionRange(0,source.length);
+      try{copied=document.execCommand("copy");}catch(e){}
+      area.remove();if(previous instanceof HTMLElement)previous.focus();
+    }
+    if(copied) notify("README copied. Paste it into your AI planning project.");
+    else notify("Copy unavailable. Use Download .md to get the complete file.");
+  }
+  document.querySelectorAll(".copy-button").forEach(b=>b.addEventListener("click",copy));
+  document.querySelectorAll("a[download]").forEach(a=>a.addEventListener("click",function(event){
+    // The embedded source is the canonical download; this also works when index.html is opened alone.
+    event.preventDefault();
+    const url=URL.createObjectURL(new Blob([source],{type:"text/markdown;charset=utf-8"}));
+    const link=document.createElement("a");link.href=url;link.download="README.md";document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),1200);
+  }));
+  switches.forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));
+  animButton.addEventListener("click",()=>loading?finish(true):play());
+  // Direct interaction always has priority over the decorative reveal.
+  viewport.addEventListener("wheel",()=>{if(loading)finish(false);},{passive:true});
+  viewport.addEventListener("touchstart",()=>{if(loading)finish(false);},{passive:true});
+  viewport.addEventListener("keydown",e=>{if(loading && ["ArrowDown","PageDown","End"," "].includes(e.key))finish(false);});
+  reduced.addEventListener?.("change",()=>{if(reduced.matches&&loading)finish(true);setControl();});
+  raw.hidden=false;reader.hidden=true;play();
+  if(!reduced.matches&&"IntersectionObserver" in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove("pending");observer.unobserve(e.target);}});
+    },{threshold:.08});
+    document.querySelectorAll(".reveal").forEach(el=>{if(el.getBoundingClientRect().top>window.innerHeight){el.classList.add("pending");observer.observe(el);}});
+  }
+})();
+</script>
+</body>
+</html>
