@@ -5,22 +5,22 @@
 .guiding .hero,.guiding .explainer,.guiding .starter,.guiding .steps-section,.guiding .example,.guiding .closing{display:none}
 .guide-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .guide-count{margin:0;font-size:14px;font-weight:600;color:var(--accent)}
-.guide-track{list-style:none;padding:0;display:grid;grid-template-columns:1.4fr 4fr 3fr;gap:8px;margin:8px 0 clamp(28px,4vw,46px);font-size:14px;color:var(--muted)}
-.guide-track li{border-top:4px solid #e2e3e7;padding-top:7px;white-space:nowrap}
-.guide-track li.done{border-color:var(--accent)}
+.guide-track{list-style:none;padding:0;display:grid;grid-template-columns:1.6fr 4fr 3fr;gap:8px;margin:8px 0 clamp(28px,4vw,46px);font-size:14px;color:var(--muted)}
+.guide-track li{position:relative;border-top:4px solid #e2e3e7;padding-top:8px;white-space:nowrap}
+.guide-track li:before{content:"";position:absolute;left:0;top:-4px;height:4px;width:var(--fill,0%);background:var(--accent)}
 .guide-track li.now{color:var(--ink);font-weight:650}
-.guide-voice{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:30px;max-width:66ch}
+.guide-voice{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:start;margin-bottom:38px;max-width:66ch}
 .guide-voice img{width:64px;height:64px;border-radius:50%;object-fit:cover;display:block}
 .guide-voice b{display:block;font-size:14px;font-weight:650}
-.guide-voice p{margin:2px 0 0;font-size:18px;line-height:1.6;color:var(--ink)}
+.guide-voice p{margin:2px 0 0;font-size:18px;line-height:1.6;color:var(--ink);text-wrap:balance}
 .guide-think{list-style:none;margin:0 0 30px;padding:0;border-top:1px solid var(--line)}
-.guide-think li{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:8px clamp(20px,4vw,56px);padding:18px 0;border-bottom:1px solid var(--line)}
+.guide-think li{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:8px clamp(20px,4vw,56px);padding:18px 0;border-bottom:1px solid var(--line)}
 .guide-think b{display:block;font-size:14px;font-weight:650}
 .guide-think span{font-size:17px;line-height:1.55}
-.guide-think em{font-style:normal;color:var(--accent);font-size:16px;line-height:1.55}
+.guide-think em{font-style:normal;color:var(--muted);font-size:16px;line-height:1.55;padding-left:18px;border-left:2px solid var(--accent);align-self:center}
 .text-button{border:0;background:none;padding:0;white-space:nowrap;min-height:44px;color:var(--ink);font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .text-button:hover{color:var(--accent)}
-.guide h2{font-size:clamp(31px,3.7vw,48px);margin-bottom:22px;max-width:20ch}
+.guide h2{font-size:clamp(31px,3.7vw,48px);margin-bottom:30px;max-width:20ch}
 .guide h2:focus{outline:none}
 .guide-lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:58ch;margin-bottom:28px}
 .guide-cols{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:start}
@@ -30,7 +30,7 @@
 .guide-field input,.guide-field textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #85888f;border-radius:0;padding:12px 14px}
 .guide-field textarea{min-height:86px;resize:vertical}
 .guide-field input:focus,.guide-field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
-.guide-field select{display:block;width:100%;min-height:50px;font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid #85888f;border-radius:0;padding:10px 12px}
+.guide-field select{display:block;width:100%;min-height:50px;font:inherit;font-size:17px;color:var(--ink);border:1px solid #85888f;border-radius:0;padding:10px 44px 10px 14px;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317181c' stroke-width='1.8'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/20px}
 .guide-field select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .guide-levels{border:0;margin:0 0 28px;padding:0;min-width:0}
 .guide-levels legend{font-size:18px;font-weight:650;letter-spacing:-.015em;margin-bottom:10px;padding:0}
@@ -49,28 +49,38 @@
 .guide-chips span{width:100%;font-size:14px;color:var(--muted)}
 .guide-chips button{min-height:44px;border:1px solid var(--line);background:#f5f5f6;color:var(--ink);padding:8px 13px;font-size:14px;font-weight:550}
 .guide-chips button:hover{border-color:var(--accent);color:var(--accent)}
-.guide-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:8px}
-.guide-private{margin:22px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
-.guide-build{background:#f5f5f6;border:1px solid var(--line);padding:22px}
-.guide-build h3,.guide-box h3{font-size:16px;letter-spacing:-.015em;margin-bottom:10px}
+.guide-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:8px}
+.guide-private{margin:22px 0 0;font-size:14px;line-height:1.55;color:var(--muted);text-wrap:balance}
+.guide-private .text-button{display:block}
+.guide-build{background:#f5f5f6;border:1px solid var(--line);padding:26px 26px 28px;position:sticky;top:24px}
+.guide-build .guide-message{font:16px/1.5 var(--sans);white-space:normal}
+.guide-build .guide-message span{display:block;color:var(--muted);font-size:14px;margin-top:14px}
+.guide-build .guide-message .filled,.guide-build .guide-message .blank{margin-top:1px;background:none;font-size:16px}
+.guide-build .guide-message .filled{color:var(--ink);font-weight:550}
+.guide-build .guide-message .blank{font-size:15px}
+.guide-build h3,.guide-box h3{font-size:18px;letter-spacing:-.02em;margin-bottom:12px}
 .guide-message{margin:0;font:14px/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
-.guide-message .filled{background:#f1dfe5;color:#5e142a}
+.guide-message .filled{background:#f3e6eb;color:#5e142a;padding:1px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .guide-message .blank{color:#63666f}
 .guide-do{margin:0 0 30px;padding-left:22px;font-size:17px;line-height:1.7}
-.guide-copy{background:#f5f5f6;border:1px solid var(--line);padding:22px;margin-bottom:18px}
-.guide-box{border:1px solid var(--line);padding:22px;margin-top:22px}
+.guide-copy{background:#f5f5f6;border:1px solid var(--line);padding:26px;margin-bottom:20px;max-width:820px}
+.guide-box{border-top:2px solid var(--ink);padding-top:18px}
+.guide-box.guide-sample{border:1px solid var(--line);background:#f5f5f6;padding:26px}
+.guide-box li::marker{font-variant-numeric:normal}
+.guide-box li{padding-left:4px;margin-bottom:6px}
 .guide-box p,.guide-box li{font-size:16px;line-height:1.6}
 .guide-box ul{padding-left:20px;margin:0}
 .guide-box p{margin-bottom:10px;color:var(--muted)}
 .guide-box p b{color:var(--ink);font-weight:650}
-.guide-sub{font-size:22px;letter-spacing:-.03em;margin:44px 0 8px}
-.guide-says{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.guide-says li{display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:8px 0;font-size:16px}
-.guide-says span b{display:block;font-size:14px;font-weight:650}
+.guide-sub{font-size:22px;letter-spacing:-.03em;margin:56px 0 14px}
+.guide-says{list-style:none;margin:0;max-width:820px;padding:0;border-top:1px solid var(--line)}
+.guide-says li{display:flex;align-items:center;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding:14px 0;font-size:16px;line-height:1.55}
+.guide-says span b{display:block;font-size:16px;font-weight:650;color:var(--ink)}
 .guide-says span{color:var(--muted)}
-.guide-after{margin-top:36px}
-.guide-start{margin-top:0}
-@media(max-width:780px){.guide-cols{grid-template-columns:1fr}.guide-build{display:none}.guide-lead,.guide-voice p{font-size:17px}.guide-voice{grid-template-columns:48px minmax(0,1fr);gap:12px}.guide-voice img{width:48px;height:48px}.guide-think li{grid-template-columns:1fr}}
+.guide-after{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.guide-says+.guide-after{border:0;padding-top:0;margin-top:32px}
+.guide-aside{font-size:18px;line-height:1.6;max-width:820px;margin-bottom:20px;text-wrap:balance}
+@media(max-width:780px){.guide-cols{grid-template-columns:1fr}.guide-build{display:none}.guide-lead,.guide-voice p{font-size:17px}.guide-voice{grid-template-columns:48px minmax(0,1fr);gap:12px}.guide-voice img{width:48px;height:48px}.guide-think li{grid-template-columns:1fr;gap:10px}.guide-track{grid-template-columns:2fr 4fr 3fr}.guide h2{margin-bottom:24px}.guide-voice{margin-bottom:30px}.guide-copy,.guide-box.guide-sample{padding:20px 18px}}
 </style>
 <section class="guide" id="guided-start" aria-label="Plan your first lesson">
  <div class="guide-bar"><p class="guide-count" id="guide-count" aria-live="polite"></p><button class="text-button" type="button" data-leave="">Leave the guide</button></div>
@@ -147,7 +157,7 @@
     <div class="guide-nav"><button class="button button-primary" type="button" id="guide-copy">Copy my message</button><button class="text-button" type="button" data-go="2">Change my answers</button></div>
    </div>
    <div>
-    <div class="guide-box guide-start"><h3>What to do with it</h3><ol class="guide-do" style="margin-bottom:0"><li>Copy the message.</li><li>Open the AI tool your school approves, and start a new chat.</li><li>Paste the message and send it.</li><li>Come back here, and choose Next to check the reply.</li></ol></div>
+    <div class="guide-box"><h3>What to do with it</h3><ol class="guide-do" style="margin-bottom:0"><li>Copy the message.</li><li>Open the AI tool your school approves, and start a new chat.</li><li>Paste the message and send it.</li><li>Come back here, and choose Next to check the reply.</li></ol></div>
    </div>
   </div>
   <div class="guide-after guide-nav"><button class="button button-secondary" type="button" data-go="7">Next: check the reply</button></div>
@@ -157,7 +167,7 @@
   <h2 tabindex="-1">Let’s read the reply together.</h2>
   <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>Think of it as a first draft you can check and improve. Here’s a sample, with the questions I’d ask about it. Yours will look different, so try the same questions on it.</p></div></div>
   <div class="guide-cols">
-   <div class="guide-box guide-start"><h3>Sample reply, written for this page</h3>
+   <div class="guide-box guide-sample"><h3>Sample reply, written for this page</h3>
     <p><b>Goal:</b> Students choose one persuasive technique and explain the choice.</p>
     <p><b>Language they will need:</b> “I used ___ because ___.”</p>
     <p><b>Lesson:</b> Look at one advertisement (5 min). Find the techniques together (10). Plan with a partner (10). Draft a slogan and a reason (12). Share and check (8).</p>
@@ -165,10 +175,10 @@
     <p><b>Quick check:</b> Show a new advertisement. Which technique is this, and how does it persuade?</p>
     <p style="margin-bottom:0"><b>One question for you:</b> Have students met these techniques before?</p>
    </div>
-   <div class="guide-box guide-start"><h3>What I’d ask before using it</h3><ul><li>Does it start from your goal?</li><li>Does it name the language students will need?</li><li>Does each support solve a real problem?</li><li>Are students doing the thinking?</li><li>Are the facts right, and is the timing realistic?</li></ul></div>
+   <div class="guide-box"><h3>What I’d ask before using it</h3><ul><li>Does it start from your goal?</li><li>Does it name the language students will need?</li><li>Does each support solve a real problem?</li><li>Are students doing the thinking?</li><li>Are the facts right, and is the timing realistic?</li></ul></div>
   </div>
   <h3 class="guide-sub">Not quite right? Say so.</h3>
-  <div class="guide-voice"><img src="/assets/federico-orozco-headshot.jpeg" alt="" width="64" height="64"><div><b>Federico</b><p>No need to start over. Talk to it the way you’d talk to a colleague. Here’s what I’d say.</p></div></div>
+  <p class="guide-aside">No need to start over. Talk to it the way you’d talk to a colleague. Here’s what I’d say.</p>
   <ul class="guide-says">
    <li><span><b>It’s too much</b><q>Make this simpler. I have ten minutes to prepare.</q></span><button class="text-button" type="button">Copy</button></li>
    <li><span><b>It guessed something</b><q>What did you assume about my class? Ask me about it, then revise the plan.</q></span><button class="text-button" type="button">Copy</button></li>
@@ -255,7 +265,7 @@ Use this to plan the next lesson. Tell me which supports to keep, change or remo
     $("guide-next").textContent=n===5?"See our message":"Next";
     $("guide-count").textContent="Step "+n+" of 8: "+names[n-1];
     const phase=n===1?0:n<6?1:2;
-    guide.querySelectorAll(".guide-track li").forEach((b,i)=>{b.classList.toggle("done",i<=phase);b.classList.toggle("now",i===phase);if(i===phase)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
+    guide.querySelectorAll(".guide-track li").forEach((b,i)=>{const from=[0,1,5][i],size=[1,4,3][i];b.style.setProperty("--fill",Math.max(0,Math.min(1,(n-from)/size))*100+"%");b.classList.toggle("now",i===phase);if(i===phase)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");});
     refresh();
     if(focus){window.scrollTo({top:0,behavior:"instant"});guide.querySelector('[data-step="'+n+'"] h2').focus({preventScroll:true});}
   }
