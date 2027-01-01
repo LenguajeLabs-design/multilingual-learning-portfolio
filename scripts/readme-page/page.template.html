@@ -33,7 +33,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 button{cursor:pointer}
 .skip-link{position:fixed;top:12px;left:12px;background:white;color:var(--ink);padding:12px 18px;border-radius:10px;z-index:30;transform:translateY(-150%)}
 .skip-link:focus{transform:translateY(0)}
-.site-intro{background:var(--paper);color:var(--ink);position:relative;overflow:hidden}
+.site-intro{background:var(--paper);color:var(--ink);position:relative;overflow:hidden;overflow:clip}
 .shell{max-width:var(--max);margin:auto;padding-inline:clamp(22px,4.5vw,70px)}
 .nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #ffffff12}
 .brand{display:inline-flex;gap:12px;align-items:center;text-decoration:none;font-weight:650;letter-spacing:-.025em;white-space:nowrap}
@@ -563,6 +563,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline-color:var(
     }
     if(copied) notify(message);
     else notify(fallback);
+    return copied;
   }
   window.copyText=copy;
   document.querySelectorAll(".copy-button").forEach(b=>b.addEventListener("click",()=>copy(source,"README copied. Paste it into your AI planning project.","Copy unavailable. Use Download .md to get the complete file.")));
