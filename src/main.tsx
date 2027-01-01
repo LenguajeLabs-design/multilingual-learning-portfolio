@@ -314,9 +314,13 @@ function PlanningReadme() {
     <article className="planning-workflow planning-readme" id="planning-readme" aria-labelledby="readme-title">
       <div className="workflow-copy">
         <p className="eyebrow">Where to start</p>
-        <h3 id="readme-title">Give your AI a README.</h3>
+        <h3 id="readme-title">Plan with a specialist.</h3>
+        <p className="readme-subtitle">Give your AI a README.</p>
         <p>A README is a plain-text file that explains a project and how to work on it. This one tells an AI planning partner how you teach: your curriculum, your learners’ strengths, and the way you plan. Copy it, add your own context, and build on it after each lesson.</p>
-        <a className="button workflow-link" href="/readme_file/">Get the README <span aria-hidden="true">→</span></a>
+        <div className="readme-actions">
+          <a className="button workflow-link" href="/readme_file/#guide">Plan a lesson with me <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="/readme_file/">Get the README</a>
+        </div>
         <small className="workflow-format">Free to adapt · No coding required</small>
       </div>
       <a className="workflow-visual" href="/readme_file/" aria-label="Open the planning README">
