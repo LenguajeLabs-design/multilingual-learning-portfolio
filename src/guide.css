@@ -66,3 +66,4 @@
   .book-cover { max-width: 17rem; }
 }
 @media print { .guide-header nav, .guide .button, .guide-more { display: none; } .guide-steps li { break-inside: avoid; } }
+.guide-intro .button { margin: 0 .5rem .75rem 0; }
