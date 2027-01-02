@@ -23,7 +23,7 @@ The page contains a hero, proof strip, point of view, five project rows, leaders
 - `ai-eal-planning-workflow/index.html`: the web version of the planning workflow guide, styled by `src/guide.css`. Add new pages to `vite.config.ts` and `public/sitemap.xml`.
 - `appearances/index.html`: the list of talks and appearances, linked from the home page’s Speaking section. Instructions for adding one are in the file.
 - `ai-as-an-additional-language/index.html`: the landing page for the book, with the PDF, cover, share card and preview pages in `public/assets/resources/`.
-- `public/ealtube/index.html`: EALTube, a standalone page served as is at `/ealtube/`, linked from the home page’s Research section. Its video list is at the top of its script. `ealtube-template.html` beside it is the blank version teachers download; carry design or code changes across to it.
+- `public/ealtube/index.html`: EALTube, a standalone page served as is at `/ealtube/`, linked from the home page’s Research section. It holds two research questions: the home view (70 videos; the counts are quoted in posts and on the share image, so keep them in step) and `#planning-and-reflection`. Both video lists are at the top of its script. `ealtube-template.html` beside it is the blank version teachers download; carry design or code changes across to it.
 - `src/styles.css`: shared containers, fonts, palette, typography, and component styling.
 - `src/compact-ui.css`: tablet, mobile, and reduced-motion rules.
 - `public/fonts/`: self-hosted Schibsted Grotesk (Inter is only for EALTube), with OFL licenses.
